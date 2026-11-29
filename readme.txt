@@ -216,16 +216,23 @@ The plugin also handles SSL, resizing, and fallback mechanisms automatically for
 
 **Added**
 
-* Frequency-ranked keyword extraction and related posts on post type archives.
-* Command palette shortcuts for output settings and cache clearing.
-* [Pro] Keyword-count, stopword and phrase controls, plus a keyword preview in the editor.
-* [Pro] Taxonomy archive recommendations ranked by the current term.
-* [Pro] FluentCart product, cart and checkout recommendations.
+* Optional frequency-ranked keywords for matching related posts.
+* Automatic related posts on post type archives.
+* An archive setting for the Related Posts widget that matches the current archive.
+* Command palette shortcuts for output settings and for clearing the site-wide or current post's cache.
+* [Pro] Keyword count, stopword and phrase controls, plus a keyword preview in the post editor.
+* [Pro] Related posts after taxonomy archive listings, ranked by the current term.
+* [Pro] Relevance-ranked FluentCart product recommendations and suggestions on cart and checkout pages.
 
 **Changed**
 
-* Split insertion settings for custom taxonomy, author and date archives, preserving existing choices.
-* Excluded automatic related posts on WooCommerce and FluentCart cart, checkout, receipt and account pages.
+* Split automatic insertion settings for custom taxonomy, author and date archives while preserving existing selections.
+* Stopped automatic related posts on WooCommerce and FluentCart cart, checkout and account pages.
+* Replaced browser confirmations with keyboard-accessible dialogs and kept cache results visible until dismissed.
+
+**Fixed**
+
+* Site-wide cache clearing could miscount deleted keys or report success after a database error.
 
 = 4.5.7 =
 
@@ -349,4 +356,4 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 == Upgrade Notice ==
 
 = 4.6.0 =
-Adds keyword extraction, related posts on post type archives and FluentCart recommendations in Pro.
+Adds optional keyword matching and related posts on archives. Existing archive selections carry over. Pro adds FluentCart recommendations and fixes Network Tools reindexing and index rebuild feedback.
