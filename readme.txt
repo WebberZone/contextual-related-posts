@@ -212,6 +212,21 @@ The plugin also handles SSL, resizing, and fallback mechanisms automatically for
 
 == Changelog ==
 
+= 4.6.0 =
+
+**Added**
+
+* Frequency-ranked keyword extraction and related posts on post type archives.
+* Command palette shortcuts for output settings and cache clearing.
+* [Pro] Keyword-count, stopword and phrase controls, plus a keyword preview in the editor.
+* [Pro] Taxonomy archive recommendations ranked by the current term.
+* [Pro] FluentCart product, cart and checkout recommendations.
+
+**Changed**
+
+* Split insertion settings for custom taxonomy, author and date archives, preserving existing choices.
+* Excluded automatic related posts on WooCommerce and FluentCart cart, checkout, receipt and account pages.
+
 = 4.5.7 =
 
 Release date: 21 November 2026
@@ -333,8 +348,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.5.7 =
-Security fixes. Update recommended.
-
-= 4.5.6 =
-Fixes related post queries when a source post is unavailable.
+= 4.6.0 =
+Adds keyword extraction, related posts on post type archives and FluentCart recommendations in Pro.

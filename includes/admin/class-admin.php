@@ -116,6 +116,15 @@ class Admin {
 	public Admin_Banner $admin_banner;
 
 	/**
+	 * Command palette helper instance.
+	 *
+	 * @since 4.6.0
+	 *
+	 * @var Command_Palette
+	 */
+	public Command_Palette $command_palette;
+
+	/**
 	 * Settings Page in Admin area.
 	 *
 	 * @since 3.5.0
@@ -170,6 +179,7 @@ class Admin {
 		$this->admin_notices     = new Admin_Notices();
 		$this->settings_wizard   = new Settings_Wizard();
 		$this->admin_banner      = new Admin_Banner( $this->get_admin_banner_config() );
+		$this->command_palette   = new Command_Palette( $this->get_command_palette_config() );
 	}
 
 	/**
@@ -302,6 +312,40 @@ class Admin {
 					'type'   => 'secondary',
 					'target' => '_blank',
 					'rel'    => 'noopener noreferrer',
+				),
+			),
+		);
+	}
+
+	/**
+	 * Command palette configuration for wp-admin shortcuts.
+	 *
+	 * @since 4.6.0
+	 *
+	 * @return array<string, mixed>
+	 */
+	private function get_command_palette_config(): array {
+		return array(
+			'prefix'        => 'crp',
+			'product_label' => __( 'Contextual Related Posts', 'contextual-related-posts' ),
+			'commands'      => array(
+				array(
+					'slug'     => 'output-settings',
+					'label'    => __( 'Output settings', 'contextual-related-posts' ),
+					'keywords' => array( 'crp', 'related', 'display', 'output', 'styles' ),
+					'url'      => admin_url( 'options-general.php?page=crp_options_page&tab=output' ),
+				),
+				array(
+					'type'            => 'action',
+					'slug'            => 'clear-cache',
+					'label'           => __( 'Clear related cache', 'contextual-related-posts' ),
+					'keywords'        => array( 'crp', 'cache', 'clear' ),
+					'ajax_action'     => 'crp_clear_cache',
+					'nonce_action'    => 'crp-admin',
+					'nonce_field'     => 'security',
+					'confirm_message' => __( 'Clear all cached related posts output?', 'contextual-related-posts' ),
+					'success_message' => __( 'Related posts cache cleared.', 'contextual-related-posts' ),
+					'error_message'   => __( 'Could not clear the related posts cache.', 'contextual-related-posts' ),
 				),
 			),
 		);
