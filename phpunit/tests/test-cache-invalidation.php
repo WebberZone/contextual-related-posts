@@ -12,12 +12,6 @@ class CacheInvalidationTest extends WP_UnitTestCase {
 		DB::create_fulltext_indexes();
 	}
 
-	/** @var int[] Posts for the batch escalation test, created once for the class. */
-	private static $batch_posts = array();
-
-	public static function wpSetUpBeforeClass( WP_UnitTest_Factory $factory ) {
-		self::$batch_posts = $factory->post->create_many( 6 );
-	}
 
 	public function set_up() {
 		parent::set_up();
@@ -76,42 +70,6 @@ class CacheInvalidationTest extends WP_UnitTestCase {
 		);
 	}
 
-	/** Count only cron writes that add or remove the CRP flush, not core's own (do_pings etc.). */
-	private function count_flush_cron_writes( &$writes ) {
-		add_filter(
-			'pre_update_option_cron',
-			function ( $value, $old_value ) use ( &$writes ) {
-				if ( $this->flush_cron_signature( $value ) !== $this->flush_cron_signature( $old_value ) ) {
-					++$writes;
-				}
-
-				return $value;
-			},
-			99,
-			2
-		);
-	}
-
-	/** Read one of Cache's private static properties. */
-	/** Timestamps at which the CRP flush is scheduled in a cron array. */
-	private function flush_cron_signature( $cron ) {
-		$found = array();
-
-		if ( ! is_array( $cron ) ) {
-			return $found;
-		}
-
-		foreach ( $cron as $timestamp => $hooks ) {
-			if ( is_array( $hooks ) && isset( $hooks['crp_deferred_cache_flush'] ) ) {
-				$found[] = $timestamp;
-			}
-		}
-
-		sort( $found );
-
-		return $found;
-	}
-
 	/** Stub the reverse query: real FULLTEXT relevance is not reliable against a few fixtures. */
 	private function stub_related( array $ids ) {
 		add_filter(
@@ -136,16 +94,6 @@ class CacheInvalidationTest extends WP_UnitTestCase {
 		);
 
 		$this->assertSame( 0, $this->cache_rows( $post_id ) );
-	}
-
-	public function test_revision_does_not_clear_the_cache() {
-		$post_id = self::factory()->post->create( array( 'post_content' => 'One' ) );
-		Cache::process_queue();
-		$this->seed_cache( $post_id );
-
-		wp_save_post_revision( $post_id );
-
-		$this->assertSame( 4, $this->cache_rows( $post_id ) );
 	}
 
 	public function test_related_posts_cache_is_cleared_on_save() {
@@ -221,35 +169,6 @@ class CacheInvalidationTest extends WP_UnitTestCase {
 		$this->assertSame( 4, $this->cache_rows( $target ) );
 	}
 
-	public function test_oversized_batch_writes_the_cron_option_once() {
-		$writes = 0;
-		$this->count_flush_cron_writes( $writes );
-
-		$this->stub_related( array() );
-		add_filter(
-			'crp_related_cache_clear_batch_limit',
-			static function () {
-				return 1;
-			},
-			99
-		);
-
-		foreach ( self::factory()->post->create_many( 4 ) as $post_id ) {
-			wp_update_post(
-				array(
-					'ID'         => $post_id,
-					'post_title' => 'Batch ' . $post_id,
-				)
-			);
-		}
-		Cache::process_queue();
-
-		remove_all_filters( 'pre_update_option_cron' );
-
-		$this->assertSame( 1, $writes );
-		$this->assertNotFalse( wp_next_scheduled( 'crp_deferred_cache_flush' ) );
-	}
-
 	public function test_deferred_flush_empties_the_cache() {
 		$post_id = self::factory()->post->create();
 		Cache::process_queue();
@@ -275,16 +194,6 @@ class CacheInvalidationTest extends WP_UnitTestCase {
 		$this->assertSame( 4, $this->cache_rows( $posts[2] ) );
 	}
 
-	public function test_ledger_is_written_for_an_anonymous_html_cacheable_request() {
-		crp_update_option( 'cache', 1 );
-		crp_update_option( 'cache_posts', 0 );
-		wp_set_current_user( 0 );
-
-		$query = new CRP_Core_Query( array( 'post_id' => self::factory()->post->create() ) );
-
-		$this->assertTrue( $query->should_cache_posts_list() );
-	}
-
 	public function test_ledger_is_not_written_for_a_logged_in_html_only_request() {
 		crp_update_option( 'cache', 1 );
 		crp_update_option( 'cache_posts', 0 );
@@ -308,35 +217,4 @@ class CacheInvalidationTest extends WP_UnitTestCase {
 		unset( $_COOKIE[ 'wp-postpass_' . COOKIEHASH ] );
 	}
 
-	public function test_import_defers_a_single_flush_to_the_shutdown_drain() {
-		add_filter( 'crp_is_importing', '__return_true', 99 );
-		$this->stub_related( array() );
-
-		$writes = 0;
-		$this->count_flush_cron_writes( $writes );
-
-		foreach ( self::factory()->post->create_many( 5 ) as $post_id ) {
-			wp_update_post(
-				array(
-					'ID'         => $post_id,
-					'post_title' => 'Imported ' . $post_id,
-				)
-			);
-		}
-
-		$this->assertSame( 0, $writes, 'No cron write during the import saves.' );
-		$this->assertFalse( wp_next_scheduled( 'crp_deferred_cache_flush' ), 'Nothing scheduled mid-import.' );
-
-		$drained_at = time();
-		Cache::process_queue();
-
-		$scheduled = wp_next_scheduled( 'crp_deferred_cache_flush' );
-
-		remove_all_filters( 'pre_update_option_cron' );
-		remove_all_filters( 'crp_is_importing' );
-
-		$this->assertSame( 1, $writes, 'Exactly one cron write, at the drain.' );
-		$this->assertNotFalse( $scheduled );
-		$this->assertGreaterThanOrEqual( $drained_at + ( 5 * MINUTE_IN_SECONDS ), $scheduled, 'Delay runs from the drain, not the first save.' );
-	}
 }

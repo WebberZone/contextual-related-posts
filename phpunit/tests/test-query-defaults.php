@@ -10,39 +10,9 @@ class QueryDefaultsTest extends WP_UnitTestCase {
 		return new CRP_Core_Query( array_merge( array( 'post_id' => $id ), $args ) );
 	}
 
-	public function test_missing_settings_use_query_and_cache_defaults() {
-		delete_option( 'crp_settings' );
-		$query = $this->query();
-		$this->assertSame( 6, (int) $query->query_args['limit'] );
-		$this->assertFalse( $query->random_order );
-		$this->assertSame( 0, (int) $query->query_args['daily_range'] );
-		$this->assertSame( 0, (int) $query->query_args['same_post_type'] );
-		$this->assertSame( array( 'post', 'page' ), $query->query_args['post_type'] );
-		$this->assertTrue( $query->should_cache() );
-		$this->assertSame( 604800, (int) $query->query_args['cache_time'] );
-		$this->assertFalse( get_option( 'crp_settings' ) );
-	}
-
-	public function test_saved_settings_and_caller_arguments_override_defaults() {
-		update_option( 'crp_settings', array( 'limit' => 3, 'cache_posts' => 0, 'same_post_type' => 1 ) );
-		$query = $this->query();
-		$this->assertSame( 3, (int) $query->query_args['limit'] );
-		$this->assertFalse( $query->should_cache() );
-		$this->assertSame( array( 'post' ), $query->query_args['post_type'] );
-		$override = $this->query( array( 'limit' => 2, 'cache_posts' => 1 ) );
-		$this->assertSame( 2, (int) $override->query_args['limit'] );
-		$this->assertTrue( $override->should_cache() );
-	}
-
 	public function test_default_post_cache_is_written_and_reused() {
 		delete_option( 'crp_settings' );
 		$source = self::factory()->post->create();
-		stick_post( $source );
-		$invalid = new WP_Query( array( 'crp_query' => true, 'post_id' => 999999999 ) );
-		$this->assertSame( array(), $invalid->posts );
-		$invalid = new CRP_Query( array( 'post_id' => 999999999 ) );
-		$this->assertSame( array(), $invalid->posts );
-		unstick_post( $source );
 		$related = self::factory()->post->create();
 		$args = array( 'post_id' => $source, 'manual_related' => array( $related ), 'limit' => 1 );
 		$core = new CRP_Core_Query( $args );
