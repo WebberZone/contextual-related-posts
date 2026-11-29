@@ -10,6 +10,8 @@
 
 namespace WebberZone\Contextual_Related_Posts\Admin\Settings;
 
+use WebberZone\Contextual_Related_Posts\Admin\Dialog;
+
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
 	die;
@@ -576,6 +578,7 @@ class Settings_API {
 	 * @param array  $args   Array of arguments.
 	 */
 	public static function enqueue_scripts_styles( $prefix, $args = array() ) {
+		Dialog::enqueue_assets();
 
 		wp_enqueue_media();
 
@@ -1149,14 +1152,17 @@ class Settings_API {
 					echo '&nbsp;&nbsp;';
 
 					// Reset button.
-					$confirm = esc_js( $this->translation_strings['reset_button_confirm'] );
 					submit_button(
 						$this->translation_strings['reset_settings'],
 						'secondary',
 						'settings_reset',
 						false,
 						array(
-							'onclick' => "return confirm('{$confirm}');",
+							'data-wz-confirm'             => $this->translation_strings['reset_button_confirm'],
+							'data-wz-confirm-title'       => $this->translation_strings['reset_button_title'],
+							'data-wz-confirm-label'       => $this->translation_strings['reset_confirm_label'],
+							'data-wz-cancel-label'        => $this->translation_strings['cancel_label'],
+							'data-wz-confirm-destructive' => 'true',
 						)
 					);
 

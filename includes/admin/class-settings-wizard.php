@@ -268,15 +268,20 @@ class Settings_Wizard extends Settings_Wizard_API {
 					'ajaxurl'        => admin_url( 'admin-ajax.php' ),
 					'nonce'          => wp_create_nonce( 'crp_reindex_nonce' ),
 					'strings'        => array(
-						'starting'    => __( 'Starting reindex process...', 'contextual-related-posts' ),
-						'completed'   => __( 'Reindexing complete!', 'contextual-related-posts' ),
-						'error'       => __( 'An error occurred during reindexing. Please try again.', 'contextual-related-posts' ),
-						'buttonText'  => __( 'Reindex Custom Tables', 'contextual-related-posts' ),
-						'clickToStop' => __( 'Reindexing... Click to Stop', 'contextual-related-posts' ),
+						'starting'         => __( 'Starting reindex process...', 'contextual-related-posts' ),
+						'completed'        => __( 'Reindexing complete!', 'contextual-related-posts' ),
+						'error'            => __( 'An error occurred during reindexing. Please try again.', 'contextual-related-posts' ),
+						'buttonText'       => __( 'Reindex Custom Tables', 'contextual-related-posts' ),
+						'clickToStop'      => __( 'Reindexing... Click to Stop', 'contextual-related-posts' ),
+						'confirmStopTitle' => __( 'Pause reindexing?', 'contextual-related-posts' ),
+						'confirmStop'      => __( 'The current reindexing process will stop and can be resumed later.', 'contextual-related-posts' ),
+						'confirmStopLabel' => __( 'Pause reindexing', 'contextual-related-posts' ),
+						'cancelLabel'      => __( 'Continue reindexing', 'contextual-related-posts' ),
 					),
 					'isNetworkAdmin' => is_multisite() && is_network_admin(),
 				)
 			);
+			\WebberZone\Contextual_Related_Posts\Admin\Dialog::enqueue_assets();
 		}
 	}
 

@@ -123,7 +123,7 @@ class Tools_Page {
 				<h2><span><?php esc_html_e( 'Clear cache', 'contextual-related-posts' ); ?></span></h2>
 				<div class="inside">
 					<p>
-						<button type="button" name="cache_clear" id="cache_clear" class="button button-secondary" onclick="return crpClearCache();">
+						<button type="button" name="cache_clear" class="button button-secondary" data-crp-clear-cache>
 							<?php esc_html_e( 'Clear cache', 'contextual-related-posts' ); ?>
 						</button>
 					</p>
@@ -140,9 +140,11 @@ class Tools_Page {
 						<p>
 							<?php
 								printf(
-									'<input name="crp_recreate_indices" type="submit" id="crp_recreate_indices" class="button button-secondary" value="%2$s" onclick="if ( ! confirm(\'%1$s\') ) return false;" />',
+									'<input name="crp_recreate_indices" type="submit" id="crp_recreate_indices" class="button button-secondary" value="%2$s" data-wz-confirm="%1$s" data-wz-confirm-title="%3$s" data-wz-confirm-label="%2$s" data-wz-cancel-label="%4$s" data-wz-confirm-destructive="true" />',
 									esc_attr__( 'Are you sure you want to recreate the index?', 'contextual-related-posts' ),
-									esc_attr__( 'Recreate Index', 'contextual-related-posts' )
+									esc_attr__( 'Recreate Index', 'contextual-related-posts' ),
+									esc_attr__( 'Recreate the FULLTEXT index?', 'contextual-related-posts' ),
+									esc_attr__( 'Cancel', 'contextual-related-posts' )
 								);
 							?>
 						</p>
@@ -716,6 +718,7 @@ class Tools_Page {
 		if ( $this->parent_id === $screen->id || $this->parent_id === $hook ) {
 			$file_prefix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
 
+			Dialog::enqueue_assets();
 			wp_enqueue_script( 'crp-admin-js' );
 			wp_enqueue_style( 'crp-admin-ui-css' );
 			wp_enqueue_style( 'wp-spinner' );
@@ -725,8 +728,17 @@ class Tools_Page {
 				array(
 					'security' => wp_create_nonce( 'crp-admin' ),
 					'strings'  => array(
-						'clear_cache'    => __( 'Clear cache', 'contextual-related-posts' ),
-						'clearing_cache' => __( 'Clearing cache', 'contextual-related-posts' ),
+						'clear_cache'                    => __( 'Clear cache', 'contextual-related-posts' ),
+						'clearing_cache'                 => __( 'Clearing cache', 'contextual-related-posts' ),
+						'clear_cache_confirm_title'      => __( 'Clear the site-wide cache?', 'contextual-related-posts' ),
+						'clear_cache_confirm_message'    => __( 'This permanently removes cached related-post results across the site and can take a while on large sites. Results rebuild as posts are viewed.', 'contextual-related-posts' ),
+						'clear_cache_confirm_label'      => __( 'Clear cache', 'contextual-related-posts' ),
+						'cancel_label'                   => __( 'Cancel', 'contextual-related-posts' ),
+						'close_label'                    => __( 'Close', 'contextual-related-posts' ),
+						'clear_cache_result_title'       => __( 'Cache clear complete', 'contextual-related-posts' ),
+						'clear_cache_error_title'        => __( 'Could not clear the cache', 'contextual-related-posts' ),
+						'clear_cache_error'              => __( 'The cache could not be cleared. Please try again.', 'contextual-related-posts' ),
+						'clear_cache_dialog_unavailable' => __( 'The dialog could not be loaded. Refresh the page and try again.', 'contextual-related-posts' ),
 					),
 				)
 			);
@@ -735,7 +747,7 @@ class Tools_Page {
 				'crp-tools-page',
 				WZ_CRP_PLUGIN_URL . "includes/admin/js/tools-page{$file_prefix}.js",
 				array( 'jquery' ),
-				WZ_CRP_VERSION,
+				WZ_CRP_VERSION . '.dialog.1',
 				true
 			);
 			wp_localize_script(
@@ -748,7 +760,10 @@ class Tools_Page {
 						'migrationFailed'   => __( 'Migration failed. Please try again.', 'contextual-related-posts' ),
 						'undoComplete'      => __( 'Undo Complete', 'contextual-related-posts' ),
 						'undoFailed'        => __( 'Undo failed. Please try again.', 'contextual-related-posts' ),
-						'confirmUndo'       => __( 'Are you sure you want to undo the migration? This will revert to the old array storage.', 'contextual-related-posts' ),
+						'confirmUndoTitle'  => __( 'Undo the post meta migration?', 'contextual-related-posts' ),
+						'confirmUndo'       => __( 'This will move migrated post metadata back to the old array storage format.', 'contextual-related-posts' ),
+						'confirmUndoLabel'  => __( 'Undo migration', 'contextual-related-posts' ),
+						'cancelLabel'       => __( 'Cancel', 'contextual-related-posts' ),
 					),
 				)
 			);

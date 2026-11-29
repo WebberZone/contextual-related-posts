@@ -62,12 +62,26 @@ jQuery( document ).ready( function ( $ ) {
 		var totalUndone = 0;
 
 		$( '#crp_undo_migration' ).on( 'click', function () {
-			if ( ! window.confirm( crpToolsPage.strings.confirmUndo ) ) {
+			var button = this;
+			if ( ! window.wzDialogV1 || ! window.wzDialogV1.confirm ) {
 				return;
 			}
-			$( this ).prop( 'disabled', true );
-			$( '#crp-undo-progress' ).show();
-			undoBatch();
+
+			window.wzDialogV1.confirm( {
+				title: crpToolsPage.strings.confirmUndoTitle,
+				message: crpToolsPage.strings.confirmUndo,
+				confirmLabel: crpToolsPage.strings.confirmUndoLabel,
+				cancelLabel: crpToolsPage.strings.cancelLabel,
+				destructive: true,
+				returnFocusTo: button,
+			} ).then( function ( confirmed ) {
+				if ( ! confirmed ) {
+					return;
+				}
+				$( button ).prop( 'disabled', true );
+				$( '#crp-undo-progress' ).show();
+				undoBatch();
+			} );
 		} );
 
 		function undoBatch() {

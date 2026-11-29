@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Command_Palette {
 
-	private const SCRIPT_HANDLE = 'wz-command-palette-v1';
+	private const SCRIPT_HANDLE = 'wz-command-palette-v2';
 
 	/**
 	 * Resolved configuration.
@@ -77,6 +77,13 @@ class Command_Palette {
 			return;
 		}
 
+		foreach ( $commands as $command ) {
+			if ( isset( $command['action'] ) ) {
+				Dialog::enqueue_assets();
+				break;
+			}
+		}
+
 		$this->register_shared_script();
 		wp_enqueue_script( self::SCRIPT_HANDLE );
 
@@ -94,7 +101,7 @@ class Command_Palette {
 
 		wp_add_inline_script(
 			self::SCRIPT_HANDLE,
-			'window.wzRegisterCommandPaletteV1(' . $payload . ');',
+			'window.wzRegisterCommandPaletteV2(' . $payload . ');',
 			'after'
 		);
 	}
@@ -133,8 +140,8 @@ class Command_Palette {
 		wp_register_script(
 			self::SCRIPT_HANDLE,
 			plugin_dir_url( __FILE__ ) . 'js/command-palette' . $suffix . '.js',
-			array( 'wp-commands', 'wp-data', 'wp-a11y' ),
-			'3.0.0',
+			array( 'wp-commands', 'wp-data' ),
+			'3.1.1',
 			true
 		);
 	}
@@ -218,7 +225,7 @@ class Command_Palette {
 	 * Validate the configuration for an authenticated AJAX handler.
 	 *
 	 * @param array<string, mixed> $command Raw action definition.
-	 * @return array<string, string>|null
+	 * @return array<string, mixed>|null
 	 */
 	private function sanitize_action( array $command ): ?array {
 		foreach ( array( 'ajax_action', 'nonce_action', 'nonce_field', 'confirm_message', 'success_message', 'error_message' ) as $field ) {
@@ -233,11 +240,27 @@ class Command_Palette {
 			return null;
 		}
 
+		$confirm_title = $command['confirm_title'] ?? $command['label'];
+		$confirm_label = $command['confirm_label'] ?? $command['label'];
+		$cancel_label  = $command['cancel_label'] ?? __( 'Cancel' );
+		if (
+			! is_string( $confirm_title ) || '' === trim( $confirm_title, " \f\n\r\t\v\0" ) ||
+			! is_string( $confirm_label ) || '' === trim( $confirm_label, " \f\n\r\t\v\0" ) ||
+			! is_string( $cancel_label ) || '' === trim( $cancel_label, " \f\n\r\t\v\0" )
+		) {
+			return null;
+		}
+
 		return array(
 			'action'         => $command['ajax_action'],
 			'nonce'          => wp_create_nonce( $command['nonce_action'] ),
 			'nonceField'     => $command['nonce_field'],
+			'confirmTitle'   => $confirm_title,
 			'confirmMessage' => $command['confirm_message'],
+			'confirmLabel'   => $confirm_label,
+			'cancelLabel'    => $cancel_label,
+			'closeLabel'     => __( 'Close' ),
+			'destructive'    => ! empty( $command['destructive'] ),
 			'successMessage' => $command['success_message'],
 			'errorMessage'   => $command['error_message'],
 		);

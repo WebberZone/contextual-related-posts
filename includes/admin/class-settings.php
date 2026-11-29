@@ -127,6 +127,9 @@ class Settings {
 			'save_changes'         => esc_html__( 'Save Changes', 'contextual-related-posts' ),
 			'reset_settings'       => esc_html__( 'Reset all settings', 'contextual-related-posts' ),
 			'reset_button_confirm' => esc_html__( 'Do you really want to reset all these settings to their default values?', 'contextual-related-posts' ),
+			'reset_button_title'   => esc_html__( 'Reset all settings?', 'contextual-related-posts' ),
+			'reset_confirm_label'  => esc_html__( 'Reset settings', 'contextual-related-posts' ),
+			'cancel_label'         => esc_html__( 'Cancel', 'contextual-related-posts' ),
 			'modified_field'       => esc_html__( 'Modified from default setting', 'contextual-related-posts' ),
 			'modified_legend'      => esc_html__( 'Setting modified from its default value', 'contextual-related-posts' ),
 			'default_label'        => esc_html__( 'Default', 'contextual-related-posts' ),
@@ -2530,10 +2533,19 @@ class Settings {
 			array(
 				'security' => wp_create_nonce( 'crp-admin' ),
 				'strings'  => array(
-					'clear_cache'           => __( 'Clear cache', 'contextual-related-posts' ),
-					'clearing_cache'        => __( 'Clearing cache', 'contextual-related-posts' ),
-					'rounded_style_message' => __( 'Note: This setting cannot be changed as the Thumbnail style is set to Rounded Thumbnails or Rounded Thumbnails with Grid. You can change the style in the Styles tab.', 'contextual-related-posts' ),
-					'text_only_message'     => __( 'Note: This setting cannot be changed as the Thumbnail style is set to Text Only. You can change the style in the Styles tab.', 'contextual-related-posts' ),
+					'clear_cache'                    => __( 'Clear cache', 'contextual-related-posts' ),
+					'clearing_cache'                 => __( 'Clearing cache', 'contextual-related-posts' ),
+					'clear_cache_confirm_title'      => __( 'Clear the site-wide cache?', 'contextual-related-posts' ),
+					'clear_cache_confirm_message'    => __( 'This removes cached related-post results for the entire site and can take a while on large sites. Results will be rebuilt as posts are viewed.', 'contextual-related-posts' ),
+					'clear_cache_confirm_label'      => __( 'Clear cache', 'contextual-related-posts' ),
+					'cancel_label'                   => __( 'Cancel', 'contextual-related-posts' ),
+					'close_label'                    => __( 'Close', 'contextual-related-posts' ),
+					'clear_cache_result_title'       => __( 'Cache clear complete', 'contextual-related-posts' ),
+					'clear_cache_error_title'        => __( 'Could not clear the cache', 'contextual-related-posts' ),
+					'clear_cache_error'              => __( 'The cache could not be cleared. Please try again.', 'contextual-related-posts' ),
+					'clear_cache_dialog_unavailable' => __( 'The dialog could not be loaded. Refresh the page and try again.', 'contextual-related-posts' ),
+					'rounded_style_message'          => __( 'Note: This setting cannot be changed as the Thumbnail style is set to Rounded Thumbnails or Rounded Thumbnails with Grid. You can change the style in the Styles tab.', 'contextual-related-posts' ),
+					'text_only_message'              => __( 'Note: This setting cannot be changed as the Thumbnail style is set to Text Only. You can change the style in the Styles tab.', 'contextual-related-posts' ),
 				),
 			)
 		);
