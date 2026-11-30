@@ -2,7 +2,7 @@
 Tags: related posts, related, contextual related posts, similar posts, seo
 Contributors: webberzone, ajay
 Donate link: https://wzn.io/donate-crp
-Stable tag: 4.5.7
+Stable tag: 4.6.0
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -234,6 +234,11 @@ The plugin also handles SSL, resizing, and fallback mechanisms automatically for
 **Fixed**
 
 * Site-wide cache clearing could miscount deleted keys or report success after a database error.
+* [Pro] Custom-table indexing reported success after failed writes, including failed resets during a forced reindex.
+* [Pro] Network Tools did not display results after custom-table maintenance.
+* [Pro] Network Tools could not reindex custom tables when the primary site lacked Pro access.
+* [Pro] Rebuilding custom-table FULLTEXT indexes reported failure when an index was already missing.
+* [Pro] Advanced block image styles could be lost when images rendered through a template.
 
 = 4.5.7 =
 
@@ -293,6 +298,7 @@ Release date: 1 November 2026
 
 * On attachment pages, and in search results that included an attachment, posts without a featured image used that attachment as their thumbnail.
 * On sites that had never saved the plugin settings, related posts from the REST API, Query Loop and `get_crp_posts()` raised PHP warnings and were not cached.
+* [Pro] Efficient Content Storage and Indexing dropped everything in a post after a literal comparison such as `<0.10`, so later words were not matched. Reindex the custom tables from the Tools page after updating.
 
 = 4.5.2 =
 
@@ -306,6 +312,7 @@ Release date: 15 October 2026
 **Fixed**
 
 * Malformed custom thumbnail dimensions caused PHP errors during image-size selection.
+* [Pro] Multiple images in an Advanced Related Posts layout shared the first image's settings in the editor preview.
 
 = 4.5.1 =
 
@@ -315,6 +322,8 @@ Release date: 10 October 2026
 
 * The deprecated `postid` argument was ignored, so `get_crp_posts()` returned posts related to the current post instead.
 * Missing FULLTEXT indexes were not recreated automatically on the free plugin, and the Tools status report showed the index schema as not installed.
+* [Pro] The Query Loop block ignored the deprecated `postid` query argument.
+* [Pro] The Featured Image block dropped its HTML anchor on WordPress 6.9.
 
 = 4.5.0 =
 
@@ -349,6 +358,7 @@ Release post: https://webberzone.com/announcements/contextual-related-posts-v4-5
 * Cached related posts remained stale after ranking settings changed or settings were reset.
 * Cached related posts remained stale after Quick Edit, Bulk Edit, scheduled publishing and other saves without the plugin's meta box.
 * Cached output could show another language's titles and links on WPML, Polylang and TranslatePress sites.
+* [Pro] Related post images had incorrect or duplicated dimensions, borders or shadows in Query Loop layouts.
 
 = Earlier versions =
 
