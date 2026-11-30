@@ -238,12 +238,6 @@ Release post: https://webberzone.com/announcements/contextual-related-posts-v4-6
 **Fixed**
 
 * Site-wide cache clearing could miscount deleted keys or report success after a database error.
-* [Pro] Custom-table reindexing could report success in Tools or WP-CLI after failed writes.
-* [Pro] A forced reindex could continue after failing to reset the index.
-* [Pro] Network Tools did not display results after custom-table maintenance.
-* [Pro] Network Tools could not reindex custom tables when the primary site lacked Pro access.
-* [Pro] Rebuilding custom-table FULLTEXT indexes reported failure when an index was already missing.
-* [Pro] Advanced block image styles could be lost when images rendered through a template.
 
 = Earlier versions =
 
