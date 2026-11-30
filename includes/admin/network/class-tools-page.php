@@ -130,6 +130,7 @@ class Tools_Page {
 		$screen = get_current_screen();
 
 		if ( $this->parent_id === $screen->id || $this->parent_id === $hook ) {
+			\WebberZone\Contextual_Related_Posts\Admin\Dialog::enqueue_assets();
 			wp_enqueue_script( 'crp-admin-js' );
 			wp_enqueue_style( 'crp-admin-ui-css' );
 			wp_enqueue_style( 'wp-spinner' );

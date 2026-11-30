@@ -30,6 +30,12 @@ Use this tool to clear the Contextual Related Posts cache. This is helpful if yo
 > [!WARNING]
 > ⚠️ Clearing the cache might take a while if you have a large number of posts.
 
+From 4.6.0, confirm **Clear cache** in the dialog before the tool runs. The result dialog reports the number of keys cleared, including zero, or displays the database error.
+
+### Reindex diagnostics *(Pro only)*
+
+From 4.6.0, **Related Posts Tools** shows up to 25 recorded indexing failures, including writes by Contextual Related Posts to an index shared with Better Search. Fix the underlying problem, then run a standard reindex or save an affected post to retry. Reload Tools to check which failures remain. The Tools page also displays the last recorded WP-Cron or WP-CLI reindex result.
+
 ## Recreate FULLTEXT index
 
 Recreate the FULLTEXT index that Contextual Related Posts uses to find relevant related posts. This is useful if you suspect the index is corrupted or not performing optimally, or after a significant content update.

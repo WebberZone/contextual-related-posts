@@ -556,22 +556,35 @@ class Cache {
 		}
 		check_ajax_referer( 'crp-admin', 'security' );
 
-		$count = self::delete();
+		$count = self::delete( $failed );
+		if ( $failed ) {
+			wp_send_json_error(
+				array(
+					'message' => __( 'The cache could not be completely cleared. Please try again.', 'contextual-related-posts' ),
+					'count'   => $count,
+				),
+				500
+			);
+		}
+
+		$message = 0 === $count
+			? __( '0 cache keys cleared.', 'contextual-related-posts' )
+			: sprintf(
+				/* translators: %d is the number of cache keys cleared. */
+				_n(
+					'%d cache key cleared.',
+					'%d cache keys cleared.',
+					$count,
+					'contextual-related-posts'
+				),
+				$count
+			);
 
 		exit(
 			wp_json_encode(
 				array(
 					'success' => 1,
-					'message' => sprintf(
-						// translators: %d is the number of cache entries cleared.
-						_n(
-							'%d cache entry has been cleared',
-							'%d cache entries have been cleared',
-							$count,
-							'contextual-related-posts'
-						),
-						$count
-					),
+					'message' => $message,
 					'count'   => $count,
 				)
 			)
@@ -584,11 +597,13 @@ class Cache {
 	 * @since 3.5.0
 	 * @since 4.0.0 Optimized with direct SQL for better performance.
 	 *
+	 * @param bool|null $failed Whether a database operation failed.
 	 * @return int Number of keys deleted.
 	 */
-	public static function delete(): int {
+	public static function delete( ?bool &$failed = null ): int {
 		global $wpdb;
 
+		$failed  = false;
 		$last_id = 0;
 		$count   = 0;
 		$like    = $wpdb->esc_like( '_crp_cache_' ) . '%';
@@ -603,22 +618,32 @@ class Cache {
 					$like
 				)
 			);
+			if ( '' !== $wpdb->last_error ) {
+				$failed = true;
+				break;
+			}
 			if ( empty( $post_ids ) ) {
 				break;
 			}
 
 			$post_ids = array_map( 'absint', $post_ids );
-			$deleted  = self::delete_meta_for_post_ids( $post_ids );
+			$deleted  = self::delete_meta_for_post_ids( $post_ids, false );
 			if ( false === $deleted ) {
+				$failed = true;
 				break;
 			}
 
-			$count      += $deleted;
+			$count += $deleted;
+			if ( false === self::delete_meta_for_post_ids( $post_ids, true ) ) {
+				$failed = true;
+				break;
+			}
+
 			$last_id     = max( $post_ids );
 			$batch_count = count( $post_ids );
 		} while ( 500 === $batch_count );
 
-		return (int) ( $count / 2 );
+		return $count;
 	}
 
 	/**
@@ -626,10 +651,11 @@ class Cache {
 	 *
 	 * @since 4.5.0
 	 *
-	 * @param  array $post_ids Array of post IDs. Assumed to be already sanitised.
+	 * @param  array     $post_ids Array of post IDs. Assumed to be already sanitised.
+	 * @param  bool|null $expiry_only Whether to delete expiry rows, payload rows, or both.
 	 * @return int|false Number of rows deleted, or false on database error.
 	 */
-	private static function delete_meta_for_post_ids( array $post_ids ) {
+	private static function delete_meta_for_post_ids( array $post_ids, ?bool $expiry_only = null ) {
 		global $wpdb;
 
 		if ( empty( $post_ids ) ) {
@@ -637,13 +663,20 @@ class Cache {
 		}
 
 		$like    = $wpdb->esc_like( '_crp_cache_' ) . '%';
-		$id_list = implode( ',', $post_ids );
+		$expiry  = $wpdb->esc_like( '_crp_cache_expires_' ) . '%';
+		$id_list = implode( ', ', array_fill( 0, count( $post_ids ), '%d' ) );
+		$args    = array_merge( $post_ids, array( $like ) );
+		$filter  = '';
+		if ( null !== $expiry_only ) {
+			$filter = $expiry_only ? ' AND meta_key LIKE %s' : ' AND meta_key NOT LIKE %s';
+			$args[] = $expiry;
+		}
 
      // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$deleted = $wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$wpdb->postmeta} WHERE post_id IN ($id_list) AND meta_key LIKE %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- IDs are integers.
-				$like
+				"DELETE FROM {$wpdb->postmeta} WHERE post_id IN ($id_list) AND meta_key LIKE %s$filter", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Fixed SQL fragments and prepared placeholders.
+				$args
 			)
 		);
 

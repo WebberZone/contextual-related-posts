@@ -28,6 +28,12 @@ If you disable this, you can manually add related posts using:
 <?php if ( function_exists( 'echo_crp' ) ) { echo_crp(); } ?>
 ```
 
+#### Archive locations in 4.6.0
+
+**Post type archives** adds related posts to post type archive pages. It is available in Free and Pro and is off by default. In 4.6.0, **Custom taxonomy archives**, **Author archives** and **Date archives** replace **Other archives**. If you previously selected **Other archives**, all three replacement options carry over. **Post type archives** stays off unless you select it.
+
+The classic **Related Posts** widget has a separate **Show contextual posts on archives** option in Free and Pro. It is off by default and uses the current category, tag, term, author, date or post type archive as the matching context. Enable the widget under **Features** if you do not see it.
+
 ### Display location priority
 
 Select the relative position of the related posts in the post content. A higher number pushes the related posts later in the content. Any number below 10 is not recommended.

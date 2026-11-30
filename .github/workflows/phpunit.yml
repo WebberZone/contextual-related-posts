@@ -21,9 +21,13 @@ env:
 
 jobs:
   test:
-    name: PHP 8.5
+    name: PHP ${{ matrix.php }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
     services:
       mysql:
         image: mysql:8.4
@@ -40,10 +44,19 @@ jobs:
       - uses: actions/checkout@v6
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.5'
+          php-version: ${{ matrix.php }}
           extensions: gd, exif, intl, mbstring, mysqli, xml, zip
           tools: composer
           coverage: none
+      - name: Resolve PHPUnit dependencies for PHP 7.4 and 8.0
+        if: matrix.php == '7.4' || matrix.php == '8.0'
+        run: |
+          if [ -f composer.lock ]; then
+            composer update doctrine/instantiator myclabs/deep-copy --with-all-dependencies --minimal-changes --no-install --no-interaction --no-progress
+          else
+            composer update --no-install --no-interaction --no-progress
+          fi
+
       - uses: ramsey/composer-install@v4
       - run: bash phpunit/install.sh wordpress_test root root 127.0.0.1:3306 latest
       - run: composer phpunit

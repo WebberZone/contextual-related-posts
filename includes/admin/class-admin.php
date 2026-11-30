@@ -116,6 +116,15 @@ class Admin {
 	public Admin_Banner $admin_banner;
 
 	/**
+	 * Command palette helper instance.
+	 *
+	 * @since 4.6.0
+	 *
+	 * @var Command_Palette
+	 */
+	public Command_Palette $command_palette;
+
+	/**
 	 * Settings Page in Admin area.
 	 *
 	 * @since 3.5.0
@@ -170,6 +179,7 @@ class Admin {
 		$this->admin_notices     = new Admin_Notices();
 		$this->settings_wizard   = new Settings_Wizard();
 		$this->admin_banner      = new Admin_Banner( $this->get_admin_banner_config() );
+		$this->command_palette   = new Command_Palette( $this->get_command_palette_config() );
 	}
 
 	/**
@@ -180,6 +190,8 @@ class Admin {
 	public function hooks() {
 		Hook_Registry::add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
 		Hook_Registry::add_action( 'admin_init', array( Db::class, 'maybe_heal_fulltext_indexes' ) );
+		Hook_Registry::add_filter( 'crp_command_palette_commands', array( $this, 'add_post_cache_command' ) );
+		$this->register_post_cache_ajax_handler();
 	}
 
 	/**
@@ -193,7 +205,7 @@ class Admin {
 		wp_register_script(
 			'crp-admin-js',
 			WZ_CRP_PLUGIN_URL . "includes/admin/js/admin-scripts{$file_prefix}.js",
-			array( 'jquery', 'jquery-ui-tabs', 'jquery-ui-datepicker' ),
+			array( 'jquery', 'jquery-ui-tabs', 'jquery-ui-datepicker', 'wp-a11y' ),
 			WZ_CRP_VERSION,
 			true
 		);
@@ -305,5 +317,159 @@ class Admin {
 				),
 			),
 		);
+	}
+
+	/**
+	 * Command palette configuration for wp-admin shortcuts.
+	 *
+	 * @since 4.6.0
+	 *
+	 * @return array<string, mixed>
+	 */
+	private function get_command_palette_config(): array {
+		return array(
+			'prefix'        => 'crp',
+			'product_label' => __( 'Contextual Related Posts', 'contextual-related-posts' ),
+			'commands'      => array(
+				array(
+					'slug'     => 'output-settings',
+					'label'    => __( 'Output settings', 'contextual-related-posts' ),
+					'keywords' => array( 'crp', 'related', 'display', 'output', 'styles' ),
+					'url'      => admin_url( 'options-general.php?page=crp_options_page&tab=output' ),
+				),
+				array(
+					'type'            => 'action',
+					'slug'            => 'clear-cache',
+					'label'           => __( 'Clear site-wide related posts cache', 'contextual-related-posts' ),
+					'keywords'        => array( 'crp', 'cache', 'clear' ),
+					'ajax_action'     => 'crp_clear_cache',
+					'nonce_action'    => 'crp-admin',
+					'nonce_field'     => 'security',
+					'confirm_title'   => __( 'Clear site-wide cache?', 'contextual-related-posts' ),
+					'confirm_message' => __( 'This deletes cached related-post results across the entire site. They will be rebuilt as posts are viewed.', 'contextual-related-posts' ),
+					'confirm_label'   => __( 'Clear cache', 'contextual-related-posts' ),
+					'cancel_label'    => __( 'Cancel', 'contextual-related-posts' ),
+					'destructive'     => true,
+					'success_message' => __( 'Site-wide related posts cache cleared.', 'contextual-related-posts' ),
+					'error_message'   => __( 'Could not clear the site-wide related posts cache.', 'contextual-related-posts' ),
+				),
+			),
+		);
+	}
+
+	/**
+	 * Add a post-specific cache command on eligible post editor screens.
+	 *
+	 * @since 4.6.0
+	 *
+	 * @param array<int, array<string, mixed>> $commands Command definitions.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function add_post_cache_command( array $commands ): array {
+		$screen = get_current_screen();
+
+		if ( ! $screen || 'post' !== $screen->base || ! isset( $_GET['post'] ) || ! is_string( $_GET['post'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The query value only scopes a read-only editor command; its handler verifies an action-specific nonce.
+			return $commands;
+		}
+
+		$raw_post_id = sanitize_text_field( wp_unslash( $_GET['post'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- This read-only value only selects the post shown in the editor.
+		if ( ! preg_match( '/^[1-9][0-9]*$/D', $raw_post_id ) ) {
+			return $commands;
+		}
+
+		$post_id = absint( $raw_post_id );
+		if ( (string) $post_id !== $raw_post_id ) {
+			return $commands;
+		}
+
+		$post = self::get_eligible_cache_post( get_post( $post_id ) );
+		if ( ! $post || ! current_user_can( 'edit_post', $post_id ) ) {
+			return $commands;
+		}
+
+		$post_type = get_post_type_object( $post->post_type );
+		if ( ! $post_type instanceof \WP_Post_Type ) {
+			return $commands;
+		}
+
+		$action     = 'crp_clear_post_cache_' . $post_id;
+		$commands[] = array(
+			'type'            => 'action',
+			'slug'            => 'clear-post-cache',
+			'label'           => __( 'Clear related posts cache for this post', 'contextual-related-posts' ),
+			'keywords'        => array( 'crp', 'related', 'cache', 'clear', 'post' ),
+			'capability'      => $post_type->cap->edit_posts,
+			'ajax_action'     => $action,
+			'nonce_action'    => $action,
+			'nonce_field'     => 'security',
+			'confirm_title'   => __( 'Clear this post’s cache?', 'contextual-related-posts' ),
+			'confirm_message' => __( 'This deletes the cached related-post results for this post. They will be rebuilt when needed.', 'contextual-related-posts' ),
+			'confirm_label'   => __( 'Clear cache', 'contextual-related-posts' ),
+			'cancel_label'    => __( 'Cancel', 'contextual-related-posts' ),
+			'destructive'     => true,
+			'success_message' => __( 'Related posts cache cleared for this post.', 'contextual-related-posts' ),
+			'error_message'   => __( 'Could not clear the related posts cache for this post.', 'contextual-related-posts' ),
+		);
+
+		return $commands;
+	}
+
+	/**
+	 * Register the authenticated cache action for the post ID encoded in the AJAX action.
+	 *
+	 * @since 4.6.0
+	 */
+	private function register_post_cache_ajax_handler(): void {
+		if ( ! isset( $_POST['action'] ) || ! is_string( $_POST['action'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The action name selects the AJAX hook; the callback checks its nonce before acting.
+			return;
+		}
+
+		$action = sanitize_key( wp_unslash( $_POST['action'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The selected callback verifies the post-scoped nonce before acting.
+		if ( ! preg_match( '/^crp_clear_post_cache_([1-9][0-9]*)$/D', $action, $matches ) ) {
+			return;
+		}
+
+		$post_id = absint( $matches[1] );
+		if ( $post_id < 1 || (string) $post_id !== $matches[1] ) {
+			return;
+		}
+
+		Hook_Registry::add_action(
+			'wp_ajax_' . $action,
+			static function () use ( $action, $post_id ): void {
+				if ( ! check_ajax_referer( $action, 'security', false ) ) {
+					wp_send_json_error( array( 'message' => __( 'Security check failed.', 'contextual-related-posts' ) ), 403 );
+				}
+
+				if ( ! current_user_can( 'edit_post', $post_id ) ) {
+					wp_send_json_error( array( 'message' => __( 'You are not allowed to clear this cache.', 'contextual-related-posts' ) ), 403 );
+				}
+
+				$post = self::get_eligible_cache_post( get_post( $post_id ) );
+				if ( ! $post ) {
+					wp_send_json_error( array( 'message' => __( 'This post is no longer available.', 'contextual-related-posts' ) ), 404 );
+				}
+
+				Cache::delete_by_post_id( $post_id );
+				wp_send_json_success();
+			}
+		);
+	}
+
+	/**
+	 * Check whether a post can have its related posts cache cleared from the editor.
+	 *
+	 * @since 4.6.0
+	 *
+	 * @param mixed $post Post object to check.
+	 * @return \WP_Post|null
+	 */
+	private static function get_eligible_cache_post( $post ): ?\WP_Post {
+		if ( ! $post instanceof \WP_Post || in_array( $post->post_status, array( 'auto-draft', 'trash' ), true ) ) {
+			return null;
+		}
+
+		$post_type = get_post_type_object( $post->post_type );
+		return $post_type instanceof \WP_Post_Type && $post_type->show_ui ? $post : null;
 	}
 }

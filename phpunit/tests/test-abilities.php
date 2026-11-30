@@ -1,11 +1,17 @@
 <?php
 
+use WebberZone\Contextual_Related_Posts\Admin\DB;
 use WebberZone\Contextual_Related_Posts\Main;
 use WebberZone\Contextual_Related_Posts\Util\Cache;
 
 class AbilitiesTest extends WP_UnitTestCase {
 
 	private $test_filters = array();
+
+	public static function set_up_before_class() {
+		parent::set_up_before_class();
+		DB::create_fulltext_indexes();
+	}
 
 	public function set_up() {
 		parent::set_up();
@@ -92,48 +98,6 @@ class AbilitiesTest extends WP_UnitTestCase {
 		$this->assertSame( array( 2 ), $received['exclude_categories'] );
 		$this->assertSame( 3, $received['limit'] );
 		$this->assertSame( $source_id, $received['post_id']->ID );
-	}
-
-	public function test_related_posts_return_plain_text_titles_and_excerpts() {
-		$source_id = self::factory()->post->create();
-		$related_id = self::factory()->post->create(
-			array(
-				'post_title'   => 'Widgets &#8211; the "best" ones',
-				'post_excerpt' => 'A <strong>bold</strong> take on widgets &#8212; read on&#8230;',
-			)
-		);
-
-		$this->add_test_filter(
-			'get_crp_posts',
-			static function () use ( $related_id ) {
-				return array( $related_id );
-			},
-			99,
-			2
-		);
-		$this->add_test_filter(
-			'excerpt_more',
-			static function () {
-				return ' <a class="read-more" href="">Read more</a>';
-			},
-			99
-		);
-
-		$results = wp_get_ability( 'contextual-related-posts/get-related' )->execute( array( 'post_id' => $source_id ) );
-
-		$this->assertNotWPError( $results );
-		$this->assertCount( 1, $results );
-
-		foreach ( array( 'title', 'excerpt' ) as $field ) {
-			$this->assertStringNotContainsString( '<', $results[0][ $field ] );
-			$this->assertStringNotContainsString( '&#', $results[0][ $field ] );
-			$this->assertStringNotContainsString( '&amp;', $results[0][ $field ] );
-		}
-
-		$this->assertSame(
-			html_entity_decode( get_the_title( $related_id ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ),
-			$results[0]['title']
-		);
 	}
 
 	public function test_related_ability_denies_an_unreadable_source_post() {

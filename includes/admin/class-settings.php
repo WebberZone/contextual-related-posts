@@ -127,6 +127,9 @@ class Settings {
 			'save_changes'         => esc_html__( 'Save Changes', 'contextual-related-posts' ),
 			'reset_settings'       => esc_html__( 'Reset all settings', 'contextual-related-posts' ),
 			'reset_button_confirm' => esc_html__( 'Do you really want to reset all these settings to their default values?', 'contextual-related-posts' ),
+			'reset_button_title'   => esc_html__( 'Reset all settings?', 'contextual-related-posts' ),
+			'reset_confirm_label'  => esc_html__( 'Reset settings', 'contextual-related-posts' ),
+			'cancel_label'         => esc_html__( 'Cancel', 'contextual-related-posts' ),
 			'modified_field'       => esc_html__( 'Modified from default setting', 'contextual-related-posts' ),
 			'modified_legend'      => esc_html__( 'Setting modified from its default value', 'contextual-related-posts' ),
 			'default_label'        => esc_html__( 'Default', 'contextual-related-posts' ),
@@ -189,6 +192,10 @@ class Settings {
 			$settings_sections['woocommerce'] = __( 'WooCommerce', 'contextual-related-posts' );
 		}
 
+		if ( \crp_is_fluentcart_active() ) {
+			$settings_sections['fluentcart'] = __( 'FluentCart', 'contextual-related-posts' );
+		}
+
 		/**
 		 * Filter the array containing the settings' sections.
 		 *
@@ -233,6 +240,7 @@ class Settings {
 			'features_integration_header'    => '',
 			'enable_custom_tables'           => 1,
 			'enable_woocommerce'             => 1,
+			'enable_fluentcart'              => 1,
 			'list_general_header'            => '',
 			'add_to'                         => 'single,page',
 			'content_filter_priority'        => '999',
@@ -266,6 +274,12 @@ class Settings {
 			'daily_range'                    => 0,
 			'ordering'                       => 'relevance',
 			'random_order'                   => 0,
+			'frequency_keywords'             => 0,
+			'keyword_count'                  => 20,
+			'keyword_stopwords'              => '',
+			'keyword_keepwords'              => '',
+			'exclude_phrases'                => '',
+			'archive_recommendations'        => 0,
 			'relevance_header'               => '',
 			'relevance_threshold'            => 0,
 			'weight_title'                   => 10,
@@ -366,6 +380,15 @@ class Settings {
 			'wc_cart_upper_bound_pct'        => 20,
 			'wc_cart_heading'                => '',
 			'wc_cart_hook'                   => 'woocommerce_after_cart_table',
+			'fc_header'                      => '',
+			'fc_enable'                      => 1,
+			'fc_restrict_to_terms'           => 1,
+			'fc_exclude_out_of_stock'        => 0,
+			'fc_cart_enable'                 => 0,
+			'fc_cart_limit'                  => 4,
+			'fc_cart_target'                 => 0,
+			'fc_cart_upper_bound_pct'        => 20,
+			'fc_cart_heading'                => '',
 		);
 	}
 
@@ -436,13 +459,16 @@ class Settings {
 				'type'    => 'multicheck',
 				'default' => 'single,page',
 				'options' => array(
-					'single'            => esc_html__( 'Posts', 'contextual-related-posts' ),
-					'page'              => esc_html__( 'Pages', 'contextual-related-posts' ),
-					'home'              => esc_html__( 'Home page', 'contextual-related-posts' ),
-					'feed'              => esc_html__( 'Feeds', 'contextual-related-posts' ),
-					'category_archives' => esc_html__( 'Category archives', 'contextual-related-posts' ),
-					'tag_archives'      => esc_html__( 'Tag archives', 'contextual-related-posts' ),
-					'other_archives'    => esc_html__( 'Other archives', 'contextual-related-posts' ),
+					'single'             => esc_html__( 'Posts', 'contextual-related-posts' ),
+					'page'               => esc_html__( 'Pages', 'contextual-related-posts' ),
+					'home'               => esc_html__( 'Home page', 'contextual-related-posts' ),
+					'feed'               => esc_html__( 'Feeds', 'contextual-related-posts' ),
+					'category_archives'  => esc_html__( 'Category archives', 'contextual-related-posts' ),
+					'tag_archives'       => esc_html__( 'Tag archives', 'contextual-related-posts' ),
+					'post_type_archives' => esc_html__( 'Post type archives', 'contextual-related-posts' ),
+					'date_archives'      => esc_html__( 'Date archives', 'contextual-related-posts' ),
+					'author_archives'    => esc_html__( 'Author archives', 'contextual-related-posts' ),
+					'taxonomy_archives'  => esc_html__( 'Custom taxonomy archives', 'contextual-related-posts' ),
 				),
 			),
 			'content_filter_priority'      => array(
@@ -1084,6 +1110,57 @@ class Settings {
 			),
 		);
 
+		$settings['frequency_keywords']      = array(
+			'id'      => 'frequency_keywords',
+			'name'    => esc_html__( 'Frequency-ranked keywords', 'contextual-related-posts' ),
+			'desc'    => esc_html__( 'Use the most frequent terms instead of the opening words. Disabled by default.', 'contextual-related-posts' ),
+			'type'    => 'checkbox',
+			'default' => 0,
+			'pro'     => false,
+		);
+		$settings['keyword_count']           = array(
+			'id'      => 'keyword_count',
+			'name'    => esc_html__( 'Keyword count', 'contextual-related-posts' ),
+			'desc'    => esc_html__( 'Number of frequent terms per field, between 1 and 100.', 'contextual-related-posts' ),
+			'min'     => 1,
+			'max'     => 100,
+			'type'    => 'number',
+			'default' => 20,
+			'pro'     => true,
+		);
+		$settings['keyword_stopwords']       = array(
+			'id'      => 'keyword_stopwords',
+			'name'    => esc_html__( 'Additional stopwords', 'contextual-related-posts' ),
+			'desc'    => esc_html__( 'One word per line. These words are removed from automatic matching.', 'contextual-related-posts' ),
+			'type'    => 'textarea',
+			'default' => '',
+			'pro'     => true,
+		);
+		$settings['keyword_keepwords']       = array(
+			'id'      => 'keyword_keepwords',
+			'name'    => esc_html__( 'Keep default stopwords', 'contextual-related-posts' ),
+			'desc'    => esc_html__( 'One word per line. Restore words removed by the default stopword list.', 'contextual-related-posts' ),
+			'type'    => 'textarea',
+			'default' => '',
+			'pro'     => true,
+		);
+		$settings['exclude_phrases']         = array(
+			'id'      => 'exclude_phrases',
+			'name'    => esc_html__( 'Exclude phrases from matching', 'contextual-related-posts' ),
+			'desc'    => esc_html__( 'One phrase per line. Removes complete phrases from the source text before keyword extraction. Explicit Keyword overrides take priority.', 'contextual-related-posts' ),
+			'type'    => 'textarea',
+			'default' => '',
+			'pro'     => true,
+		);
+		$settings['archive_recommendations'] = array(
+			'id'      => 'archive_recommendations',
+			'name'    => esc_html__( 'Taxonomy archive recommendations', 'contextual-related-posts' ),
+			'desc'    => esc_html__( 'Show a related-posts list after the main archive loop, ranked using the current public taxonomy term name. Select archive locations under General settings.', 'contextual-related-posts' ),
+			'type'    => 'checkbox',
+			'default' => 0,
+			'pro'     => true,
+		);
+
 		/**
 		 * Filters the List Tuning settings array.
 		 *
@@ -1461,7 +1538,7 @@ class Settings {
 			'features_integration_header'    => array(
 				'id'   => 'features_integration_header',
 				'name' => '<h3>' . esc_html__( 'Integrations and storage', 'contextual-related-posts' ) . '</h3>',
-				'desc' => esc_html__( 'Control optional storage and WooCommerce integrations.', 'contextual-related-posts' ),
+				'desc' => esc_html__( 'Control optional storage, WooCommerce and FluentCart integrations.', 'contextual-related-posts' ),
 				'type' => 'header',
 			),
 			'enable_custom_tables'           => array(
@@ -1476,6 +1553,14 @@ class Settings {
 				'id'      => 'enable_woocommerce',
 				'name'    => esc_html__( 'WooCommerce integration', 'contextual-related-posts' ),
 				'desc'    => esc_html__( 'Loads related products and cart-related products integration when WooCommerce is active.', 'contextual-related-posts' ),
+				'type'    => 'checkbox',
+				'default' => 1,
+				'pro'     => true,
+			),
+			'enable_fluentcart'              => array(
+				'id'      => 'enable_fluentcart',
+				'name'    => esc_html__( 'FluentCart integration', 'contextual-related-posts' ),
+				'desc'    => esc_html__( 'Loads related products and cart recommendations when FluentCart is active.', 'contextual-related-posts' ),
 				'type'    => 'checkbox',
 				'default' => 1,
 				'pro'     => true,
@@ -1735,6 +1820,125 @@ class Settings {
 		 * @param array $settings WooCommerce settings array
 		 */
 		return apply_filters( self::$prefix . '_settings_woocommerce', $settings );
+	}
+
+	/**
+	 * Retrieve the array of FluentCart settings
+	 *
+	 * @since 4.6.0
+	 *
+	 * @return array FluentCart settings array
+	 */
+	public static function settings_fluentcart() {
+		$settings = array(
+			'fc_header'               => array(
+				'id'   => 'fc_header',
+				'name' => '<h3>' . esc_html__( 'FluentCart Integration', 'contextual-related-posts' ) . '</h3>',
+				'desc' => esc_html__( 'CRP ranks the products in FluentCart\'s related products section: on the product page, the Related Products block, the shortcode and the product modal. FluentCart still controls whether the section shows, how many products it lists and how they look.', 'contextual-related-posts' ),
+				'type' => 'header',
+			),
+			'fc_enable'               => array(
+				'id'      => 'fc_enable',
+				'name'    => esc_html__( 'Use CRP for related products', 'contextual-related-posts' ),
+				'desc'    => esc_html__( 'Replace FluentCart\'s category and brand match with CRP\'s relevance-ranked results.', 'contextual-related-posts' ),
+				'type'    => 'checkbox',
+				'default' => true,
+				'pro'     => true,
+			),
+			'fc_restrict_to_terms'    => array(
+				'id'      => 'fc_restrict_to_terms',
+				'name'    => esc_html__( 'Same category or brand only', 'contextual-related-posts' ),
+				'desc'    => esc_html__( 'Only show products that share a category or brand with the current product. The Related Products block\'s own category and brand toggles still apply.', 'contextual-related-posts' ),
+				'type'    => 'checkbox',
+				'default' => true,
+				'pro'     => true,
+			),
+			'fc_exclude_out_of_stock' => array(
+				'id'      => 'fc_exclude_out_of_stock',
+				'name'    => esc_html__( 'Exclude out of stock products', 'contextual-related-posts' ),
+				'desc'    => esc_html__( 'Hide products that FluentCart marks as out of stock.', 'contextual-related-posts' ),
+				'type'    => 'checkbox',
+				'default' => false,
+				'pro'     => true,
+			),
+			'fc_cart_header'          => array(
+				'id'   => 'fc_cart_header',
+				'name' => '<h3>' . esc_html__( 'Cart Related Products', 'contextual-related-posts' ) . '</h3>',
+				'desc' => esc_html__( 'Recommend available products based on the most expensive cart item. Products already in the cart are excluded. Works with the FluentCart cart and checkout blocks and shortcodes, with or without ECSI.', 'contextual-related-posts' ),
+				'type' => 'header',
+			),
+			'fc_cart_enable'          => array(
+				'id'      => 'fc_cart_enable',
+				'name'    => esc_html__( 'Enable cart related products', 'contextual-related-posts' ),
+				'desc'    => esc_html__( 'Show recommendations after the FluentCart cart and checkout, and refresh them when the cart changes.', 'contextual-related-posts' ),
+				'type'    => 'checkbox',
+				'default' => false,
+				'pro'     => true,
+			),
+			'fc_cart_limit'           => array(
+				'id'      => 'fc_cart_limit',
+				'name'    => esc_html__( 'Number of cart related products', 'contextual-related-posts' ),
+				'type'    => 'number',
+				'default' => 4,
+				'min'     => 1,
+				'max'     => 12,
+				'size'    => 'small',
+				'pro'     => true,
+			),
+			'fc_cart_target'          => array(
+				'id'                => 'fc_cart_target',
+				'name'              => esc_html__( 'Cart target amount', 'contextual-related-posts' ),
+				'desc'              => esc_html__( 'Optional target in your store currency, such as your free shipping minimum. When set, recommend physical products priced near the remaining amount or half that amount, and hide the section once the discounted item subtotal reaches the target. Zero shows ordinary recommendations. This does not change shipping charges or create a free shipping rule.', 'contextual-related-posts' ),
+				'type'              => 'number',
+				'default'           => 0,
+				'min'               => 0,
+				'max'               => 1000000000,
+				'step'              => '0.01',
+				'sanitize_callback' => array( __CLASS__, 'sanitize_fluentcart_cart_target' ),
+				'size'              => 'small',
+				'pro'               => true,
+			),
+			'fc_cart_upper_bound_pct' => array(
+				'id'      => 'fc_cart_upper_bound_pct',
+				'name'    => esc_html__( 'Price upper bound (%)', 'contextual-related-posts' ),
+				'desc'    => esc_html__( 'Allow products up to this percentage above each price band. For a remaining amount of $20 and 20%, the bands are $20–$24 and $10–$12.', 'contextual-related-posts' ),
+				'type'    => 'number',
+				'default' => 20,
+				'min'     => 0,
+				'max'     => 200,
+				'size'    => 'small',
+				'pro'     => true,
+			),
+			'fc_cart_heading'         => array(
+				'id'      => 'fc_cart_heading',
+				'name'    => esc_html__( 'Cart section heading', 'contextual-related-posts' ),
+				'desc'    => esc_html__( 'Leave empty for Recommended products or the automatic remaining-target message.', 'contextual-related-posts' ),
+				'type'    => 'text',
+				'default' => '',
+				'size'    => 'regular',
+				'pro'     => true,
+			),
+		);
+
+		/**
+		 * Filters the FluentCart settings array
+		 *
+		 * @since 4.6.0
+		 *
+		 * @param array $settings FluentCart settings array
+		 */
+		return apply_filters( self::$prefix . '_settings_fluentcart', $settings );
+	}
+
+	/**
+	 * Sanitize the FluentCart cart target in store currency units.
+	 *
+	 * @since 4.6.0
+	 * @param mixed $value Submitted amount.
+	 * @return float Valid target.
+	 */
+	public static function sanitize_fluentcart_cart_target( $value ): float {
+		return is_numeric( $value ) ? round( min( 1000000000, max( 0, (float) $value ) ), 2 ) : 0.0;
 	}
 
 	/**
@@ -2329,10 +2533,19 @@ class Settings {
 			array(
 				'security' => wp_create_nonce( 'crp-admin' ),
 				'strings'  => array(
-					'clear_cache'           => __( 'Clear cache', 'contextual-related-posts' ),
-					'clearing_cache'        => __( 'Clearing cache', 'contextual-related-posts' ),
-					'rounded_style_message' => __( 'Note: This setting cannot be changed as the Thumbnail style is set to Rounded Thumbnails or Rounded Thumbnails with Grid. You can change the style in the Styles tab.', 'contextual-related-posts' ),
-					'text_only_message'     => __( 'Note: This setting cannot be changed as the Thumbnail style is set to Text Only. You can change the style in the Styles tab.', 'contextual-related-posts' ),
+					'clear_cache'                    => __( 'Clear cache', 'contextual-related-posts' ),
+					'clearing_cache'                 => __( 'Clearing cache', 'contextual-related-posts' ),
+					'clear_cache_confirm_title'      => __( 'Clear the site-wide cache?', 'contextual-related-posts' ),
+					'clear_cache_confirm_message'    => __( 'This removes cached related-post results for the entire site and can take a while on large sites. Results will be rebuilt as posts are viewed.', 'contextual-related-posts' ),
+					'clear_cache_confirm_label'      => __( 'Clear cache', 'contextual-related-posts' ),
+					'cancel_label'                   => __( 'Cancel', 'contextual-related-posts' ),
+					'close_label'                    => __( 'Close', 'contextual-related-posts' ),
+					'clear_cache_result_title'       => __( 'Cache clear complete', 'contextual-related-posts' ),
+					'clear_cache_error_title'        => __( 'Could not clear the cache', 'contextual-related-posts' ),
+					'clear_cache_error'              => __( 'The cache could not be cleared. Please try again.', 'contextual-related-posts' ),
+					'clear_cache_dialog_unavailable' => __( 'The dialog could not be loaded. Refresh the page and try again.', 'contextual-related-posts' ),
+					'rounded_style_message'          => __( 'Note: This setting cannot be changed as the Thumbnail style is set to Rounded Thumbnails or Rounded Thumbnails with Grid. You can change the style in the Styles tab.', 'contextual-related-posts' ),
+					'text_only_message'              => __( 'Note: This setting cannot be changed as the Thumbnail style is set to Text Only. You can change the style in the Styles tab.', 'contextual-related-posts' ),
 				),
 			)
 		);

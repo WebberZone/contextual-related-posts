@@ -28,6 +28,10 @@ As the name suggests, checking this box will exclude it from the related posts l
 
 This field allows you to override the matching of the post title and post content with a specific word or phrase.
 
+## Saved-post keyword preview *(Pro only)*
+
+Available from 4.6.0. Expand **Saved-post keyword preview** to inspect the terms Contextual Related Posts uses for the saved post. Save your changes and reopen the preview to see the updated terms. The preview shows a saved **Keyword** override when set. For automatic matching controls, see [List tuning settings](https://webberzone.com/support/knowledgebase/contextual-related-posts-list-tuning-settings/).
+
 ## Exclude terms
 
 You can enter a comma-separated list of words that should be excluded. If these are found in the post title or content includes these words then it will be excluded from the list.

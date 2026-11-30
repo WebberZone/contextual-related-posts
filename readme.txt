@@ -2,7 +2,7 @@
 Tags: related posts, related, contextual related posts, similar posts, seo
 Contributors: webberzone, ajay
 Donate link: https://wzn.io/donate-crp
-Stable tag: 4.5.7
+Stable tag: 4.6.0
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -212,120 +212,38 @@ The plugin also handles SSL, resizing, and fallback mechanisms automatically for
 
 == Changelog ==
 
-= 4.5.7 =
+= 4.6.0 =
 
-Release date: 21 November 2026
-
-**Security**
-
-* Hardened the `%postname%` placeholder in the related posts heading to prevent stored cross-site scripting through post titles. Cached output is flushed once on upgrade.
-* Restricted manual related post searches to source posts the user can edit.
-* [Pro] Restricted the Query Loop block to source posts the visitor can read.
-
-= 4.5.6 =
-
-Release date: 17 November 2026
-
-**Fixed**
-
-* Related posts queries returned null or unrelated sticky posts when the source post was unavailable.
-
-= 4.5.5 =
-
-Release date: 17 November 2026
+Release date: 30 November 2026
+Release post: https://webberzone.com/announcements/contextual-related-posts-v4-6/
 
 **Added**
 
-* Save Changes button in the settings navigation.
-
-**Security**
-
-* Hardened settings imports and related-post matching on protected custom fields.
-* Hardened manual related post searches and selected post titles.
-* [Pro] Restricted block queries and sorting on protected custom fields. Use `crp_block_allowed_meta_keys` to allow specific keys.
-* [Pro] Restricted thumbnail lookups, custom-table maintenance, reindex controls, and Query Loop sort options.
-
-**Fixed**
-
-* A related posts query could cause a fatal error when its source post was unavailable.
-* Partial settings imports removed settings missing from the imported file.
-* Backslashes in Custom CSS, such as icon font codes, were removed on the front end.
-* Thumbnails without alt text omitted the empty `alt` attribute, and related post links with an empty title lacked an accessible name.
-* Changing thumbnail or related meta key settings did not clear the cache.
-
-= 4.5.4 =
-
-Release date: 3 November 2026
-
-**Security**
-
-* Hardened related posts so they include only published posts that visitors can view.
-* [Pro] Hardened the featured image REST endpoint and page builder attributes.
-
-= 4.5.3 =
-
-Release date: 1 November 2026
-
-**Fixed**
-
-* On attachment pages, and in search results that included an attachment, posts without a featured image used that attachment as their thumbnail.
-* On sites that had never saved the plugin settings, related posts from the REST API, Query Loop and `get_crp_posts()` raised PHP warnings and were not cached.
-
-= 4.5.2 =
-
-Release date: 15 October 2026
-
-**Security**
-
-* Prevented thumbnails from exposing images inside or attached to password-protected posts before the password was entered.
-* Hardened thumbnail URLs to reject unsafe protocols.
-
-**Fixed**
-
-* Malformed custom thumbnail dimensions caused PHP errors during image-size selection.
-
-= 4.5.1 =
-
-Release date: 10 October 2026
-
-**Fixed**
-
-* The deprecated `postid` argument was ignored, so `get_crp_posts()` returned posts related to the current post instead.
-* Missing FULLTEXT indexes were not recreated automatically on the free plugin, and the Tools status report showed the index schema as not installed.
-
-= 4.5.0 =
-
-Release date: 2 October 2026
-Release post: https://webberzone.com/announcements/contextual-related-posts-v4-5/
-
-**Added**
-
-* Added optional minimum relevance filtering to exclude weak matches, disabled by default and unavailable on SQLite.
-* Added a Status section to the Tools page showing database, index, cache and migration health.
-* Post edits and publishing triggered cache clearing for affected related lists.
-* Added WordPress Abilities API support for retrieving related posts, with controls for REST API and Abilities API access in the Features tab.
-* Exposed `crp_cache_time` and `crp_cache_busting_settings` filters for cache lifetime and invalidation.
-* Related posts served through the REST API worked with TranslatePress.
-* [Pro] Posts gained optional recency weighting with a configurable boost and half-life, disabled by default.
-* [Pro] Administrators gained abilities to clear the cache and set post exclusions.
-* [Pro] Added WP-CLI commands to add, remove and list post exclusions.
-* [Pro] The Tools status report gained custom-table health, index coverage and reconciliation details.
-* [Pro] Lazy-loaded related posts worked with TranslatePress.
-* [Pro] Added a standalone Advanced block with six selectable patterns and separate Settings and Styles tabs.
-* [Pro] Added a Transform option to convert supported legacy CRP Query Loop blocks to the Advanced block while preserving query settings and card content.
+* Optional frequency-ranked keywords for matching related posts.
+* Automatic related posts on post type archives.
+* An archive setting for the Related Posts widget that matches the current archive.
+* Command palette shortcuts for output settings and for clearing the site-wide or current post's cache.
+* [Pro] Keyword count, stopword and phrase controls, plus a keyword preview in the post editor.
+* [Pro] Related posts after taxonomy archive listings, ranked by the current term.
+* [Pro] Relevance-ranked FluentCart related products, enabled by default.
+* [Pro] Optional FluentCart cart and checkout recommendations, with a target amount such as a free shipping minimum.
+* [Pro] Indexing failure notices, per-post diagnostics and the last reindex result in Tools.
 
 **Changed**
 
-* Raised the minimum WordPress version to 6.9 for the Abilities API.
-* Reduced cache-clearing overhead during imports, bulk edits and menu or template saves.
-* Cleared affected related lists when posts were trashed, independently of the full-cache-flush setting.
-* Updated related-post block icons with WebberZone's amber and gold brand colors.
+* Split automatic insertion settings for custom taxonomy, author and date archives while preserving existing selections.
+* Stopped automatic related posts on WooCommerce and FluentCart cart, checkout and account pages.
+* Replaced browser confirmations with keyboard-accessible dialogs and kept cache results visible until dismissed.
 
 **Fixed**
 
-* Cached related posts remained stale after ranking settings changed or settings were reset.
-* Cached related posts remained stale after Quick Edit, Bulk Edit, scheduled publishing and other saves without the plugin's meta box.
-* Cached output could show another language's titles and links on WPML, Polylang and TranslatePress sites.
+* Site-wide cache clearing could miscount deleted keys or report success after a database error.
+* [Pro] Custom-table reindexing could report success in Tools or WP-CLI after failed writes.
+* [Pro] A forced reindex could continue after failing to reset the index.
+* [Pro] Network Tools did not display results after custom-table maintenance.
+* [Pro] Network Tools could not reindex custom tables when the primary site lacked Pro access.
+* [Pro] Rebuilding custom-table FULLTEXT indexes reported failure when an index was already missing.
+* [Pro] Advanced block image styles could be lost when images rendered through a template.
 
 = Earlier versions =
 
@@ -333,8 +251,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.5.7 =
-Security fixes. Update recommended.
-
-= 4.5.6 =
-Fixes related post queries when a source post is unavailable.
+= 4.6.0 =
+Optional keyword ranking and related posts on archives. Existing archive selections carry over. CRP Pro ranks FluentCart’s existing related products by default. Cart and checkout recommendations stay off until you enable them.

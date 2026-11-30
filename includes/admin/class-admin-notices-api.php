@@ -43,6 +43,7 @@ class Admin_Notices_API {
 
 		Hook_Registry::add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 		Hook_Registry::add_action( 'admin_notices', array( $this, 'display_notices' ) );
+		Hook_Registry::add_action( 'network_admin_notices', array( $this, 'display_notices' ) );
 		Hook_Registry::add_action( "wp_ajax_{$this->prefix}_dismiss_notice", array( $this, 'handle_notice_dismissal' ) );
 	}
 
