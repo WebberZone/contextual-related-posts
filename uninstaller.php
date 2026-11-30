@@ -62,7 +62,7 @@ function crp_delete_data() {
 
 		// Delete custom tables options.
 		delete_option( 'wz_posts_custom_tables_ready' );
-		delete_option( 'crp_last_scheduled_index_counts' );
+		delete_option( 'crp_last_reindex_result' );
 
 		// Delete block settings.
 		delete_option( 'crp_related_posts_pro_blocks_settings' );
