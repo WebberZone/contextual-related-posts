@@ -222,7 +222,8 @@ The plugin also handles SSL, resizing, and fallback mechanisms automatically for
 * Command palette shortcuts for output settings and for clearing the site-wide or current post's cache.
 * [Pro] Keyword count, stopword and phrase controls, plus a keyword preview in the post editor.
 * [Pro] Related posts after taxonomy archive listings, ranked by the current term.
-* [Pro] Relevance-ranked FluentCart product recommendations and suggestions on cart and checkout pages.
+* [Pro] Relevance-ranked FluentCart related products, enabled by default.
+* [Pro] Optional FluentCart cart and checkout recommendations, with a target amount such as a free shipping minimum.
 
 **Changed**
 
@@ -356,4 +357,4 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 == Upgrade Notice ==
 
 = 4.6.0 =
-Adds optional keyword matching and related posts on archives. Existing archive selections carry over. Pro adds FluentCart recommendations and fixes Network Tools reindexing and index rebuild feedback.
+Adds optional keyword matching and related posts on archives. Archive selections carry over. Pro now ranks FluentCart related products automatically; turn off Use CRP for related products to keep FluentCart's own. Fixes Network Tools reindexing.
