@@ -214,6 +214,8 @@ The plugin also handles SSL, resizing, and fallback mechanisms automatically for
 
 = 4.6.0 =
 
+Release post: https://webberzone.com/announcements/contextual-related-posts-v4-6/
+
 **Added**
 
 * Optional frequency-ranked keywords for matching related posts.
