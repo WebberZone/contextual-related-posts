@@ -165,3 +165,25 @@ If entered, posts containing any of these words are matched in addition to the c
 If entered, the related posts will exclude posts that contain any of the specified terms. Separate terms with commas. A term may contain spaces, so `black friday` is matched as a phrase rather than as two separate words. e.g. apple,black friday,coding
 
 This setting is now applied to the related posts query site-wide; previously it was only honored per post via the metabox's **Exclude terms** field.
+
+### Frequency-ranked keywords
+
+Available in Free and Pro from 4.6.0. Off by default. Turn this on to rank terms by how often they occur in the title and, when content matching is enabled, in up to the first 100,000 bytes of the post body.
+
+### Keyword count *(Pro only)*
+
+Available from 4.6.0. Sets how many frequent terms to use per field when **Frequency-ranked keywords** is on. Accepts 1 to 100 and defaults to 20.
+
+### Stopwords and phrases *(Pro only)*
+
+Available from 4.6.0. These controls apply to automatic keyword extraction with either keyword ranking mode. All three fields are empty by default.
+
+- **Additional stopwords** removes extra words from automatic matching. Enter one word per line.
+- **Keep default stopwords** restores words that the default stopword list removes. Enter one word per line.
+- **Exclude phrases from matching** removes complete phrases from the source text before extracting keywords. Enter one phrase per line. This differs from **Exclude posts that contain these words**, which filters candidate posts out of the results.
+
+A per-post **Keyword** override takes priority. Use the [saved-post keyword preview](https://webberzone.com/support/knowledgebase/contextual-related-posts-metabox/) to see the matching terms.
+
+### Taxonomy archive recommendations *(Pro only)*
+
+Available from 4.6.0 and off by default. Enable this setting and select the applicable category, tag or custom taxonomy archive locations in [General settings](https://webberzone.com/support/knowledgebase/contextual-related-posts-general-settings/). Contextual Related Posts ranks matches using the current term name and shows one list after the main archive loop.
