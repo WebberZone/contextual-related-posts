@@ -212,6 +212,12 @@ The plugin also handles SSL, resizing, and fallback mechanisms automatically for
 
 == Changelog ==
 
+= 4.6.1 =
+
+**Fixed**
+
+* Destructive admin buttons, such as resetting settings or recreating tables, ran without asking for confirmation when the dialog script failed to load. They now fall back to the browser's confirmation prompt.
+
 = 4.6.0 =
 
 Release date: 30 November 2026
@@ -238,12 +244,6 @@ Release post: https://webberzone.com/announcements/contextual-related-posts-v4-6
 **Fixed**
 
 * Site-wide cache clearing could miscount deleted keys or report success after a database error.
-* [Pro] Custom-table reindexing could report success in Tools or WP-CLI after failed writes.
-* [Pro] A forced reindex could continue after failing to reset the index.
-* [Pro] Network Tools did not display results after custom-table maintenance.
-* [Pro] Network Tools could not reindex custom tables when the primary site lacked Pro access.
-* [Pro] Rebuilding custom-table FULLTEXT indexes reported failure when an index was already missing.
-* [Pro] Advanced block image styles could be lost when images rendered through a template.
 
 = Earlier versions =
 
