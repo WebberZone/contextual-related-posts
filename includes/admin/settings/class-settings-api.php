@@ -1164,6 +1164,8 @@ class Settings_API {
 							'data-wz-cancel-label'        => $this->translation_strings['cancel_label'],
 							'data-wz-confirm-destructive' => 'true',
 							'onclick'                     => "return !!window.wzDialogV1 || window.confirm( this.getAttribute( 'data-wz-confirm' ) );",
+							'disabled'                    => 'disabled',
+							'data-wz-enable-with-js'      => '1',
 						)
 					);
 

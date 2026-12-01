@@ -56,6 +56,13 @@ class Dialog {
 			);
 		}
 
+		static $enabler_added = false;
+		if ( ! $enabler_added ) {
+			$enabler_added = true;
+			// Confirmed actions render disabled so they fail closed without JavaScript; this inline script still runs if dialog.js fails to load.
+			wp_add_inline_script( self::SCRIPT_HANDLE, "document.querySelectorAll('[data-wz-enable-with-js]').forEach(function(el){el.disabled=false;});" );
+		}
+
 		wp_enqueue_script( self::SCRIPT_HANDLE );
 		wp_enqueue_style( self::SCRIPT_HANDLE );
 	}

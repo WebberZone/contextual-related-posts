@@ -140,7 +140,7 @@ class Tools_Page {
 						<p>
 							<?php
 								printf(
-									'<input name="crp_recreate_indices" type="submit" id="crp_recreate_indices" class="button button-secondary" value="%2$s" data-wz-confirm="%1$s" data-wz-confirm-title="%3$s" data-wz-confirm-label="%2$s" data-wz-cancel-label="%4$s" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( \'data-wz-confirm\' ) );" />',
+									'<input name="crp_recreate_indices" type="submit" id="crp_recreate_indices" class="button button-secondary" value="%2$s" data-wz-confirm="%1$s" data-wz-confirm-title="%3$s" data-wz-confirm-label="%2$s" data-wz-cancel-label="%4$s" data-wz-confirm-destructive="true" onclick="return !!window.wzDialogV1 || window.confirm( this.getAttribute( \'data-wz-confirm\' ) );" disabled data-wz-enable-with-js />',
 									esc_attr__( 'Are you sure you want to recreate the index?', 'contextual-related-posts' ),
 									esc_attr__( 'Recreate Index', 'contextual-related-posts' ),
 									esc_attr__( 'Recreate the FULLTEXT index?', 'contextual-related-posts' ),
