@@ -214,6 +214,8 @@ The plugin also handles SSL, resizing, and fallback mechanisms automatically for
 
 = 4.6.1 =
 
+Release date: 2 December 2026
+
 **Fixed**
 
 * Destructive admin buttons, such as resetting settings or recreating tables, ran without asking for confirmation when the dialog script failed to load. They now fall back to the browser's confirmation prompt, and stay disabled when JavaScript is off.
@@ -252,5 +254,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.6.0 =
-Optional keyword ranking and related posts on archives. Existing archive selections carry over. CRP Pro ranks FluentCart’s existing related products by default. Cart and checkout recommendations stay off until you enable them.
+= 4.6.1 =
+Fixes a fatal error on pages where another plugin, such as The Events Calendar, sets a placeholder post. Confirmed admin actions now ask for confirmation even if the dialog script fails to load.
