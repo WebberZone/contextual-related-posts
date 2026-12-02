@@ -1006,7 +1006,9 @@ class Display {
 			return $content;
 		}
 
-		if ( Commerce_Pages::exclude_automatic_output( $post ) ) {
+		// Some plugins (e.g. The Events Calendar) set a stdClass placeholder as the global $post.
+		$current_post = get_post( $post );
+		if ( $current_post && Commerce_Pages::exclude_automatic_output( $current_post ) ) {
 			return $content;
 		}
 
