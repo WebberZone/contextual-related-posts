@@ -96,6 +96,7 @@ class Admin_Notices_API {
 	 *     @type array   $screens      Array of screens to show notice on. Empty means all screens.
 	 *     @type string  $capability   Capability required to see the notice.
 	 *     @type array   $conditions   Array of callbacks to determine if notice should show.
+	 *     @type bool    $network      Whether to also show the notice on network admin screens. Default false.
 	 * }
 	 */
 	public function register_notice( array $notice ) {
@@ -110,6 +111,7 @@ class Admin_Notices_API {
 			'screens'       => array(),
 			'capability'    => 'manage_options',
 			'conditions'    => array(),
+			'network'       => false,
 		);
 
 		$notice = wp_parse_args( $notice, $default_notice );
@@ -143,6 +145,10 @@ class Admin_Notices_API {
 
 			// Skip if user doesn't have capability.
 			if ( ! current_user_can( $notice['capability'] ) ) {
+				continue;
+			}
+
+			if ( is_network_admin() && ! $notice['network'] ) {
 				continue;
 			}
 
