@@ -212,6 +212,12 @@ The plugin also handles SSL, resizing, and fallback mechanisms automatically for
 
 == Changelog ==
 
+= 4.7.0 =
+
+**Added**
+
+* Expiration dates and dismissal scopes for admin notices.
+
 = 4.6.1 =
 
 Release date: 2 December 2026
