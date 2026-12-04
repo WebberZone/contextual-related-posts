@@ -218,6 +218,10 @@ The plugin also handles SSL, resizing, and fallback mechanisms automatically for
 
 * Expiration dates and dismissal scopes for admin notices.
 
+**Changed**
+
+* [Pro] Site targeting in WP-CLI commands uses `--site-url` to avoid WP-CLI's global `--url` option.
+
 = 4.6.1 =
 
 Release date: 2 December 2026
