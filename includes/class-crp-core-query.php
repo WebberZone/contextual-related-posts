@@ -1842,7 +1842,7 @@ class CRP_Core_Query {
 	 */
 	public function should_cache() {
 		return ! empty( $this->query_args['cache_posts'] ) &&
-				! ( is_preview() || is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) );
+				! ( is_preview() || is_admin() || Display::rest_request_blocks_cache() );
 	}
 
 	/**

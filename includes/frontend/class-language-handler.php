@@ -22,6 +22,24 @@ if ( ! defined( 'WPINC' ) ) {
 class Language_Handler {
 
 	/**
+	 * WPML language code active before a lazy-load REST render.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @var string|null
+	 */
+	private static $wpml_language_before;
+
+	/**
+	 * Whether this request temporarily switched the WPML language.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @var bool
+	 */
+	private static $wpml_language_switched = false;
+
+	/**
 	 * Constructor.
 	 *
 	 * @since 3.5.0
@@ -226,6 +244,121 @@ class Language_Handler {
 		 * @param string $language Current language code, or an empty string.
 		 */
 		return (string) apply_filters( 'crp_cache_language', $language );
+	}
+
+	/**
+	 * Whether the lazy-load HTML route may use the public cache for this multilingual request.
+	 *
+	 * Polylang sets the request language from `lang` in REST bootstrap; WPML is switched in
+	 * enter_lazy_load_rest_language(). Caching is allowed only when `lang` matches the active
+	 * request language so invalid codes cannot populate another language's slot.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @param \WP_REST_Request $request REST request.
+	 * @return bool
+	 */
+	public static function lazy_load_rest_language_matches_request( \WP_REST_Request $request ): bool {
+		$requested = sanitize_key( (string) $request->get_param( 'lang' ) );
+
+		if ( '' === $requested ) {
+			return false;
+		}
+
+		if ( function_exists( 'pll_current_language' ) ) {
+			$current = (string) \pll_current_language( 'slug' );
+
+			return '' !== $current && $requested === $current;
+		}
+
+		if ( class_exists( 'SitePress' ) ) {
+			$validated = self::get_validated_wpml_rest_language( $request );
+
+			if ( '' === $validated ) {
+				return false;
+			}
+
+			$current = (string) apply_filters( 'wpml_current_language', null );
+
+			return $validated === $current;
+		}
+
+		return true;
+	}
+
+	/**
+	 * Validate a WPML language code from the lazy-load HTML REST route.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @param \WP_REST_Request $request REST request.
+	 * @return string Active language code, or an empty string when invalid.
+	 */
+	public static function get_validated_wpml_rest_language( \WP_REST_Request $request ): string {
+		if ( ! class_exists( 'SitePress' ) ) {
+			return '';
+		}
+
+		$language = sanitize_key( (string) $request->get_param( 'lang' ) );
+
+		if ( '' === $language ) {
+			return '';
+		}
+
+		$active = apply_filters( 'wpml_active_languages', null );
+
+		if ( ! is_array( $active ) || ! isset( $active[ $language ] ) ) {
+			return '';
+		}
+
+		return $language;
+	}
+
+	/**
+	 * Switch WPML to the language requested by the lazy-load HTML route.
+	 *
+	 * Polylang handles REST language switching itself; this is a no-op when Polylang is active.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @param \WP_REST_Request $request REST request.
+	 * @return void
+	 */
+	public static function enter_lazy_load_rest_language( \WP_REST_Request $request ): void {
+		if ( function_exists( 'pll_current_language' ) || ! class_exists( 'SitePress' ) ) {
+			return;
+		}
+
+		$language = self::get_validated_wpml_rest_language( $request );
+
+		if ( '' === $language ) {
+			return;
+		}
+
+		self::$wpml_language_before   = apply_filters( 'wpml_current_language', null );
+		self::$wpml_language_switched = true;
+
+		/** This action is documented by WPML. */
+		do_action( 'wpml_switch_language', $language );
+	}
+
+	/**
+	 * Restore the WPML language active before enter_lazy_load_rest_language().
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return void
+	 */
+	public static function leave_lazy_load_rest_language(): void {
+		if ( ! self::$wpml_language_switched ) {
+			return;
+		}
+
+		/** This action is documented by WPML. */
+		do_action( 'wpml_switch_language', self::$wpml_language_before );
+
+		self::$wpml_language_switched = false;
+		self::$wpml_language_before   = null;
 	}
 
 	/**

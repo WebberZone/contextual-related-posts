@@ -462,6 +462,40 @@ class Display {
 	}
 
 	/**
+	 * Whether this REST request may use the shared public cache.
+	 *
+	 * Set only for the signed lazy-load HTML route, and only for an anonymous
+	 * request. Every other REST caller keeps the uncached path.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @var bool
+	 */
+	private static $public_rest_cache_allowed = false;
+
+	/**
+	 * Allow or revoke public-cache use for the current REST request.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @param bool $allowed Whether this request may read and write the public cache.
+	 */
+	public static function set_public_rest_cache_allowed( bool $allowed ): void {
+		self::$public_rest_cache_allowed = $allowed;
+	}
+
+	/**
+	 * Whether the current request is a REST request that must not touch the cache.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return bool
+	 */
+	public static function rest_request_blocks_cache(): bool {
+		return defined( 'REST_REQUEST' ) && REST_REQUEST && ! self::$public_rest_cache_allowed;
+	}
+
+	/**
 	 * Check if the output should be cached.
 	 *
 	 * @since 3.5.0
@@ -473,7 +507,7 @@ class Display {
 		return ! empty( $args['cache'] ) &&
 				! is_user_logged_in() &&
 				empty( $_COOKIE[ 'wp-postpass_' . COOKIEHASH ] ) &&
-				! ( is_preview() || is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) );
+				! ( is_preview() || is_admin() || self::rest_request_blocks_cache() );
 	}
 
 	/**

@@ -90,39 +90,27 @@ class Admin_Notices_API {
 	 *     @type string  $message      Notice message.
 	 *     @type string  $type         Notice type. Either 'error', 'warning', 'success' or 'info'.
 	 *     @type bool    $dismissible  Whether the notice is dismissible.
-	 *     @type int     $dismiss_time  Dismiss time in seconds. Default 0 (permanent).
-	 *     @type string  $dismiss_scope Dismissal scope: 'user', 'site', or 'legacy' (default).
-	 *     @type int     $expires_at    Unix timestamp after which the notice is hidden. Default 0 (no expiry).
+	 *     @type int     $dismiss_time Dismiss time in seconds. Default 0 (permanent).
 	 *     @type array   $screens      Array of screens to show notice on. Empty means all screens.
 	 *     @type string  $capability   Capability required to see the notice.
 	 *     @type array   $conditions   Array of callbacks to determine if notice should show.
-	 *     @type bool    $network      Whether to also show the notice on network admin screens. Default false.
 	 * }
 	 */
 	public function register_notice( array $notice ) {
 		$default_notice = array(
-			'id'            => '',
-			'message'       => '',
-			'type'          => 'info',
-			'dismissible'   => true,
-			'dismiss_time'  => 0,
-			'dismiss_scope' => 'legacy',
-			'expires_at'    => 0,
-			'screens'       => array(),
-			'capability'    => 'manage_options',
-			'conditions'    => array(),
-			'network'       => false,
+			'id'           => '',
+			'message'      => '',
+			'type'         => 'info',
+			'dismissible'  => true,
+			'dismiss_time' => 0,
+			'screens'      => array(),
+			'capability'   => 'manage_options',
+			'conditions'   => array(),
 		);
 
 		$notice = wp_parse_args( $notice, $default_notice );
 
 		if ( empty( $notice['id'] ) || empty( $notice['message'] ) ) {
-			return;
-		}
-
-		$notice['dismiss_time'] = absint( $notice['dismiss_time'] );
-		$notice['expires_at']   = absint( $notice['expires_at'] );
-		if ( ! in_array( $notice['dismiss_scope'], array( 'legacy', 'user', 'site' ), true ) ) {
 			return;
 		}
 
@@ -139,26 +127,13 @@ class Admin_Notices_API {
 		}
 
 		foreach ( $this->notices as $notice ) {
-			if ( $notice['expires_at'] && time() >= $notice['expires_at'] ) {
-				continue;
-			}
-
 			// Skip if user doesn't have capability.
 			if ( ! current_user_can( $notice['capability'] ) ) {
 				continue;
 			}
 
-			if ( is_network_admin() && ! $notice['network'] ) {
-				continue;
-			}
-
 			// Skip if not on correct screen.
 			if ( ! empty( $notice['screens'] ) && ! in_array( $screen->id, $notice['screens'], true ) ) {
-				continue;
-			}
-
-			// Skip if notice is dismissed.
-			if ( $this->is_notice_dismissed( $notice['id'] ) ) {
 				continue;
 			}
 
@@ -169,19 +144,22 @@ class Admin_Notices_API {
 				}
 			}
 
+			// Skip if notice is dismissed.
+			if ( $this->is_notice_dismissed( $notice['id'] ) ) {
+				continue;
+			}
+
 			$class = 'notice notice-' . $notice['type'];
 			if ( $notice['dismissible'] ) {
 				$class .= ' is-dismissible';
 			}
 
 			printf(
-				'<div class="%1$s" data-notice-id="%2$s" data-dismiss-time="%3$s" data-notice-prefix="%4$s" data-dismiss-scope="%5$s" data-dismiss-nonce="%6$s">%7$s</div>',
+				'<div class="%1$s" data-notice-id="%2$s" data-dismiss-time="%3$s" data-notice-prefix="%4$s">%5$s</div>',
 				esc_attr( $class ),
 				esc_attr( $notice['id'] ),
 				esc_attr( $notice['dismiss_time'] ),
 				esc_attr( $this->prefix ),
-				esc_attr( $notice['dismiss_scope'] ),
-				esc_attr( wp_create_nonce( $this->dismiss_nonce_action( $notice['id'], $notice['dismiss_scope'], $notice['dismiss_time'] ) ) ),
 				wp_kses_post( $notice['message'] )
 			);
 		}
@@ -197,28 +175,19 @@ class Admin_Notices_API {
 			wp_die();
 		}
 
-		$notice_id    = isset( $_POST['notice_id'] ) && is_string( $_POST['notice_id'] ) ? sanitize_key( wp_unslash( $_POST['notice_id'] ) ) : '';
-		$dismiss_time = isset( $_POST['dismiss_time'] ) && is_scalar( $_POST['dismiss_time'] ) ? absint( wp_unslash( $_POST['dismiss_time'] ) ) : 0;
-		$scope        = isset( $_POST['dismiss_scope'] ) && is_string( $_POST['dismiss_scope'] ) ? sanitize_key( wp_unslash( $_POST['dismiss_scope'] ) ) : '';
-		$notice_nonce = isset( $_POST['dismiss_nonce'] ) && is_string( $_POST['dismiss_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['dismiss_nonce'] ) ) : '';
+		$notice_id    = isset( $_POST['notice_id'] ) ? sanitize_key( $_POST['notice_id'] ) : '';
+		$dismiss_time = isset( $_POST['dismiss_time'] ) ? absint( $_POST['dismiss_time'] ) : 0;
 
-		if ( ! $notice_id || ! in_array( $scope, array( 'legacy', 'user', 'site' ), true ) || ! wp_verify_nonce( $notice_nonce, $this->dismiss_nonce_action( $notice_id, $scope, $dismiss_time ) ) ) {
+		if ( ! $notice_id ) {
 			wp_die();
 		}
 
 		$key = "{$this->prefix}_notice_dismissed_{$notice_id}";
-		if ( 'legacy' === $scope ) {
-			$scope = $dismiss_time ? 'site' : 'user';
-		}
 
-		if ( 'site' === $scope ) {
-			if ( $dismiss_time ) {
-				set_transient( $key, true, $dismiss_time );
-			} else {
-				update_option( $key, true, false );
-			}
+		if ( $dismiss_time ) {
+			set_transient( $key, true, $dismiss_time );
 		} else {
-			update_user_meta( get_current_user_id(), $key, $dismiss_time ? time() + $dismiss_time : true );
+			update_user_meta( get_current_user_id(), $key, true );
 		}
 
 		wp_die();
@@ -239,27 +208,10 @@ class Admin_Notices_API {
 
 		$key = "{$this->prefix}_notice_dismissed_{$notice_id}";
 
-		$scope = $notice['dismiss_scope'];
-		if ( 'legacy' === $scope ) {
-			$scope = $notice['dismiss_time'] ? 'site' : 'user';
+		if ( $notice['dismiss_time'] ) {
+			return (bool) get_transient( $key );
 		}
 
-		if ( 'site' === $scope ) {
-			return $notice['dismiss_time'] ? (bool) get_transient( $key ) : (bool) get_option( $key );
-		}
-
-		$value = get_user_meta( get_current_user_id(), $key, true );
-		return $notice['dismiss_time'] ? (int) $value > time() : (bool) $value;
-	}
-	/**
-	 * Build the nonce action for a notice's dismissal policy.
-	 *
-	 * @param string $notice_id Notice ID.
-	 * @param string $scope Dismissal scope.
-	 * @param int    $dismiss_time Dismissal duration.
-	 * @return string Nonce action.
-	 */
-	protected function dismiss_nonce_action( $notice_id, $scope, $dismiss_time ) {
-		return "{$this->prefix}_dismiss_notice_{$notice_id}_{$scope}_{$dismiss_time}";
+		return (bool) get_user_meta( get_current_user_id(), $key, true );
 	}
 }

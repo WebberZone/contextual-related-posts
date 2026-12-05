@@ -212,15 +212,7 @@ The plugin also handles SSL, resizing, and fallback mechanisms automatically for
 
 == Changelog ==
 
-= 4.7.0 =
-
-**Added**
-
-* Expiration dates and dismissal scopes for admin notices.
-
-**Changed**
-
-* [Pro] Site targeting in WP-CLI commands uses `--site-url` to avoid WP-CLI's global `--url` option.
+= 4.6.2 =
 
 = 4.6.1 =
 
@@ -264,5 +256,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.6.1 =
-Fixes a fatal error on pages where another plugin, such as The Events Calendar, sets a placeholder post. Confirmed admin actions now ask for confirmation even if the dialog script fails to load.
+= 4.6.2 =
+Version aligns with the in-progress 4.6.2 release line. See Contextual Related Posts Pro for Pro-only changes in this release.
