@@ -84,7 +84,7 @@ Clear all cached related posts data.
 **Options:**
 
 - `--network`: Clear cache for all sites in a multisite network
-- `--url=<url>`: Clear cache for specific site URL (multisite only)
+- `--site-url=<url>`: Clear cache for specific site URL (multisite only)
 - `--blog-id=<id>`: Clear cache for specific blog ID (multisite only)
 - `--verbose`: Show detailed output
 
@@ -103,7 +103,7 @@ Enable the CRP cache system.
 **Options:**
 
 - `--type=<type>`: Cache type to enable (posts, html, all) (default: all)
-- `--url=<url>`: Specific site URL to enable cache for (multisite only)
+- `--site-url=<url>`: Specific site URL to enable cache for (multisite only)
 - `--network`: Enable cache for all sites in the network
 - `--blog-id=<id>`: Specific blog ID to enable cache for (multisite only)
 
@@ -122,7 +122,7 @@ Disable the CRP cache system.
 **Options:**
 
 - `--type=<type>`: Cache type to disable (posts, html, all) (default: all)
-- `--url=<url>`: Specific site URL to disable cache for (multisite only)
+- `--site-url=<url>`: Specific site URL to disable cache for (multisite only)
 - `--network`: Disable cache for all sites in the network
 - `--blog-id=<id>`: Specific blog ID to disable cache for (multisite only)
 
@@ -171,7 +171,7 @@ Show cache keys for posts.
 **Options:**
 
 - `--post-id=<ids>`: Comma-separated list of post IDs to show keys for
-- `--url=<url>`: Specific site URL (multisite only)
+- `--site-url=<url>`: Specific site URL (multisite only)
 - `--blog-id=<id>`: Specific blog ID (multisite only)
 - `--verbose`: Show detailed output including cache values (posts only)
 
@@ -526,7 +526,7 @@ Show related posts for a specific post.
 Options:
 
 - `--limit=<number>`: Number of related posts to show. Default: 10.
-- `--url=<url>`: Site URL on multisite.
+- `--site-url=<url>`: Site URL on multisite.
 - `--blog-id=<id>`: Site ID on multisite.
 - `--format=<format>`: Output format: table, JSON, CSV, or YAML.
 
