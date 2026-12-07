@@ -138,7 +138,7 @@ Contextual Related Posts doesn’t collect personal data or send information to 
 
 Love Contextual Related Posts? Help keep it alive!
 
-You can [donate](https://wzn.io/donate-crp) or upgrade to [CRP Pro](https://webberzone.com/plugins/contextual-related-posts/pro/) — both help support development and support.
+You can [donate](https://webberzone.com/go/donate-crp) or upgrade to [CRP Pro](https://webberzone.com/plugins/contextual-related-posts/pro/) — both help support development and support.
 
 ### Contribute
 

@@ -1,7 +1,7 @@
 === Contextual Related Posts ===
 Tags: related posts, related, contextual related posts, similar posts, seo
 Contributors: webberzone, ajay
-Donate link: https://wzn.io/donate-crp
+Donate link: https://webberzone.com/go/donate-crp
 Stable tag: 4.6.1
 Requires at least: 6.9
 Tested up to: 7.2
@@ -118,7 +118,7 @@ Contextual Related Posts doesn’t collect personal data or send information to 
 
 Love Contextual Related Posts? Help keep it alive!
 
-You can [donate](https://wzn.io/donate-crp) or upgrade to [CRP Pro](https://webberzone.com/plugins/contextual-related-posts/pro/) — both help support development and support.
+You can [donate](https://webberzone.com/go/donate-crp) or upgrade to [CRP Pro](https://webberzone.com/plugins/contextual-related-posts/pro/) — both help support development and support.
 
 ### Contribute
 
