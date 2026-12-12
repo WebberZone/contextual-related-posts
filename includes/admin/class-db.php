@@ -271,7 +271,6 @@ class Db {
 		$indexes  = self::get_fulltext_indexes();
 		$statuses = array();
 		$aliases  = is_array( $installed_names ) ? self::get_legacy_index_aliases() : array();
-		$aliases  = is_array( $installed_names ) ? self::get_legacy_index_aliases() : array();
 
 		// Check if each index is installed and add to the report.
 		foreach ( $indexes as $index => $columns ) {

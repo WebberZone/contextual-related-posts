@@ -38,7 +38,14 @@ class CRPFallbackTest extends WP_UnitTestCase {
 			$html = get_crp( $args );
 			$this->assertStringContainsString( 'crp_fallback', $html );
 			$this->assertStringContainsString( 'Recent candidate', $html );
+			$this->assertEmpty( ( new CRP_Query( array( '_crp_archive_context' => true, 'cache_posts' => false ) + $args ) )->posts );
 			$matches = array( get_post( $older ) );
+			$this->assertStringContainsString( 'crp_fallback', get_crp( $args ) );
+			foreach ( array_keys( get_post_meta( $source ) ) as $meta_key ) {
+				if ( 0 === strpos( $meta_key, '_crp_cache_expires_p_' ) && '_empty' === substr( $meta_key, -6 ) ) {
+					update_post_meta( $source, $meta_key, time() - 1 );
+				}
+			}
 			$html = get_crp( $args );
 			$this->assertStringNotContainsString( 'crp_fallback', $html );
 			$this->assertStringContainsString( 'Genuine match', $html );

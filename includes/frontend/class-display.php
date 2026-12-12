@@ -156,7 +156,7 @@ class Display {
 		$query_args['post_id']   = $args['post_id'] ?? $post->ID;
 		$results                 = self::resolve_posts( $query_args );
 		$args['crp_is_fallback'] = ! empty( $query_args['crp_is_fallback'] );
-		$cache_output            = empty( $query_args['crp_supplements_attempted'] ) && self::should_cache( $args );
+		$cache_output            = empty( $query_args['crp_has_supplements'] ) && empty( $query_args['crp_empty_fallback_attempted'] ) && self::should_cache( $args );
 		if ( $args['crp_is_fallback'] ) {
 			$args['limit'] = count( (array) $results );
 		}
@@ -309,7 +309,7 @@ class Display {
 			$output .= apply_filters( 'crp_clearfix', $clearfix, $args );
 
 		} else {
-			$output .= ( 'custom_text' !== $args['blank_output'] ) ? ' ' : '<p>' . $args['blank_output_text'] . '</p>';
+			$output .= in_array( $args['blank_output'], array( 'blank', 'fallback' ), true ) ? ' ' : '<p>' . $args['blank_output_text'] . '</p>';
 		}// End if.
 
 		if ( $args['show_credit'] ) {
@@ -326,7 +326,7 @@ class Display {
 		// Check if the opening list tag is missing in the output, it means all of our results were eliminated cause of the category filter.
 		if ( ! empty( $args['before_list_item'] ) && false === strpos( $output, $args['before_list_item'] ) ) {
 			$output  = '<div id="crp_related">';
-			$output .= ( 'custom_text' !== $args['blank_output'] ) ? ' ' : '<p>' . $args['blank_output_text'] . '</p>';
+			$output .= in_array( $args['blank_output'], array( 'blank', 'fallback' ), true ) ? ' ' : '<p>' . $args['blank_output_text'] . '</p>';
 		}
 
 		$output .= '</div>'; // Closing div of 'crp_related'.
@@ -384,8 +384,9 @@ class Display {
 	private static function resolve_posts( &$args ) {
 		$get_crp_posts = new \CRP_Query( $args );
 		if ( is_array( $args ) && $get_crp_posts->get( 'crp_supplements_attempted' ) ) {
-			$args['crp_is_fallback']           = (bool) $get_crp_posts->get( 'crp_is_fallback' );
-			$args['crp_supplements_attempted'] = true;
+			$args['crp_is_fallback']              = (bool) $get_crp_posts->get( 'crp_is_fallback' );
+			$args['crp_has_supplements']          = (bool) $get_crp_posts->get( 'crp_has_supplements' );
+			$args['crp_empty_fallback_attempted'] = (bool) $get_crp_posts->get( 'crp_empty_fallback_attempted' );
 		}
 
 		/**

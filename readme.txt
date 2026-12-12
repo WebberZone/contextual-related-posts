@@ -210,6 +210,12 @@ If you enable thumbnails, the plugin will try to find the correct thumbnail in t
 
 The plugin also handles SSL, resizing, and fallback mechanisms automatically for each step.
 
+= Where do fallback posts appear? =
+
+In the Output tab, choose what to show when no posts match. This setting also applies to shortcodes, blocks, `get_crp_posts()`, REST requests and Query Loops that use the related posts query. Archive recommendations and queries with an offset skip fallback and random fill. In Pro, random fill requires a minimum relevance of zero.
+
+When the post cache is enabled, CRP caches genuine matches. If there are no matches and fallback is enabled, CRP checks again within an hour by default. You can change this interval with `crp_fallback_cache_time`. Pro’s `wp crp cache warm` command follows the same rules. CRP chooses supplemental posts when it renders the list.
+
 == Changelog ==
 
 = 4.7.0 =
@@ -221,6 +227,9 @@ The plugin also handles SSL, resizing, and fallback mechanisms automatically for
 * [Pro] Fallback sources for each post type, including random posts, shared taxonomy terms, manual selections and cornerstone posts.
 * [Pro] Separate heading and post count for fallback lists.
 * [Pro] Option to fill short lists with random posts after the related posts.
+* Filters `crp_fallback_heading`, `crp_fallback_query_args` and `crp_fill_partial_results` for customizing recommendations.
+* Filter `crp_fallback_cache_time` to control when CRP checks again for matches.
+* CSS class `.crp_fallback` for styling lists made entirely of fallback posts.
 
 **Changed**
 

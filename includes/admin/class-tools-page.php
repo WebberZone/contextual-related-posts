@@ -459,7 +459,8 @@ class Tools_Page {
 				continue;
 			}
 
-			$value   = html_entity_decode( wp_strip_all_tags( str_replace( array( '<br />', '<br>', '<br/>' ), "\n", $row['value'] ) ), ENT_QUOTES, get_bloginfo( 'charset' ) );
+			$value   = preg_replace( '~<a\b[^>]*href=["\']#crp-[^>]*>.*?</a>~is', '', $row['value'] );
+			$value   = html_entity_decode( wp_strip_all_tags( str_replace( array( '<br />', '<br>', '<br/>' ), "\n", $value ) ), ENT_QUOTES, get_bloginfo( 'charset' ) );
 			$lines[] = sanitize_text_field( $row['label'] ) . ': ' . trim( $value, " \n\r\t\v\x00" );
 		}
 

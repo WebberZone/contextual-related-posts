@@ -31,14 +31,15 @@ class Fallback_Candidates {
 	 *
 	 * @since 4.7.0
 	 *
-	 * @param array    $query_args     CRP query arguments.
-	 * @param \WP_Post $source_post    Source post.
-	 * @param int[]    $exclude_ids    IDs to exclude.
-	 * @param int      $limit          Number of candidates required.
-	 * @param bool     $empty_fallback Whether this is an empty-list fallback.
+	 * @param array      $query_args     CRP query arguments.
+	 * @param \WP_Post   $source_post    Source post.
+	 * @param int[]      $exclude_ids    IDs to exclude.
+	 * @param int        $limit          Number of candidates required.
+	 * @param bool       $empty_fallback Whether this is an empty-list fallback.
+	 * @param int[]|null $candidate_ids Optional ordered list of eligible posts.
 	 * @return \WP_Post[]
 	 */
-	public static function get_posts( array $query_args, \WP_Post $source_post, array $exclude_ids, int $limit, bool $empty_fallback = false ): array {
+	public static function get_posts( array $query_args, \WP_Post $source_post, array $exclude_ids, int $limit, bool $empty_fallback = false, ?array $candidate_ids = null ): array {
 		if ( self::$running || $limit < 1 ) {
 			return array();
 		}
@@ -60,7 +61,10 @@ class Fallback_Candidates {
 
 		self::$running = true;
 		try {
-			if ( $empty_fallback ) {
+			if ( null !== $candidate_ids ) {
+				$args['post__in'] = $candidate_ids;
+				$args['orderby']  = 'post__in';
+			} elseif ( $empty_fallback ) {
 				$args = apply_filters( 'crp_fallback_query_args', $args, $source_post, $query_args );
 				if ( ! is_array( $args ) || empty( $args['posts_per_page'] ) ) {
 					return array();
