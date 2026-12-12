@@ -27,6 +27,15 @@ class Tools_Page {
 	const BATCH_SIZE = 100;
 
 	/**
+	 * Index types keyed by posts table and index name.
+	 *
+	 * @since 4.7.0
+	 *
+	 * @var array
+	 */
+	private static $posts_indexes = array();
+
+	/**
 	 * Parent Menu ID.
 	 *
 	 * @since 3.5.0
@@ -304,6 +313,16 @@ class Tools_Page {
 			'value' => esc_html( self::get_database_server_info() ),
 		);
 
+		$rows['persistent_object_cache'] = array(
+			'label' => __( 'Persistent object cache', 'contextual-related-posts' ),
+			'value' => self::status_label(
+				wp_using_ext_object_cache(),
+				__( 'Active', 'contextual-related-posts' ),
+				__( 'Not active', 'contextual-related-posts' ),
+				true
+			),
+		);
+
 		// The remaining rows describe the current site's posts table and options.
 		if ( ! $network_wide ) {
 			$installed_db_version = get_option( 'crp_db_version', '0' );
@@ -417,9 +436,34 @@ class Tools_Page {
 				</tr>
 			<?php endforeach; ?>
 		</table>
+		<h3><?php esc_html_e( 'Copyable support report', 'contextual-related-posts' ); ?></h3>
+		<textarea class="large-text code" rows="8" readonly aria-label="<?php esc_attr_e( 'Copyable support report', 'contextual-related-posts' ); ?>"><?php echo esc_textarea( self::get_status_report_text( $rows ) ); ?></textarea>
 		<?php
 
 		return ob_get_clean();
+	}
+
+	/**
+	 * Convert status rows to a plain-text support report.
+	 *
+	 * @since 4.7.0
+	 *
+	 * @param array $rows Status rows.
+	 * @return string Plain-text report.
+	 */
+	public static function get_status_report_text( $rows ) {
+		$lines = array();
+
+		foreach ( $rows as $row ) {
+			if ( empty( $row['label'] ) || ! isset( $row['value'] ) ) {
+				continue;
+			}
+
+			$value   = html_entity_decode( wp_strip_all_tags( str_replace( array( '<br />', '<br>', '<br/>' ), "\n", $row['value'] ) ), ENT_QUOTES, get_bloginfo( 'charset' ) );
+			$lines[] = sanitize_text_field( $row['label'] ) . ': ' . trim( $value, " \n\r\t\v\x00" );
+		}
+
+		return implode( "\n", $lines );
 	}
 
 	/**
@@ -531,15 +575,23 @@ class Tools_Page {
 
 		$lines       = array();
 		$all_present = true;
+		$installed   = array_keys( self::get_posts_indexes(), 'FULLTEXT', true );
+		$statuses    = Db::check_fulltext_indexes( $installed );
+		$aliases     = Db::get_legacy_index_aliases();
 
-		foreach ( Db::check_fulltext_indexes() as $index => $status ) {
-			$installed   = ! empty( $status['installed'] );
-			$all_present = $all_present && $installed;
-			$lines[]     = sprintf(
+		foreach ( $statuses as $index => $status ) {
+			$is_installed = ! empty( $status['installed'] );
+			$via_legacy   = ! in_array( $index, $installed, true ) && in_array( $aliases[ $index ] ?? '', $installed, true );
+			$all_present  = $all_present && $is_installed;
+			$lines[]      = sprintf(
 				'<code>%1$s</code> %2$s: %3$s',
 				esc_html( $index ),
-				esc_html( isset( $status['columns'] ) ? $status['columns'] : '' ),
-				self::status_label( $installed, __( 'Installed', 'contextual-related-posts' ), __( 'Not Installed', 'contextual-related-posts' ) )
+				esc_html( $status['columns'] ?? '' ),
+				self::status_label(
+					$is_installed,
+					$via_legacy ? __( 'Installed via legacy alias', 'contextual-related-posts' ) : __( 'Installed', 'contextual-related-posts' ),
+					__( 'Not Installed', 'contextual-related-posts' )
+				)
 			);
 		}
 
@@ -553,11 +605,46 @@ class Tools_Page {
 			esc_html( (string) Db::INDEX_VERSION )
 		) . '</span>';
 
+		$legacy_indexes = array_values( array_intersect( array_unique( array_values( $aliases ) ), $installed ) );
+		$html          .= '<br /><span class="description">' . ( empty( $legacy_indexes )
+			? esc_html__( 'Legacy index aliases: none found.', 'contextual-related-posts' )
+			: sprintf(
+				/* translators: %s: Comma-separated legacy index names. */
+				esc_html__( 'Legacy index aliases still present: %s', 'contextual-related-posts' ),
+				'<code>' . esc_html( implode( ', ', $legacy_indexes ) ) . '</code>'
+			) ) . '</span>';
+
 		if ( ! $all_present ) {
 			$html .= '<br /><a href="#crp-recreate-fulltext-index">' . esc_html__( 'Recreate the FULLTEXT indexes', 'contextual-related-posts' ) . '</a>';
 		}
 
 		return $html;
+	}
+
+	/**
+	 * Get the posts-table indexes for diagnostics and the SQL preview.
+	 *
+	 * @since 4.7.0
+	 *
+	 * @return array Index types keyed by name.
+	 */
+	private static function get_posts_indexes() {
+		global $wpdb;
+		$table_name = $wpdb->posts;
+
+		if ( isset( self::$posts_indexes[ $table_name ] ) ) {
+			return self::$posts_indexes[ $table_name ];
+		}
+
+		if ( Helpers::is_sqlite() ) {
+			self::$posts_indexes[ $table_name ] = array();
+			return self::$posts_indexes[ $table_name ];
+		}
+
+		$index_rows                         = $wpdb->get_results( "SHOW INDEX FROM {$wpdb->posts}", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		self::$posts_indexes[ $table_name ] = array_map( 'strtoupper', array_column( (array) $index_rows, 'Index_type', 'Key_name' ) );
+
+		return self::$posts_indexes[ $table_name ];
 	}
 
 	/**
@@ -582,9 +669,11 @@ class Tools_Page {
 
 		$sql = array();
 
+		$installed = self::get_posts_indexes();
+
 		// Add DROP statements for all possible indexes.
 		foreach ( $all_indexes as $index ) {
-			if ( Db::index_exists( $index ) ) {
+			if ( isset( $installed[ $index ] ) ) {
 				$sql[] = "ALTER TABLE {$wpdb->posts} DROP INDEX {$index};";
 			}
 		}

@@ -10,6 +10,7 @@ namespace WebberZone\Contextual_Related_Posts;
 
 use WebberZone\Contextual_Related_Posts\Frontend\Display;
 use WebberZone\Contextual_Related_Posts\Util\Cache;
+use WebberZone\Contextual_Related_Posts\Util\Fallback_Candidates;
 use WebberZone\Contextual_Related_Posts\Util\Helpers;
 
 // If this file is called directly, abort.
@@ -1572,24 +1573,6 @@ class CRP_Core_Query {
 		 */
 		$fill_random_posts = apply_filters( 'crp_fill_random_posts', false, $posts, $query );
 
-		// Random posts carry no score and would sail past the threshold, which is the padding it
-		// exists to prevent, so an enabled threshold wins over the fallback.
-		if ( $fill_random_posts && $this->get_relevance_threshold() <= 0 ) {
-			$no_of_random_posts = (int) $this->query_args['limit'] - count( $posts );
-			if ( $no_of_random_posts > 0 ) {
-				$random_posts = get_posts(
-					array(
-						'fields'      => $query->get( 'fields' ),
-						'orderby'     => 'rand',
-						'numberposts' => $no_of_random_posts,
-						'post_type'   => $query->get( 'post_type' ),
-						'post_status' => $query->get( 'post_status' ),
-					)
-				);
-				$posts        = array_merge( $posts, $random_posts );
-			}
-		}
-
 		// Final filtering and slicing for PHP exclusions to comply with WordPress VIP guidelines.
 		if ( ! empty( $excluded_ids ) ) {
 			$posts = array_values(
@@ -1615,8 +1598,29 @@ class CRP_Core_Query {
 		$offset = $this->in_cache ? 0 : (int) $this->query_args['offset'];
 		$posts  = array_slice( $posts, $offset, $limit );
 
+		$remaining            = $limit - count( $posts );
+		$empty_fallback       = empty( $posts ) && 'fallback' === ( $this->input_query_args['blank_output'] ?? '' );
+		$partial_fill         = ! empty( $posts ) && $remaining > 0 && apply_filters( 'crp_fill_partial_results', false, $this->input_query_args, $this->source_post );
+		$legacy_fill          = $fill_random_posts && $this->get_relevance_threshold() <= 0;
+		$supplement_attempted = $remaining > 0 && ( $empty_fallback || $partial_fill || $legacy_fill );
+		if ( $supplement_attempted ) {
+			$query->set( 'crp_supplements_attempted', true );
+			$fallback = Fallback_Candidates::get_posts(
+				$this->query_args,
+				$this->source_post,
+				array_merge( $excluded_ids, wp_list_pluck( $posts, 'ID' ) ),
+				$remaining,
+				$empty_fallback
+			);
+			if ( $fallback ) {
+				$posts = array_merge( $posts, $fallback );
+				$query->set( 'crp_has_supplements', true );
+				$query->set( 'crp_is_fallback', $empty_fallback );
+			}
+		}
+
 		// Support caching to speed up retrieval - set cache AFTER final limiting.
-		if ( ! $this->in_cache && $this->should_cache_posts_list() ) {
+		if ( ! $this->in_cache && ! $supplement_attempted && $this->should_cache_posts_list() ) {
 			$meta_key = Cache::get_key( $this->input_query_args );
 			$post_ids = wp_list_pluck( $posts, 'ID' );
 

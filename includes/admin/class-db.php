@@ -263,16 +263,23 @@ class Db {
 	 *
 	 * @since 4.1.0
 	 *
+	 * @param array|null $installed_names Optional. Names already retrieved from the posts-table indexes.
 	 * @return array Array of index statuses with 'installed' boolean flag and 'status' text.
 	 */
-	public static function check_fulltext_indexes() {
+	public static function check_fulltext_indexes( $installed_names = null ) {
 		// Get the list of fulltext indexes.
 		$indexes  = self::get_fulltext_indexes();
 		$statuses = array();
+		$aliases  = is_array( $installed_names ) ? self::get_legacy_index_aliases() : array();
+		$aliases  = is_array( $installed_names ) ? self::get_legacy_index_aliases() : array();
 
 		// Check if each index is installed and add to the report.
 		foreach ( $indexes as $index => $columns ) {
-			$is_installed = self::is_index_installed( $index );
+			if ( is_array( $installed_names ) ) {
+				$is_installed = Helpers::is_sqlite() || in_array( $index, $installed_names, true ) || in_array( $aliases[ $index ] ?? '', $installed_names, true );
+			} else {
+				$is_installed = self::is_index_installed( $index );
+			}
 
 			$statuses[ $index ] = array(
 				'columns'   => $columns,

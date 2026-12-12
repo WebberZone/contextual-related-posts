@@ -18,6 +18,8 @@ jQuery(document).ready(function ($) {
 				action: config.action,
 				notice_id: $notice.data('notice-id'),
 				dismiss_time: $notice.data('dismiss-time'),
+				dismiss_scope: $notice.data('dismiss-scope'),
+				dismiss_nonce: $notice.attr('data-dismiss-nonce'),
 				nonce: config.nonce
 			});
 		});

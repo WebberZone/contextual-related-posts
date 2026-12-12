@@ -616,6 +616,7 @@ class Settings {
 				'options' => array(
 					'blank'       => esc_html__( 'Blank output', 'contextual-related-posts' ),
 					'custom_text' => esc_html__( 'Display custom text', 'contextual-related-posts' ),
+					'fallback'    => esc_html__( 'Show recent posts of the same post type', 'contextual-related-posts' ),
 				),
 			),
 			'blank_output_text'     => array(

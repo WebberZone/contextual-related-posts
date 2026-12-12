@@ -212,7 +212,25 @@ The plugin also handles SSL, resizing, and fallback mechanisms automatically for
 
 == Changelog ==
 
+= 4.7.0 =
+
+**Added**
+
+* Show recent posts of the same type when no related posts are found.
+* Check for legacy indexes and persistent object caching in Tools and copy a plain-text status report.
+* [Pro] Choose a fallback source for each post type and set a separate heading and post count.
+* [Pro] Fill short lists with random posts while keeping genuine matches first.
+* Expiration dates and dismissal scopes for admin notices.
+
+**Changed**
+
+* Admin notices can appear on network admin screens when they opt in.
+
 = 4.6.2 =
+
+**Changed**
+
+* Kept the Free and Pro version numbers aligned.
 
 = 4.6.1 =
 
@@ -256,5 +274,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.6.2 =
-Version aligns with the in-progress 4.6.2 release line. See Contextual Related Posts Pro for Pro-only changes in this release.
+= 4.7.0 =
+You can now show recent posts when no related posts are found. Tools includes a copyable status report.
