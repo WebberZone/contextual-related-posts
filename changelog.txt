@@ -7,7 +7,7 @@ This is an archive of older changelog entries. Most recent entries are maintaine
 **Fixed**
 
 * [Pro] ECSI now indexes WooCommerce product attributes after products are saved or updated.
-* [Pro] Multisite WP-CLI commands now resolve site URLs without conflicting with WP-CLI's global `--url` option.
+* [Pro] Multisite WP-CLI commands now use `--site-url` for site targeting to avoid conflicts with WP-CLI’s global `--url` option.
 * [Pro] Lazy-loaded related posts ran a fresh query on every view instead of using the public cache.
 * [Pro] Polylang and WPML sites now pass the current language to the lazy-load HTML REST route so that cache can be used without mixing languages.
 

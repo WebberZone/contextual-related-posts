@@ -1601,8 +1601,8 @@ class CRP_Core_Query {
 		$remaining            = $limit - count( $posts );
 		$empty_fallback       = empty( $posts ) && 'fallback' === ( $this->input_query_args['blank_output'] ?? '' );
 		$partial_fill         = ! empty( $posts ) && $remaining > 0 && apply_filters( 'crp_fill_partial_results', false, $this->input_query_args, $this->source_post );
-		$legacy_fill          = $fill_random_posts && $this->get_relevance_threshold() <= 0;
-		$supplement_attempted = $remaining > 0 && ( $empty_fallback || $partial_fill || $legacy_fill );
+		$random_fill          = ( $partial_fill || $fill_random_posts ) && $this->get_relevance_threshold() <= 0;
+		$supplement_attempted = $remaining > 0 && empty( $this->query_args['offset'] ) && ( $empty_fallback || $random_fill );
 		if ( $supplement_attempted ) {
 			$query->set( 'crp_supplements_attempted', true );
 			$fallback = Fallback_Candidates::get_posts(

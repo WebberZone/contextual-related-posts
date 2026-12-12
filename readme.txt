@@ -222,6 +222,10 @@ The plugin also handles SSL, resizing, and fallback mechanisms automatically for
 * [Pro] Separate heading and post count for fallback lists.
 * [Pro] Option to fill short lists with random posts after the related posts.
 
+**Changed**
+
+* Random posts supplied through `crp_fill_random_posts` now respect exclusions and skip password-protected posts.
+
 = Earlier versions =
 
 For the changelog of earlier versions, please refer to the [releases page on GitHub](https://github.com/WebberZone/contextual-related-posts/releases).
