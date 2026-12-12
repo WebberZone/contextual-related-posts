@@ -483,7 +483,7 @@ class Display {
 	 * Set only for the signed lazy-load HTML route, and only for an anonymous
 	 * request. Every other REST caller keeps the uncached path.
 	 *
-	 * @since 4.6.2
+	 * @since 4.7.0
 	 *
 	 * @var bool
 	 */
@@ -492,7 +492,7 @@ class Display {
 	/**
 	 * Allow or revoke public-cache use for the current REST request.
 	 *
-	 * @since 4.6.2
+	 * @since 4.7.0
 	 *
 	 * @param bool $allowed Whether this request may read and write the public cache.
 	 */
@@ -503,7 +503,7 @@ class Display {
 	/**
 	 * Whether the current request is a REST request that must not touch the cache.
 	 *
-	 * @since 4.6.2
+	 * @since 4.7.0
 	 *
 	 * @return bool
 	 */

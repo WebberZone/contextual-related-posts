@@ -2,15 +2,6 @@
 
 This is an archive of older changelog entries. Most recent entries are maintained in readme.txt
 
-= 4.6.2 =
-
-**Fixed**
-
-* [Pro] ECSI now indexes WooCommerce product attributes after products are saved or updated.
-* [Pro] Multisite WP-CLI commands now resolve site URLs without conflicting with WP-CLI's global `--url` option.
-* [Pro] Lazy-loaded related posts ran a fresh query on every view instead of using the public cache.
-* [Pro] Polylang and WPML sites now pass the current language to the lazy-load HTML REST route so that cache can be used without mixing languages.
-
 = 4.6.1 =
 
 Release date: 2 December 2026
