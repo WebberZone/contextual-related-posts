@@ -156,7 +156,7 @@ class Display {
 		$query_args['post_id']   = $args['post_id'] ?? $post->ID;
 		$results                 = self::resolve_posts( $query_args );
 		$args['crp_is_fallback'] = ! empty( $query_args['crp_is_fallback'] );
-		$cache_output            = empty( $query_args['crp_has_supplements'] ) && empty( $query_args['crp_empty_fallback_attempted'] ) && self::should_cache( $args );
+		$cache_output            = empty( $query_args['crp_skip_output_cache'] ) && self::should_cache( $args );
 		if ( $args['crp_is_fallback'] ) {
 			$args['limit'] = count( (array) $results );
 		}
@@ -383,10 +383,9 @@ class Display {
 	 */
 	private static function resolve_posts( &$args ) {
 		$get_crp_posts = new \CRP_Query( $args );
-		if ( is_array( $args ) && $get_crp_posts->get( 'crp_supplements_attempted' ) ) {
-			$args['crp_is_fallback']              = (bool) $get_crp_posts->get( 'crp_is_fallback' );
-			$args['crp_has_supplements']          = (bool) $get_crp_posts->get( 'crp_has_supplements' );
-			$args['crp_empty_fallback_attempted'] = (bool) $get_crp_posts->get( 'crp_empty_fallback_attempted' );
+		if ( is_array( $args ) && $get_crp_posts->get( 'crp_skip_output_cache' ) ) {
+			$args['crp_is_fallback']       = (bool) $get_crp_posts->get( 'crp_is_fallback' );
+			$args['crp_skip_output_cache'] = true;
 		}
 
 		/**
@@ -711,6 +710,14 @@ class Display {
 
 			$title = empty( $args['title'] ) ? \crp_get_option( 'title', '' ) : $args['title'];
 			if ( ! empty( $args['crp_is_fallback'] ) ) {
+				/**
+				 * Filter the heading for a fallback list.
+				 *
+				 * @since 4.7.0
+				 *
+				 * @param string $title Heading.
+				 * @param array  $args  Display arguments.
+				 */
 				$title = apply_filters( 'crp_fallback_heading', $title, $args );
 			}
 			$title = str_replace( '%postname%', esc_html( $postname ), $title );    // Replace %postname% with the title of the current post.

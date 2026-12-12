@@ -233,7 +233,7 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 **Changed**
 
-* Random posts supplied through `crp_fill_random_posts` now respect exclusions and skip password-protected posts.
+* Random posts supplied through `crp_fill_random_posts` now respect exclusions and skip password-protected posts. Archive lists and queries with an offset skip random fill.
 
 = Earlier versions =
 

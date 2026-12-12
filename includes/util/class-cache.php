@@ -1279,8 +1279,9 @@ class Cache {
 		// Get the cache time.
 		$cache_time = self::get_cache_time( $key, $post_id, $args );
 
-		// If cache time is 0, caching is disabled.
-		if ( 0 === $cache_time ) {
+		// Empty fallback lists have a short expiry even when ordinary entries never expire.
+		$empty_fallback = array() === $value && 'fallback' === ( $args['blank_output'] ?? '' );
+		if ( 0 === $cache_time && ! $empty_fallback ) {
 			return $value;
 		}
 

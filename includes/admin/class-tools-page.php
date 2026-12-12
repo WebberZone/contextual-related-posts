@@ -582,7 +582,6 @@ class Tools_Page {
 
 		foreach ( $statuses as $index => $status ) {
 			$is_installed = ! empty( $status['installed'] );
-			$via_legacy   = ! in_array( $index, $installed, true ) && in_array( $aliases[ $index ] ?? '', $installed, true );
 			$all_present  = $all_present && $is_installed;
 			$lines[]      = sprintf(
 				'<code>%1$s</code> %2$s: %3$s',
@@ -590,7 +589,7 @@ class Tools_Page {
 				esc_html( $status['columns'] ?? '' ),
 				self::status_label(
 					$is_installed,
-					$via_legacy ? __( 'Installed via legacy alias', 'contextual-related-posts' ) : __( 'Installed', 'contextual-related-posts' ),
+					! empty( $status['via_legacy'] ) ? __( 'Installed via legacy alias', 'contextual-related-posts' ) : __( 'Installed', 'contextual-related-posts' ),
 					__( 'Not Installed', 'contextual-related-posts' )
 				)
 			);

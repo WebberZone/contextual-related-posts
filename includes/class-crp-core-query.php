@@ -1598,16 +1598,14 @@ class CRP_Core_Query {
 		$offset = $this->in_cache ? 0 : (int) $this->query_args['offset'];
 		$posts  = array_slice( $posts, $offset, $limit );
 
-		$genuine_ids          = wp_list_pluck( $posts, 'ID' );
-		$remaining            = $limit - count( $posts );
-		$can_supplement       = $remaining > 0 && empty( $this->query_args['offset'] ) && empty( $this->query_args['_crp_archive_context'] );
-		$empty_fallback       = $can_supplement && empty( $posts ) && 'fallback' === ( $this->input_query_args['blank_output'] ?? '' );
-		$partial_fill         = $can_supplement && ! empty( $posts ) && apply_filters( 'crp_fill_partial_results', false, $this->input_query_args, $this->source_post );
-		$random_fill          = ( $partial_fill || $fill_random_posts ) && $this->get_relevance_threshold() <= 0;
-		$supplement_attempted = $can_supplement && ( $empty_fallback || $random_fill );
-		if ( $supplement_attempted ) {
-			$query->set( 'crp_supplements_attempted', true );
-			$query->set( 'crp_empty_fallback_attempted', $empty_fallback );
+		$genuine_ids    = wp_list_pluck( $posts, 'ID' );
+		$remaining      = $limit - count( $posts );
+		$can_supplement = $remaining > 0 && empty( $this->query_args['offset'] ) && empty( $this->query_args['_crp_archive_context'] );
+		$empty_fallback = $can_supplement && empty( $posts ) && 'fallback' === ( $this->input_query_args['blank_output'] ?? '' );
+		$partial_fill   = $can_supplement && ! empty( $posts ) && apply_filters( 'crp_fill_partial_results', false, $this->input_query_args, $this->source_post );
+		$random_fill    = ( $partial_fill || $fill_random_posts ) && $this->get_relevance_threshold() <= 0;
+
+		if ( $empty_fallback || ( $can_supplement && $random_fill ) ) {
 			$fallback = Fallback_Candidates::get_posts(
 				$this->query_args,
 				$this->source_post,
@@ -1615,9 +1613,9 @@ class CRP_Core_Query {
 				$remaining,
 				$empty_fallback
 			);
+			$query->set( 'crp_skip_output_cache', $empty_fallback || ! empty( $fallback ) );
 			if ( $fallback ) {
 				$posts = array_merge( $posts, $fallback );
-				$query->set( 'crp_has_supplements', true );
 				$query->set( 'crp_supplement_ids', wp_list_pluck( $fallback, 'ID' ) );
 				$query->set( 'crp_is_fallback', $empty_fallback );
 			}
@@ -1625,15 +1623,10 @@ class CRP_Core_Query {
 
 		// Cache only the genuine list; supplements are rebuilt on each request.
 		if ( ! $this->in_cache && $this->should_cache_posts_list() ) {
-			$meta_key = Cache::get_key( $this->input_query_args );
-
-			if ( $empty_fallback ) {
-				$expiration = $this->get_empty_cache_time( $meta_key );
-				if ( $expiration > 0 ) {
-					Cache::set_cache( $this->source_post->ID, self::get_empty_cache_key( $meta_key ), array(), $expiration, 'posts', $this->input_query_args );
-				}
-			} else {
-				Cache::set_cache( $this->source_post->ID, $meta_key, $genuine_ids, 0, 'posts', $this->input_query_args );
+			$meta_key   = Cache::get_key( $this->input_query_args );
+			$expiration = $empty_fallback ? $this->get_empty_cache_time( $meta_key ) : 0;
+			if ( ! $empty_fallback || $expiration > 0 ) {
+				Cache::set_cache( $this->source_post->ID, $meta_key, $genuine_ids, $expiration, 'posts', $this->input_query_args );
 			}
 		}
 
@@ -1880,35 +1873,12 @@ class CRP_Core_Query {
 		$meta_key = Cache::get_key( $this->input_query_args );
 		$cached   = Cache::get_cache( $this->source_post->ID, $meta_key, 'posts', $this->input_query_args );
 
-		if ( ! is_array( $cached ) && 'fallback' === ( $this->input_query_args['blank_output'] ?? '' ) ) {
-			$empty_key = self::get_empty_cache_key( $meta_key );
-			$cached    = Cache::get_cache( $this->source_post->ID, $empty_key, 'posts', $this->input_query_args );
-
-			// Cache::get_cache() skips the expiry check when the site cache never expires.
-			if ( is_array( $cached ) && (int) get_post_meta( $this->source_post->ID, "_crp_cache_expires_p_{$empty_key}", true ) < time() ) {
-				Cache::delete_by_post_id_and_key( $this->source_post->ID, $empty_key, 'posts' );
-				$cached = false;
-			}
-		}
-
 		if ( is_array( $cached ) ) {
 			$this->cached_post_ids = $cached;
 			$this->in_cache        = true;
 		}
 
 		return $this->in_cache;
-	}
-
-	/**
-	 * Get the cache key for an empty genuine list shown with fallback posts.
-	 *
-	 * @since 4.7.0
-	 *
-	 * @param string $meta_key Related posts cache key.
-	 * @return string Empty-list cache key.
-	 */
-	private static function get_empty_cache_key( string $meta_key ): string {
-		return $meta_key . '_empty';
 	}
 
 	/**

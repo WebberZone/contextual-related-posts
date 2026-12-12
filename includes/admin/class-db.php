@@ -274,16 +274,20 @@ class Db {
 
 		// Check if each index is installed and add to the report.
 		foreach ( $indexes as $index => $columns ) {
+			$via_legacy = false;
 			if ( is_array( $installed_names ) ) {
-				$is_installed = Helpers::is_sqlite() || in_array( $index, $installed_names, true ) || in_array( $aliases[ $index ] ?? '', $installed_names, true );
+				$current      = in_array( $index, $installed_names, true );
+				$via_legacy   = ! $current && in_array( $aliases[ $index ] ?? '', $installed_names, true );
+				$is_installed = Helpers::is_sqlite() || $current || $via_legacy;
 			} else {
 				$is_installed = self::is_index_installed( $index );
 			}
 
 			$statuses[ $index ] = array(
-				'columns'   => $columns,
-				'installed' => $is_installed,
-				'status'    => $is_installed
+				'columns'    => $columns,
+				'installed'  => $is_installed,
+				'via_legacy' => $via_legacy,
+				'status'     => $is_installed
 					? '<span style="color: #006400;">' . __( 'Installed', 'contextual-related-posts' ) . '</span>'
 					: '<span style="color: #8B0000;">' . __( 'Not Installed', 'contextual-related-posts' ) . '</span>',
 			);
