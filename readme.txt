@@ -216,57 +216,11 @@ The plugin also handles SSL, resizing, and fallback mechanisms automatically for
 
 **Added**
 
-* Show recent posts of the same type when no related posts are found.
-* Check for legacy indexes and persistent object caching in Tools and copy a plain-text status report.
-* [Pro] Choose a fallback source for each post type and set a separate heading and post count.
-* [Pro] Fill short lists with random posts while keeping genuine matches first.
-* Expiration dates and dismissal scopes for admin notices.
-
-**Changed**
-
-* Admin notices can appear on network admin screens when they opt in.
-
-= 4.6.2 =
-
-**Changed**
-
-* Kept the Free and Pro version numbers aligned.
-
-= 4.6.1 =
-
-Release date: 2 December 2026
-
-**Fixed**
-
-* Destructive admin buttons, such as resetting settings or recreating tables, ran without asking for confirmation when the dialog script failed to load. They now fall back to the browser's confirmation prompt, and stay disabled when JavaScript is off.
-* Pages where another plugin sets a placeholder post, such as The Events Calendar's event archives, crashed with a fatal error since 4.6.0.
-
-= 4.6.0 =
-
-Release date: 30 November 2026
-Release post: https://webberzone.com/announcements/contextual-related-posts-v4-6/
-
-**Added**
-
-* Optional frequency-ranked keywords for matching related posts.
-* Automatic related posts on post type archives.
-* An archive setting for the Related Posts widget that matches the current archive.
-* Command palette shortcuts for output settings and for clearing the site-wide or current post's cache.
-* [Pro] Keyword count, stopword and phrase controls, plus a keyword preview in the post editor.
-* [Pro] Related posts after taxonomy archive listings, ranked by the current term.
-* [Pro] Relevance-ranked FluentCart related products, enabled by default.
-* [Pro] Optional FluentCart cart and checkout recommendations, with a target amount such as a free shipping minimum.
-* [Pro] Indexing failure notices, per-post diagnostics and the last reindex result in Tools.
-
-**Changed**
-
-* Split automatic insertion settings for custom taxonomy, author and date archives while preserving existing selections.
-* Stopped automatic related posts on WooCommerce and FluentCart cart, checkout and account pages.
-* Replaced browser confirmations with keyboard-accessible dialogs and kept cache results visible until dismissed.
-
-**Fixed**
-
-* Site-wide cache clearing could miscount deleted keys or report success after a database error.
+* Option to show recent posts of the same type when no related posts match.
+* Copyable status report in Tools with legacy index names and persistent object cache status.
+* [Pro] Fallback sources for each post type, including random posts, shared taxonomy terms, manual selections and cornerstone posts.
+* [Pro] Separate heading and post count for fallback lists.
+* [Pro] Option to fill short lists with random posts after the related posts.
 
 = Earlier versions =
 
@@ -275,4 +229,4 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 == Upgrade Notice ==
 
 = 4.7.0 =
-You can now show recent posts when no related posts are found. Tools includes a copyable status report.
+Keep recommendations visible when no related posts match. Choose recent posts in the Output settings or keep your existing behavior. You can also copy a status report from Tools when requesting support.
