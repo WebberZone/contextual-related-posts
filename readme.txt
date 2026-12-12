@@ -222,18 +222,24 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 **Added**
 
-* Option to show recent posts of the same type when no related posts match.
-* Copyable status report in Tools with legacy index names and persistent object cache status.
-* [Pro] Fallback sources for each post type, including random posts, shared taxonomy terms, manual selections and cornerstone posts.
+* Option in Output to show recent posts of the same type when no related posts match.
+* Copyable support report in Tools with legacy index names and persistent object cache status.
+* [Pro] Choice of fallback posts by post type, including random, manually selected and cornerstone posts.
+* [Pro] Option to show fallback posts that share categories, tags or other taxonomy terms.
 * [Pro] Separate heading and post count for fallback lists.
 * [Pro] Option to fill short lists with random posts after the related posts.
 * Filters `crp_fallback_heading`, `crp_fallback_query_args` and `crp_fill_partial_results` for customizing recommendations.
-* Filter `crp_fallback_cache_time` to control when CRP checks again for matches.
-* CSS class `.crp_fallback` for styling lists made entirely of fallback posts.
+* Filter `crp_fallback_cache_time` to control how soon CRP checks for new matches.
+* CSS class `.crp_fallback` for styling fallback lists.
 
 **Changed**
 
-* Random posts supplied through `crp_fill_random_posts` now respect exclusions and skip password-protected posts. Archive lists and queries with an offset skip random fill.
+* Updated `crp_fill_random_posts` to respect exclusions and skip password-protected posts.
+* Disabled random fill on archives and in queries with an offset.
+
+**Fixed**
+
+* Switching settings tabs could leave the top of the new tab out of view.
 
 = Earlier versions =
 
@@ -242,4 +248,4 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 == Upgrade Notice ==
 
 = 4.7.0 =
-Keep recommendations visible when no related posts match. Choose recent posts in the Output settings or keep your existing behavior. You can also copy a status report from Tools when requesting support.
+Show recent posts when no related posts match by selecting the new option in Output. Your existing settings stay the same. You can also copy a support report from Tools.
