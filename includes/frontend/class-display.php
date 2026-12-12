@@ -182,18 +182,25 @@ class Display {
 		 * @param   array   $args      Array of settings
 		 */
 		$custom_template = apply_filters( 'crp_custom_template', null, $results, $args );
-		if ( ! empty( $custom_template ) ) {
-			if ( $cache_output ) {
-				Cache::set_cache( $post->ID, $meta_key, $custom_template, 0, 'html', $args );
-			}
-			return $custom_template;
-		}
+		$output          = ! empty( $custom_template ) ? $custom_template : self::render_results( $results, $args, $post );
 
-		$output = self::render_results( $results, $args, $post );
+		if ( $args['is_widget'] && isset( $args['widget_title'] ) && '' !== wp_strip_all_tags( $output ) ) {
+			$title = $args['widget_title'];
+			if ( $args['crp_is_fallback'] ) {
+				/** This filter is documented in includes/frontend/class-display.php */
+				$title = apply_filters( 'crp_fallback_heading', $title, $args );
+				$title = str_replace( '%postname%', esc_html( $post->post_title ), $title );
+			}
+			$output = ( $args['widget_before_title'] ?? '' ) . wp_kses_post( $title ) . ( $args['widget_after_title'] ?? '' ) . $output;
+		}
 
 		// Support caching to speed up retrieval.
 		if ( $cache_output ) {
 			Cache::set_cache( $post->ID, $meta_key, $output, 0, 'html', $args );
+		}
+
+		if ( ! empty( $custom_template ) ) {
+			return $output;
 		}
 
 		/**

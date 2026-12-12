@@ -364,10 +364,19 @@ class Related_Posts_Widget extends \WP_Widget {
 			 */
 			$arguments = apply_filters( 'crp_widget_options', $arguments, $args, $instance, $this->id_base );
 
+			$widget_title = $args['before_title'] . $title . $args['after_title'];
+			if ( 'fallback' === ( $arguments['blank_output'] ?? crp_get_option( 'blank_output' ) ) && has_filter( 'crp_fallback_heading' ) ) {
+				// Lazy-loaded widgets only know which title to show when the list is rendered.
+				$arguments['widget_title']        = $title;
+				$arguments['widget_before_title'] = $args['before_title'];
+				$arguments['widget_after_title']  = $args['after_title'];
+				$widget_title                     = '';
+			}
+
 			$related_posts = get_crp( $arguments );
 			if ( ! empty( wp_strip_all_tags( $related_posts, true ) ) ) {
 				$output  = $args['before_widget'];
-				$output .= $args['before_title'] . $title . $args['after_title'];
+				$output .= $widget_title;
 				$output .= $related_posts;
 				$output .= $args['after_widget'];
 
