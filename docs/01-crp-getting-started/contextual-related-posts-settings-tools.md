@@ -17,11 +17,19 @@ Below is a summary of each tool available, including Pro features.
 
 ## Status
 
-The Status section summarizes the current plugin and database state without changing anything. It shows the plugin and database schema versions, database server, WordPress posts table size and storage engine, FULLTEXT index status, cache state, and post meta migration status.
+The Status section summarizes the current plugin and database state without changing anything. It shows the plugin and database schema versions, database server, **Persistent object cache**, WordPress posts table size and storage engine, FULLTEXT index status, cache state, and post meta migration status.
+
+**Persistent object cache** shows **Active** when WordPress is using an external object cache such as Redis or Memcached, and **Not active** otherwise. Neither value is an error.
+
+Each FULLTEXT index shows **Installed** or **Not Installed**. An index created under a legacy name from an earlier version shows **Installed via legacy alias** and counts as present. Below the indexes, a note lists any legacy index aliases still on the posts table, or says that none were found.
 
 If a FULLTEXT index is missing, the report links to **Recreate FULLTEXT index**. When post meta still needs migration, it links to the migration tool. Contextual Related Posts Pro also adds custom-table status, including whether the tables and indexes exist, the number of indexed posts, and any pending synchronization work.
 
 On multisite, the Network Admin Tools page shows network-wide plugin and database details. Open a site's Tools page for table, cache, and migration details specific to that site.
+
+### Copyable support report
+
+Under the status table, **Copyable support report** repeats the same rows as plain text in a read-only box. Copy it into a support request instead of taking screenshots. It lists each row's label and value, and leaves out the links to the repair tools.
 
 ## Clear cache
 

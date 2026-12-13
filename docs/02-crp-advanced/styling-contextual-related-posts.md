@@ -110,6 +110,7 @@ These control responsive card sizing and aspect ratio.
 CRP outputs stable, predictable classes:
 
 - Wrapper: `.crp_related`
+- Additional wrapper class: `.crp_fallback`, added when [fallback posts](https://webberzone.com/support/knowledgebase/fallback-posts-in-contextual-related-posts/) are shown
 - Context wrappers: `.crp_related_widget`, `.crp_related_shortcode`, `.crp_related_block`
 - Style wrapper: `.crp-{style-name}` such as `.crp-grid`
 - Link: `.crp_link`

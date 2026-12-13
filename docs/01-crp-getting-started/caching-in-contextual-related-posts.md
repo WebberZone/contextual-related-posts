@@ -35,6 +35,12 @@ The HTML cache is shared by every visitor to a post in the same language, so out
 
 These requests still generate related posts; they are built fresh and are not written to or read from the shared cache. **Cache Posts only** is unaffected, because it caches post IDs rather than rendered markup.
 
+## Fallback posts and the cache
+
+CRP selects [fallback posts](https://webberzone.com/support/knowledgebase/fallback-posts-in-contextual-related-posts/) on each request. It skips the HTML cache for lists that include fallback posts or random posts added to a short list.
+
+With **Cache posts only** enabled, CRP can reuse an empty result while it shows fallback posts. The empty result expires after one hour, even if the normal cache never expires. A shorter cache duration takes precedence. Developers can change the lifetime with the `crp_fallback_cache_time` filter, described in [Fallback post filters](https://webberzone.com/support/knowledgebase/crp-fallback-filters/).
+
 ## Clearing the cache
 
 Contextual Related Posts caches all related posts for one week by default.
