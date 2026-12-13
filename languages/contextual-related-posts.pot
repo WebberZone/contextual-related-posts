@@ -2,20 +2,20 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Contextual Related Posts 4.6.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/contextual-related-posts\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T04:02:45+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-13T15:44:40+00:00\n"
+"Project-Id-Version: Contextual Related Posts 4.7.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/contextual-related-posts\n"
 "X-Domain: contextual-related-posts\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: contextual-related-posts.php
+#: contextual-related-posts.php:15
 #: includes/admin/class-admin.php:332
 #: includes/admin/class-bulk-edit.php:87
 #: includes/admin/network/class-admin.php:71
@@ -25,23 +25,23 @@ msgid "Contextual Related Posts"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: contextual-related-posts.php
+#: contextual-related-posts.php:16
 msgid "https://webberzone.com/plugins/contextual-related-posts/"
 msgstr ""
 
 #. Description of the plugin
-#: contextual-related-posts.php
+#: contextual-related-posts.php:17
 msgid "Display related posts on your website or in your feed. Increase reader retention and reduce bounce rates."
 msgstr ""
 
 #. Author of the plugin
-#: contextual-related-posts.php
+#: contextual-related-posts.php:21
 #: includes/class-abilities.php:52
 msgid "WebberZone"
 msgstr ""
 
 #. Author URI of the plugin
-#: contextual-related-posts.php
+#: contextual-related-posts.php:22
 msgid "https://webberzone.com"
 msgstr ""
 
@@ -109,14 +109,14 @@ msgid "Jump to your most-used Contextual Related Posts tools, manage content fas
 msgstr ""
 
 #: includes/admin/class-admin.php:300
-#: includes/admin/class-settings.php:2174
-#: includes/admin/class-settings.php:2238
+#: includes/admin/class-settings.php:2175
+#: includes/admin/class-settings.php:2239
 #: includes/admin/network/class-admin.php:81
 msgid "Settings"
 msgstr ""
 
 #: includes/admin/class-admin.php:306
-#: includes/admin/class-settings.php:2249
+#: includes/admin/class-settings.php:2250
 #: includes/admin/network/class-tools-page.php:50
 msgid "Tools"
 msgstr ""
@@ -143,12 +143,12 @@ msgstr ""
 
 #: includes/admin/class-admin.php:350
 #: includes/admin/class-admin.php:407
-#: includes/admin/class-settings.php:2536
-#: includes/admin/class-settings.php:2540
-#: includes/admin/class-tools-page.php:123
-#: includes/admin/class-tools-page.php:127
-#: includes/admin/class-tools-page.php:731
-#: includes/admin/class-tools-page.php:735
+#: includes/admin/class-settings.php:2537
+#: includes/admin/class-settings.php:2541
+#: includes/admin/class-tools-page.php:132
+#: includes/admin/class-tools-page.php:136
+#: includes/admin/class-tools-page.php:820
+#: includes/admin/class-tools-page.php:824
 #: includes/admin/network/class-admin.php:171
 #: includes/admin/network/class-tools-page.php:143
 msgid "Clear cache"
@@ -157,10 +157,10 @@ msgstr ""
 #: includes/admin/class-admin.php:351
 #: includes/admin/class-admin.php:408
 #: includes/admin/class-settings.php:132
-#: includes/admin/class-settings.php:2541
-#: includes/admin/class-tools-page.php:147
-#: includes/admin/class-tools-page.php:736
-#: includes/admin/class-tools-page.php:766
+#: includes/admin/class-settings.php:2542
+#: includes/admin/class-tools-page.php:156
+#: includes/admin/class-tools-page.php:825
+#: includes/admin/class-tools-page.php:855
 msgid "Cancel"
 msgstr ""
 
@@ -245,13 +245,13 @@ msgstr ""
 msgid "Include"
 msgstr ""
 
-#: includes/admin/class-db.php:281
-#: includes/admin/class-tools-page.php:542
+#: includes/admin/class-db.php:291
+#: includes/admin/class-tools-page.php:592
 msgid "Installed"
 msgstr ""
 
-#: includes/admin/class-db.php:282
-#: includes/admin/class-tools-page.php:542
+#: includes/admin/class-db.php:292
+#: includes/admin/class-tools-page.php:593
 msgid "Not Installed"
 msgstr ""
 
@@ -332,7 +332,7 @@ msgstr ""
 #. translators: %s: search term
 #: includes/admin/class-metabox.php:542
 #: includes/admin/class-settings-wizard.php:203
-#: includes/admin/class-settings.php:2563
+#: includes/admin/class-settings.php:2564
 #, php-format
 msgid "No results found for \"%s\""
 msgstr ""
@@ -615,7 +615,7 @@ msgid "Related Posts"
 msgstr ""
 
 #: includes/admin/class-settings.php:181
-#: includes/admin/class-settings.php:1425
+#: includes/admin/class-settings.php:1426
 msgid "Features"
 msgstr ""
 
@@ -863,1735 +863,1770 @@ msgstr ""
 msgid "Display custom text"
 msgstr ""
 
-#: includes/admin/class-settings.php:623
-msgid "Custom text"
+#: includes/admin/class-settings.php:619
+msgid "Show recent posts of the same post type"
 msgstr ""
 
 #: includes/admin/class-settings.php:624
+msgid "Custom text"
+msgstr ""
+
+#: includes/admin/class-settings.php:625
 msgid "Enter the custom text that will be displayed if the second option is selected above."
 msgstr ""
 
-#: includes/admin/class-settings.php:626
+#: includes/admin/class-settings.php:627
 msgid "No related posts found"
 msgstr ""
 
-#: includes/admin/class-settings.php:630
-#: includes/admin/class-settings.php:1363
+#: includes/admin/class-settings.php:631
+#: includes/admin/class-settings.php:1364
 msgid "Show post excerpt"
 msgstr ""
 
-#: includes/admin/class-settings.php:631
+#: includes/admin/class-settings.php:632
 msgid "If the post does not have an excerpt, the plugin will automatically create one containing the number of words specified in the next option."
 msgstr ""
 
-#: includes/admin/class-settings.php:637
+#: includes/admin/class-settings.php:638
 msgid "Length of excerpt (in words)"
 msgstr ""
 
-#: includes/admin/class-settings.php:646
+#: includes/admin/class-settings.php:647
 #: includes/frontend/blocks/build/related-posts/index.js:1
 #: includes/frontend/blocks/src/related-posts/components/post-display-controls.js:45
 msgid "Show date"
 msgstr ""
 
-#: includes/admin/class-settings.php:647
+#: includes/admin/class-settings.php:648
 msgid "Displays the date of the post. Uses the same date format set in General Options."
 msgstr ""
 
-#: includes/admin/class-settings.php:653
+#: includes/admin/class-settings.php:654
 #: includes/frontend/blocks/build/related-posts/index.js:1
 #: includes/frontend/blocks/src/related-posts/components/post-display-controls.js:27
 msgid "Show author"
 msgstr ""
 
-#: includes/admin/class-settings.php:660
+#: includes/admin/class-settings.php:661
 msgid "Show primary category/term"
 msgstr ""
 
-#: includes/admin/class-settings.php:661
+#: includes/admin/class-settings.php:662
 msgid "This will display the primary category/term. This is usually set via your SEO plugin and will default to the first category/term returned by WordPress"
 msgstr ""
 
-#: includes/admin/class-settings.php:667
+#: includes/admin/class-settings.php:668
 msgid "Limit post title length (in characters)"
 msgstr ""
 
-#: includes/admin/class-settings.php:668
+#: includes/admin/class-settings.php:669
 msgid "Any title longer than the number of characters set above will be cut and appended with an ellipsis (&hellip;)"
 msgstr ""
 
-#: includes/admin/class-settings.php:676
+#: includes/admin/class-settings.php:677
 msgid "Open links in a new window"
 msgstr ""
 
-#: includes/admin/class-settings.php:683
+#: includes/admin/class-settings.php:684
 msgid "Add nofollow to links"
 msgstr ""
 
-#: includes/admin/class-settings.php:690
+#: includes/admin/class-settings.php:691
 msgid "Add tracking parameters to URLs"
 msgstr ""
 
-#: includes/admin/class-settings.php:691
+#: includes/admin/class-settings.php:692
 msgid "Adds tracking parameters to the URLs so you can track when they are clicked in Google Analytics."
 msgstr ""
 
-#: includes/admin/class-settings.php:698
+#: includes/admin/class-settings.php:699
 msgid "Exclusion settings"
 msgstr ""
 
-#: includes/admin/class-settings.php:704
+#: includes/admin/class-settings.php:705
 msgid "Exclude display on these posts"
 msgstr ""
 
-#: includes/admin/class-settings.php:705
+#: includes/admin/class-settings.php:706
 msgid "Comma-separated list of post, page or custom post type IDs. e.g. 188,320,500"
 msgstr ""
 
-#: includes/admin/class-settings.php:711
+#: includes/admin/class-settings.php:712
 msgid "Exclude display on these post types"
 msgstr ""
 
-#: includes/admin/class-settings.php:712
+#: includes/admin/class-settings.php:713
 msgid "The related posts will not display on any of the above selected post types."
 msgstr ""
 
-#: includes/admin/class-settings.php:718
+#: includes/admin/class-settings.php:719
 msgid "Exclude on Categories"
 msgstr ""
 
-#: includes/admin/class-settings.php:719
-#: includes/admin/class-settings.php:1069
+#: includes/admin/class-settings.php:720
+#: includes/admin/class-settings.php:1070
 msgid "The field above has an autocomplete. Start typing in the starting letters, and it will prompt you with options. This field requires a specific format as displayed by the autocomplete."
 msgstr ""
 
-#: includes/admin/class-settings.php:728
+#: includes/admin/class-settings.php:729
 msgid "HTML to display"
 msgstr ""
 
-#: includes/admin/class-settings.php:734
+#: includes/admin/class-settings.php:735
 msgid "Before the list of posts"
 msgstr ""
 
-#: includes/admin/class-settings.php:741
+#: includes/admin/class-settings.php:742
 msgid "After the list of posts"
 msgstr ""
 
-#: includes/admin/class-settings.php:748
+#: includes/admin/class-settings.php:749
 msgid "Before each list item"
 msgstr ""
 
-#: includes/admin/class-settings.php:755
+#: includes/admin/class-settings.php:756
 msgid "After each list item"
 msgstr ""
 
-#: includes/admin/class-settings.php:783
+#: includes/admin/class-settings.php:784
 msgid "General List Settings"
 msgstr ""
 
-#: includes/admin/class-settings.php:784
+#: includes/admin/class-settings.php:785
 msgid "General settings for the related posts list"
 msgstr ""
 
-#: includes/admin/class-settings.php:789
+#: includes/admin/class-settings.php:790
 msgid "Use global settings in block"
 msgstr ""
 
-#: includes/admin/class-settings.php:790
+#: includes/admin/class-settings.php:791
 msgid "If activated, the settings from this page are automatically inserted in the Related Posts block. This also applies to existing blocks which do not have any attributes set if the post is edited."
 msgstr ""
 
-#: includes/admin/class-settings.php:797
-#: includes/admin/class-settings.php:1354
+#: includes/admin/class-settings.php:798
+#: includes/admin/class-settings.php:1355
 msgid "Number of posts to display"
 msgstr ""
 
-#: includes/admin/class-settings.php:798
+#: includes/admin/class-settings.php:799
 msgid "Maximum number of posts that will be displayed in the list. This option is used if you do not specify the number of posts in the widget or shortcodes"
 msgstr ""
 
-#: includes/admin/class-settings.php:805
+#: includes/admin/class-settings.php:806
 msgid "Related posts should be newer than"
 msgstr ""
 
-#: includes/admin/class-settings.php:806
+#: includes/admin/class-settings.php:807
 msgid "This sets the cut-off period for which posts will be displayed. e.g. setting it to 365 will show related posts from the last year only. Set to 0 to disable limiting posts by date."
 msgstr ""
 
-#: includes/admin/class-settings.php:813
+#: includes/admin/class-settings.php:814
 #: includes/frontend/widgets/class-related-posts-widget.php:133
 #: includes/frontend/blocks/build/related-posts/index.js:1
 #: includes/frontend/blocks/src/related-posts/components/ordering-controls.js:13
 msgid "Order posts"
 msgstr ""
 
-#: includes/admin/class-settings.php:814
+#: includes/admin/class-settings.php:815
 msgid "Select how you want the related posts to be ordered. Selecting \"Randomly\" will not work with Caching HTML and could also increase the time it takes to execute the query."
 msgstr ""
 
-#: includes/admin/class-settings.php:821
+#: includes/admin/class-settings.php:822
 #: includes/frontend/blocks/build/related-posts/index.js:1
 #: includes/frontend/blocks/src/related-posts/components/ordering-controls.js:38
 msgid "Randomize posts"
 msgstr ""
 
-#: includes/admin/class-settings.php:822
+#: includes/admin/class-settings.php:823
 msgid "Shuffles the selected related posts, similar to choosing \"Randomly\" in the above option. If you select to order by date in the previous option, then the related posts will first be sorted by date, and the selected ones are shuffled. Does not work if \"Cache HTML\" output is enabled."
 msgstr ""
 
-#: includes/admin/class-settings.php:828
+#: includes/admin/class-settings.php:829
 msgid "Relevance Matching"
 msgstr ""
 
-#: includes/admin/class-settings.php:829
+#: includes/admin/class-settings.php:830
 msgid "Settings for content matching and relevance scoring"
 msgstr ""
 
-#: includes/admin/class-settings.php:834
+#: includes/admin/class-settings.php:835
 msgid "Related posts based on title and content"
 msgstr ""
 
-#: includes/admin/class-settings.php:835
+#: includes/admin/class-settings.php:836
 msgid "If unchecked, only the post titles are used. Each site is different, so toggle this option to see which setting gives you better quality related posts. Sometimes, fewer words will provide more relevant results."
 msgstr ""
 
-#: includes/admin/class-settings.php:841
+#: includes/admin/class-settings.php:842
 msgid "Minimum relevance (% of best match)"
 msgstr ""
 
-#: includes/admin/class-settings.php:842
+#: includes/admin/class-settings.php:843
 msgid "Keep a candidate only if its score is at least this percentage of the strongest match for the current post. This is calculated separately for each post; multiple candidates can pass. 0 disables the filter."
 msgstr ""
 
-#: includes/admin/class-settings.php:853
+#: includes/admin/class-settings.php:854
 msgid "Weight for post title"
 msgstr ""
 
-#: includes/admin/class-settings.php:854
+#: includes/admin/class-settings.php:855
 msgid "The weight to give to the post title when calculating the relevance of the post."
 msgstr ""
 
-#: includes/admin/class-settings.php:863
+#: includes/admin/class-settings.php:864
 msgid "Weight for post content"
 msgstr ""
 
-#: includes/admin/class-settings.php:864
+#: includes/admin/class-settings.php:865
 msgid "The weight to give to the post content when calculating the relevance of the post. This may make the query take longer to process."
 msgstr ""
 
-#: includes/admin/class-settings.php:873
+#: includes/admin/class-settings.php:874
 msgid "Weight for post excerpt"
 msgstr ""
 
-#: includes/admin/class-settings.php:874
+#: includes/admin/class-settings.php:875
 msgid "The weight to give to the post excerpt when calculating the relevance of the post."
 msgstr ""
 
-#: includes/admin/class-settings.php:883
+#: includes/admin/class-settings.php:884
 msgid "Weight for categories"
 msgstr ""
 
-#: includes/admin/class-settings.php:884
+#: includes/admin/class-settings.php:885
 msgid "Weight to give category matches when calculating relevance."
 msgstr ""
 
-#: includes/admin/class-settings.php:893
+#: includes/admin/class-settings.php:894
 msgid "Weight for tags"
 msgstr ""
 
-#: includes/admin/class-settings.php:894
+#: includes/admin/class-settings.php:895
 msgid "Weight to give tag matches when calculating relevance."
 msgstr ""
 
-#: includes/admin/class-settings.php:903
+#: includes/admin/class-settings.php:904
 msgid "Default taxonomy weight"
 msgstr ""
 
-#: includes/admin/class-settings.php:904
+#: includes/admin/class-settings.php:905
 msgid "Weight to give other taxonomy matches when calculating relevance."
 msgstr ""
 
-#: includes/admin/class-settings.php:913
+#: includes/admin/class-settings.php:914
 msgid "Primary term boost"
 msgstr ""
 
-#: includes/admin/class-settings.php:914
+#: includes/admin/class-settings.php:915
 msgid "Additional weight multiplier for primary terms. This is usually set using your SEO plugin and will default to the first category/term returned by WordPress. CRP supports Yoast, Rank Math SEO, The SEO Framework and SEOExpress plugins that allow you to set a primary category."
 msgstr ""
 
-#: includes/admin/class-settings.php:923
+#: includes/admin/class-settings.php:924
 msgid "Recency boost (%)"
 msgstr ""
 
-#: includes/admin/class-settings.php:924
+#: includes/admin/class-settings.php:925
 msgid "Blend post age into the ranking. 0 ranks purely by relevance. Raise it to favor fresher content: at a high enough boost a newer post with lower relevance will outrank an older, more relevant one. A strongly relevant old post can still outrank a weakly relevant new one, so raise the boost to favor freshness and raise the half-life below to keep older posts competitive for longer."
 msgstr ""
 
-#: includes/admin/class-settings.php:935
+#: includes/admin/class-settings.php:936
 msgid "Recency half-life (days)"
 msgstr ""
 
-#: includes/admin/class-settings.php:936
+#: includes/admin/class-settings.php:937
 msgid "Post age at which half of the recency boost has decayed. Larger values keep older posts competitive for longer. Minimum 1 day. Values below 7 days recalculate hourly instead of daily."
 msgstr ""
 
-#: includes/admin/class-settings.php:947
+#: includes/admin/class-settings.php:948
 msgid "Use precomputed taxonomy score"
 msgstr ""
 
-#: includes/admin/class-settings.php:948
+#: includes/admin/class-settings.php:949
 msgid "Enable the use of the precomputed taxonomy score for relevance calculation. This can improve performance, but will ignore the above weights for taxonomies when running live queries. This only works if you have ECSI enabled in the Performance tab."
 msgstr ""
 
-#: includes/admin/class-settings.php:955
+#: includes/admin/class-settings.php:956
 msgid "Limit the content to be compared"
 msgstr ""
 
 #. translators: 1: Number.
-#: includes/admin/class-settings.php:957
+#: includes/admin/class-settings.php:958
 #, php-format
 msgid "This sets the maximum words of the post content that will be matched. Set to 0 for no limit. Max value: %1$s."
 msgstr ""
 
-#: includes/admin/class-settings.php:965
+#: includes/admin/class-settings.php:966
 msgid "Post Selection Criteria"
 msgstr ""
 
-#: includes/admin/class-settings.php:966
+#: includes/admin/class-settings.php:967
 msgid "Settings for controlling which posts to include"
 msgstr ""
 
-#: includes/admin/class-settings.php:971
+#: includes/admin/class-settings.php:972
 #: includes/frontend/widgets/class-related-posts-widget.php:156
 msgid "Post types to include"
 msgstr ""
 
-#: includes/admin/class-settings.php:972
+#: includes/admin/class-settings.php:973
 msgid "At least one option should be selected above. Select which post types you want to include in the list of posts. This field can be overridden using a comma-separated list of post types when using the manual display."
 msgstr ""
 
-#: includes/admin/class-settings.php:978
+#: includes/admin/class-settings.php:979
 msgid "Cornerstone IDs"
 msgstr ""
 
 #. translators: 1: Opening anchor tag, 2: Closing anchor tag
-#: includes/admin/class-settings.php:981
+#: includes/admin/class-settings.php:982
 #, php-format
 msgid "Comma-separated list of post/page or custom post type IDs to be used as cornerstone posts. Posts with these IDs will be randomly selected and then included in the list of related posts. Roughly 20%% of the related posts will be chosen from this list. Learn more about %1$sCornerstone Posts%2$s."
 msgstr ""
 
-#: includes/admin/class-settings.php:991
+#: includes/admin/class-settings.php:992
 msgid "Limit to the same post type"
 msgstr ""
 
-#: includes/admin/class-settings.php:992
+#: includes/admin/class-settings.php:993
 msgid "If checked, the related posts will only be selected from the same post type as the current post."
 msgstr ""
 
-#: includes/admin/class-settings.php:998
+#: includes/admin/class-settings.php:999
 msgid "Limit to the same author"
 msgstr ""
 
-#: includes/admin/class-settings.php:999
+#: includes/admin/class-settings.php:1000
 msgid "If checked, the related posts will only be selected from the same author as the current post."
 msgstr ""
 
-#: includes/admin/class-settings.php:1005
+#: includes/admin/class-settings.php:1006
 msgid "Taxonomy & Term Filtering"
 msgstr ""
 
-#: includes/admin/class-settings.php:1006
+#: includes/admin/class-settings.php:1007
 msgid "Settings for controlling taxonomy and term relationships"
 msgstr ""
 
-#: includes/admin/class-settings.php:1011
+#: includes/admin/class-settings.php:1012
 msgid "Limit to the same primary term"
 msgstr ""
 
-#: includes/admin/class-settings.php:1012
+#: includes/admin/class-settings.php:1013
 msgid "If enabled, then it will only select posts from the primary category/term. This is usually set via your SEO plugin and will default to the first category/term returned by WordPress"
 msgstr ""
 
-#: includes/admin/class-settings.php:1018
+#: includes/admin/class-settings.php:1019
 msgid "Only from the same"
 msgstr ""
 
-#: includes/admin/class-settings.php:1019
+#: includes/admin/class-settings.php:1020
 msgid "Limit the related posts only to the categories, tags, and/or taxonomies of the current post."
 msgstr ""
 
-#: includes/admin/class-settings.php:1025
+#: includes/admin/class-settings.php:1026
 msgid "Match all taxonomies"
 msgstr ""
 
-#: includes/admin/class-settings.php:1026
+#: includes/admin/class-settings.php:1027
 msgid "If enabled, then it will only select posts that match all the above selected taxonomies. This can result in no related posts being found."
 msgstr ""
 
-#: includes/admin/class-settings.php:1032
+#: includes/admin/class-settings.php:1033
 msgid "Number of common terms"
 msgstr ""
 
-#: includes/admin/class-settings.php:1033
+#: includes/admin/class-settings.php:1034
 msgid "Enter the minimum number of common terms that have to be matched before a post is considered related."
 msgstr ""
 
-#: includes/admin/class-settings.php:1040
+#: includes/admin/class-settings.php:1041
 msgid "Related Meta Keys"
 msgstr ""
 
-#: includes/admin/class-settings.php:1041
+#: includes/admin/class-settings.php:1042
 msgid "Enter a comma-separated list of meta keys. Posts that match the exact value of the meta key are displayed before the other related posts."
 msgstr ""
 
-#: includes/admin/class-settings.php:1055
+#: includes/admin/class-settings.php:1056
 msgid "Exclusion Rules"
 msgstr ""
 
-#: includes/admin/class-settings.php:1056
+#: includes/admin/class-settings.php:1057
 msgid "Settings for excluding posts and terms"
 msgstr ""
 
-#: includes/admin/class-settings.php:1061
+#: includes/admin/class-settings.php:1062
 msgid "Post/page IDs to exclude"
 msgstr ""
 
-#: includes/admin/class-settings.php:1062
+#: includes/admin/class-settings.php:1063
 msgid "Comma-separated list of post or page IDs to exclude from the list. e.g. 188,320,500"
 msgstr ""
 
-#: includes/admin/class-settings.php:1068
+#: includes/admin/class-settings.php:1069
 msgid "Exclude Categories"
 msgstr ""
 
-#: includes/admin/class-settings.php:1078
+#: includes/admin/class-settings.php:1079
 msgid "Advanced Options"
 msgstr ""
 
-#: includes/admin/class-settings.php:1079
+#: includes/admin/class-settings.php:1080
 msgid "Advanced settings for contextual matching"
 msgstr ""
 
-#: includes/admin/class-settings.php:1084
+#: includes/admin/class-settings.php:1085
 msgid "Disable contextual matching"
 msgstr ""
 
-#: includes/admin/class-settings.php:1085
+#: includes/admin/class-settings.php:1086
 msgid "This will disable the content matching described above. You can choose to fall back to just the first X posts from the selected categories mentioned below."
 msgstr ""
 
-#: includes/admin/class-settings.php:1091
+#: includes/admin/class-settings.php:1092
 msgid "Disable contextual matching ONLY for custom post types"
 msgstr ""
 
-#: includes/admin/class-settings.php:1092
+#: includes/admin/class-settings.php:1093
 msgid "Checking this option will disable contextual matching only for custom post types. For WordPress' built-in post types, the plugin will continue as per your settings above. If you enable this option, ensure that you select either Manual related posts or Randomize posts above to achieve meaningful results."
 msgstr ""
 
-#: includes/admin/class-settings.php:1099
+#: includes/admin/class-settings.php:1100
 msgid "Also match posts that contain these words"
 msgstr ""
 
-#: includes/admin/class-settings.php:1100
+#: includes/admin/class-settings.php:1101
 msgid "If entered, posts containing any of these words are matched in addition to the contextual matches, and are ranked higher. Separate words with commas and no spaces. e.g. samsung,apple,nokia"
 msgstr ""
 
-#: includes/admin/class-settings.php:1106
+#: includes/admin/class-settings.php:1107
 msgid "Exclude posts that contain these words"
 msgstr ""
 
-#: includes/admin/class-settings.php:1107
+#: includes/admin/class-settings.php:1108
 msgid "If entered, the related posts will exclude posts that contain any of the specified terms. Separate terms with commas. Terms may contain spaces. e.g. apple,black friday,coding"
 msgstr ""
 
-#: includes/admin/class-settings.php:1115
+#: includes/admin/class-settings.php:1116
 msgid "Frequency-ranked keywords"
 msgstr ""
 
-#: includes/admin/class-settings.php:1116
+#: includes/admin/class-settings.php:1117
 msgid "Use the most frequent terms instead of the opening words. Disabled by default."
 msgstr ""
 
-#: includes/admin/class-settings.php:1123
+#: includes/admin/class-settings.php:1124
 msgid "Keyword count"
 msgstr ""
 
-#: includes/admin/class-settings.php:1124
+#: includes/admin/class-settings.php:1125
 msgid "Number of frequent terms per field, between 1 and 100."
 msgstr ""
 
-#: includes/admin/class-settings.php:1133
+#: includes/admin/class-settings.php:1134
 msgid "Additional stopwords"
 msgstr ""
 
-#: includes/admin/class-settings.php:1134
+#: includes/admin/class-settings.php:1135
 msgid "One word per line. These words are removed from automatic matching."
 msgstr ""
 
-#: includes/admin/class-settings.php:1141
+#: includes/admin/class-settings.php:1142
 msgid "Keep default stopwords"
 msgstr ""
 
-#: includes/admin/class-settings.php:1142
+#: includes/admin/class-settings.php:1143
 msgid "One word per line. Restore words removed by the default stopword list."
 msgstr ""
 
-#: includes/admin/class-settings.php:1149
+#: includes/admin/class-settings.php:1150
 msgid "Exclude phrases from matching"
 msgstr ""
 
-#: includes/admin/class-settings.php:1150
+#: includes/admin/class-settings.php:1151
 msgid "One phrase per line. Removes complete phrases from the source text before keyword extraction. Explicit Keyword overrides take priority."
 msgstr ""
 
-#: includes/admin/class-settings.php:1157
+#: includes/admin/class-settings.php:1158
 msgid "Taxonomy archive recommendations"
 msgstr ""
 
-#: includes/admin/class-settings.php:1158
+#: includes/admin/class-settings.php:1159
 msgid "Show a related-posts list after the main archive loop, ranked using the current public taxonomy term name. Select archive locations under General settings."
 msgstr ""
 
-#: includes/admin/class-settings.php:1185
-#: includes/admin/class-settings.php:1370
+#: includes/admin/class-settings.php:1186
+#: includes/admin/class-settings.php:1371
 msgid "Location of the post thumbnail"
 msgstr ""
 
-#: includes/admin/class-settings.php:1190
+#: includes/admin/class-settings.php:1191
 msgid "Display thumbnails inline with posts, before the title"
 msgstr ""
 
-#: includes/admin/class-settings.php:1191
-msgid "Display thumbnails inline with posts, after the title"
-msgstr ""
-
 #: includes/admin/class-settings.php:1192
-#: includes/admin/class-settings.php:1377
-msgid "Display only thumbnails, no text"
+msgid "Display thumbnails inline with posts, after the title"
 msgstr ""
 
 #: includes/admin/class-settings.php:1193
 #: includes/admin/class-settings.php:1378
+msgid "Display only thumbnails, no text"
+msgstr ""
+
+#: includes/admin/class-settings.php:1194
+#: includes/admin/class-settings.php:1379
 msgid "Do not display thumbnails, only text"
 msgstr ""
 
-#: includes/admin/class-settings.php:1198
+#: includes/admin/class-settings.php:1199
 msgid "Thumbnail size"
 msgstr ""
 
-#: includes/admin/class-settings.php:1199
+#: includes/admin/class-settings.php:1200
 msgid "Select from existing image sizes or create a custom size. If using a custom size, enter the width, height, and crop settings below. For best results, use a cropped image. Changing the width or height will not automatically resize existing images; you will need to regenerate them using a plugin or WP CLI: wp media regenerate."
 msgstr ""
 
-#: includes/admin/class-settings.php:1206
-#: includes/admin/class-settings.php:1383
+#: includes/admin/class-settings.php:1207
+#: includes/admin/class-settings.php:1384
 #: includes/frontend/widgets/class-related-posts-widget.php:130
 msgid "Thumbnail width"
 msgstr ""
 
-#: includes/admin/class-settings.php:1215
-#: includes/admin/class-settings.php:1392
+#: includes/admin/class-settings.php:1216
+#: includes/admin/class-settings.php:1393
 #: includes/frontend/widgets/class-related-posts-widget.php:125
 msgid "Thumbnail height"
 msgstr ""
 
-#: includes/admin/class-settings.php:1224
+#: includes/admin/class-settings.php:1225
 msgid "Hard crop thumbnails"
 msgstr ""
 
-#: includes/admin/class-settings.php:1225
+#: includes/admin/class-settings.php:1226
 msgid "Check this box to hard crop the thumbnails. i.e. force the width and height above vs. maintaining proportions."
 msgstr ""
 
-#: includes/admin/class-settings.php:1231
+#: includes/admin/class-settings.php:1232
 msgid "Generate thumbnail sizes"
 msgstr ""
 
-#: includes/admin/class-settings.php:1232
+#: includes/admin/class-settings.php:1233
 msgid "If enabled and a custom size is selected above, the plugin will register the image size with WordPress to create new thumbnails. Does not update old images."
 msgstr ""
 
-#: includes/admin/class-settings.php:1238
+#: includes/admin/class-settings.php:1239
 msgid "Thumbnail size attributes"
 msgstr ""
 
 #. translators: %s: Code.
-#: includes/admin/class-settings.php:1244
+#: includes/admin/class-settings.php:1245
 #, php-format
 msgid "Use CSS to set the width and height: e.g. %s"
 msgstr ""
 
 #. translators: %s: Code.
-#: includes/admin/class-settings.php:1246
+#: includes/admin/class-settings.php:1247
 #, php-format
 msgid "Use HTML attributes to set the width and height: e.g. %s"
 msgstr ""
 
-#: includes/admin/class-settings.php:1247
+#: includes/admin/class-settings.php:1248
 msgid "No width or height set. You will need to use external styles to force any width or height of your choice."
 msgstr ""
 
-#: includes/admin/class-settings.php:1252
+#: includes/admin/class-settings.php:1253
 msgid "Thumbnail meta field name"
 msgstr ""
 
-#: includes/admin/class-settings.php:1253
+#: includes/admin/class-settings.php:1254
 msgid "The value of this field should contain the URL of the image and can be set in the metabox in the Edit Post screen"
 msgstr ""
 
-#: includes/admin/class-settings.php:1259
+#: includes/admin/class-settings.php:1260
 msgid "ACF field name"
 msgstr ""
 
-#: includes/admin/class-settings.php:1260
+#: includes/admin/class-settings.php:1261
 msgid "Name of an Advanced Custom Fields (ACF) Image or Text field to use as the thumbnail source. Supports Image Array, Image ID, Image URL, and Text field return formats. Checked after the meta field above."
 msgstr ""
 
-#: includes/admin/class-settings.php:1267
+#: includes/admin/class-settings.php:1268
 msgid "Get the first image"
 msgstr ""
 
-#: includes/admin/class-settings.php:1268
+#: includes/admin/class-settings.php:1269
 msgid "The plugin will fetch the first image in the post content if this is enabled. This can slow down the loading of your page if the first image in the followed posts is large in file-size."
 msgstr ""
 
-#: includes/admin/class-settings.php:1274
+#: includes/admin/class-settings.php:1275
 msgid "Use default thumbnail?"
 msgstr ""
 
-#: includes/admin/class-settings.php:1275
+#: includes/admin/class-settings.php:1276
 msgid "If checked, when no thumbnail is found, show a default one from the URL below. If not checked and no thumbnail is found, no image will be shown."
 msgstr ""
 
-#: includes/admin/class-settings.php:1281
-#: includes/admin/class-settings.php:2476
+#: includes/admin/class-settings.php:1282
+#: includes/admin/class-settings.php:2477
 msgid "Default thumbnail"
 msgstr ""
 
-#: includes/admin/class-settings.php:1282
+#: includes/admin/class-settings.php:1283
 msgid "Enter the full URL of the image that you wish to display if no thumbnail is found. This image will be displayed below."
 msgstr ""
 
-#: includes/admin/class-settings.php:1310
+#: includes/admin/class-settings.php:1311
 msgid "Related Posts style"
 msgstr ""
 
-#: includes/admin/class-settings.php:1318
+#: includes/admin/class-settings.php:1319
 msgid "Custom CSS"
 msgstr ""
 
 #. translators: 1: Opening a tag, 2: Closing a tag, 3: Opening code tage, 4. Closing code tag.
-#: includes/admin/class-settings.php:1320
+#: includes/admin/class-settings.php:1321
 #, php-format
 msgid "Do not include %3$sstyle%4$s tags. Check out the %1$sFAQ%2$s for available CSS classes to style."
 msgstr ""
 
-#: includes/admin/class-settings.php:1348
+#: includes/admin/class-settings.php:1349
 msgid "About this tab"
 msgstr ""
 
-#: includes/admin/class-settings.php:1349
+#: includes/admin/class-settings.php:1350
 msgid "Below options override the related posts settings for your blog feed. These only apply if you have selected to add related posts to Feeds in the General Options tab. It is recommended to not display thumbnails as there is no easy way to style the related posts in the feed."
 msgstr ""
 
-#: includes/admin/class-settings.php:1375
+#: includes/admin/class-settings.php:1376
 msgid "Display thumbnails inline with posts, before title"
 msgstr ""
 
-#: includes/admin/class-settings.php:1376
+#: includes/admin/class-settings.php:1377
 msgid "Display thumbnails inline with posts, after title"
 msgstr ""
 
-#: includes/admin/class-settings.php:1426
+#: includes/admin/class-settings.php:1427
 msgid "Turn off any features you do not use and Contextual Related Posts will not load their code. All features are enabled by default. Disabled blocks are unavailable in the editor and render empty on the front end."
 msgstr ""
 
-#: includes/admin/class-settings.php:1431
+#: includes/admin/class-settings.php:1432
 msgid "API integrations"
 msgstr ""
 
-#: includes/admin/class-settings.php:1432
+#: includes/admin/class-settings.php:1433
 msgid "Control the Contextual Related Posts REST API endpoints and WordPress Abilities API integration."
 msgstr ""
 
-#: includes/admin/class-settings.php:1437
+#: includes/admin/class-settings.php:1438
 msgid "REST API endpoints"
 msgstr ""
 
-#: includes/admin/class-settings.php:1438
+#: includes/admin/class-settings.php:1439
 msgid "Registers the contextual-related-posts/v1 endpoints used by integrations and lazy loading. Keep enabled if your blocks, integrations, or lazy loading depend on these endpoints."
 msgstr ""
 
-#: includes/admin/class-settings.php:1444
+#: includes/admin/class-settings.php:1445
 msgid "WordPress Abilities API"
 msgstr ""
 
-#: includes/admin/class-settings.php:1445
+#: includes/admin/class-settings.php:1446
 msgid "Registers Contextual Related Posts abilities with WordPress when the Abilities API is available."
 msgstr ""
 
-#: includes/admin/class-settings.php:1451
+#: includes/admin/class-settings.php:1452
 msgid "Content and display"
 msgstr ""
 
-#: includes/admin/class-settings.php:1452
+#: includes/admin/class-settings.php:1453
 msgid "Control the blocks, widget, and page builder integrations registered by Contextual Related Posts."
 msgstr ""
 
-#: includes/admin/class-settings.php:1457
+#: includes/admin/class-settings.php:1458
 msgid "Related Posts block"
 msgstr ""
 
-#: includes/admin/class-settings.php:1458
+#: includes/admin/class-settings.php:1459
 msgid "Registers the Related Posts block for the block editor."
 msgstr ""
 
-#: includes/admin/class-settings.php:1464
+#: includes/admin/class-settings.php:1465
 msgid "Legacy widget"
 msgstr ""
 
-#: includes/admin/class-settings.php:1465
+#: includes/admin/class-settings.php:1466
 msgid "Registers the classic Related Posts widget. Disable this if you use blocks or shortcodes instead."
 msgstr ""
 
-#: includes/admin/class-settings.php:1471
+#: includes/admin/class-settings.php:1472
 msgid "Related Posts Advanced block"
 msgstr ""
 
-#: includes/admin/class-settings.php:1472
+#: includes/admin/class-settings.php:1473
 msgid "Registers the standalone Advanced block, editor preview and related posts patterns."
 msgstr ""
 
-#: includes/admin/class-settings.php:1479
+#: includes/admin/class-settings.php:1480
 msgid "Query Loop block"
 msgstr ""
 
-#: includes/admin/class-settings.php:1480
+#: includes/admin/class-settings.php:1481
 msgid "Registers the Contextual Related Posts Query Loop variation and its block patterns."
 msgstr ""
 
-#: includes/admin/class-settings.php:1487
+#: includes/admin/class-settings.php:1488
 msgid "Featured Image block"
 msgstr ""
 
-#: includes/admin/class-settings.php:1488
+#: includes/admin/class-settings.php:1489
 msgid "Extends the core Featured Image block with Contextual Related Posts image fallbacks."
 msgstr ""
 
-#: includes/admin/class-settings.php:1495
+#: includes/admin/class-settings.php:1496
 msgid "Related Posts Pro block"
 msgstr ""
 
-#: includes/admin/class-settings.php:1496
+#: includes/admin/class-settings.php:1497
 msgid "Registers the Related Posts Pro block for the block editor."
 msgstr ""
 
-#: includes/admin/class-settings.php:1503
+#: includes/admin/class-settings.php:1504
 msgid "Page builder integrations"
 msgstr ""
 
-#: includes/admin/class-settings.php:1504
+#: includes/admin/class-settings.php:1505
 msgid "Registers the Related Posts elements for Elementor, Bricks Builder, and WPBakery Page Builder."
 msgstr ""
 
-#: includes/admin/class-settings.php:1511
+#: includes/admin/class-settings.php:1512
 msgid "Optimization and feeds"
 msgstr ""
 
-#: includes/admin/class-settings.php:1512
+#: includes/admin/class-settings.php:1513
 msgid "Control feed output and optional performance modules."
 msgstr ""
 
-#: includes/admin/class-settings.php:1517
+#: includes/admin/class-settings.php:1518
 msgid "Related posts in feeds"
 msgstr ""
 
-#: includes/admin/class-settings.php:1518
+#: includes/admin/class-settings.php:1519
 msgid "Adds related posts to feeds when feeds are selected in the General settings tab."
 msgstr ""
 
-#: includes/admin/class-settings.php:1524
+#: includes/admin/class-settings.php:1525
 msgid "Bot protection module"
 msgstr ""
 
-#: includes/admin/class-settings.php:1525
+#: includes/admin/class-settings.php:1526
 msgid "Loads the bot detection module. Enable Bot Protection on the General settings tab to use it."
 msgstr ""
 
-#: includes/admin/class-settings.php:1532
+#: includes/admin/class-settings.php:1533
 msgid "Lazy load module"
 msgstr ""
 
-#: includes/admin/class-settings.php:1533
+#: includes/admin/class-settings.php:1534
 msgid "Loads the lazy loading module. Enable Lazy Load Related Posts on the Performance tab to use it."
 msgstr ""
 
-#: includes/admin/class-settings.php:1540
+#: includes/admin/class-settings.php:1541
 msgid "Integrations and storage"
 msgstr ""
 
-#: includes/admin/class-settings.php:1541
+#: includes/admin/class-settings.php:1542
 msgid "Control optional storage, WooCommerce and FluentCart integrations."
 msgstr ""
 
-#: includes/admin/class-settings.php:1546
+#: includes/admin/class-settings.php:1547
 msgid "Custom tables module"
 msgstr ""
 
-#: includes/admin/class-settings.php:1547
+#: includes/admin/class-settings.php:1548
 msgid "Loads Efficient Content Storage and Indexing (ECSI) and its related tools. Enable Use Custom Tables on the Performance tab to use it."
 msgstr ""
 
-#: includes/admin/class-settings.php:1554
+#: includes/admin/class-settings.php:1555
 msgid "WooCommerce integration"
 msgstr ""
 
-#: includes/admin/class-settings.php:1555
+#: includes/admin/class-settings.php:1556
 msgid "Loads related products and cart-related products integration when WooCommerce is active."
 msgstr ""
 
-#: includes/admin/class-settings.php:1562
+#: includes/admin/class-settings.php:1563
 msgid "FluentCart integration"
 msgstr ""
 
-#: includes/admin/class-settings.php:1563
+#: includes/admin/class-settings.php:1564
 msgid "Loads related products and cart recommendations when FluentCart is active."
 msgstr ""
 
-#: includes/admin/class-settings.php:1591
+#: includes/admin/class-settings.php:1592
 msgid "WooCommerce Integration"
 msgstr ""
 
 #. translators: 1: Opening a tag, 2: Closing a tag
-#: includes/admin/class-settings.php:1594
+#: includes/admin/class-settings.php:1595
 #, php-format
 msgid "Settings for WooCommerce product indexing and related products. This feature requires ECSI to be enabled under the %1$sPerformance%2$s tab and the custom tables to be created via the Tools page."
 msgstr ""
 
-#: includes/admin/class-settings.php:1602
+#: includes/admin/class-settings.php:1603
 msgid "Enable WooCommerce integration"
 msgstr ""
 
-#: includes/admin/class-settings.php:1603
+#: includes/admin/class-settings.php:1604
 msgid "Enable enhanced indexing for WooCommerce products. This indexes product descriptions, attributes, SKUs, and taxonomies for better related product matching."
 msgstr ""
 
-#: includes/admin/class-settings.php:1609
+#: includes/admin/class-settings.php:1610
 msgid "Product Indexing"
 msgstr ""
 
-#: includes/admin/class-settings.php:1610
+#: includes/admin/class-settings.php:1611
 msgid "Control what product data is indexed"
 msgstr ""
 
-#: includes/admin/class-settings.php:1615
+#: includes/admin/class-settings.php:1616
 msgid "Index product SKU"
 msgstr ""
 
-#: includes/admin/class-settings.php:1616
+#: includes/admin/class-settings.php:1617
 msgid "Include product SKU in searchable content for improved recall."
 msgstr ""
 
-#: includes/admin/class-settings.php:1622
+#: includes/admin/class-settings.php:1623
 msgid "Index product attributes"
 msgstr ""
 
-#: includes/admin/class-settings.php:1623
+#: includes/admin/class-settings.php:1624
 msgid "Include product attributes (color, size, etc.) in searchable content."
 msgstr ""
 
-#: includes/admin/class-settings.php:1629
+#: includes/admin/class-settings.php:1630
 msgid "Index purchase note"
 msgstr ""
 
-#: includes/admin/class-settings.php:1630
+#: includes/admin/class-settings.php:1631
 msgid "Include the WooCommerce purchase note in searchable content."
 msgstr ""
 
-#: includes/admin/class-settings.php:1637
+#: includes/admin/class-settings.php:1638
 msgid "Display Settings"
 msgstr ""
 
-#: includes/admin/class-settings.php:1638
+#: includes/admin/class-settings.php:1639
 msgid "Control how related products are displayed"
 msgstr ""
 
-#: includes/admin/class-settings.php:1643
+#: includes/admin/class-settings.php:1644
 msgid "Related products display mode"
 msgstr ""
 
-#: includes/admin/class-settings.php:1644
+#: includes/admin/class-settings.php:1645
 msgid "Choose whether CRP should replace WooCommerce's native related products section or display in addition to it."
 msgstr ""
 
-#: includes/admin/class-settings.php:1648
+#: includes/admin/class-settings.php:1649
 msgid "Replace (disable WooCommerce related products and use CRP instead)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1649
+#: includes/admin/class-settings.php:1650
 msgid "Coexist (keep WooCommerce related products and also display CRP)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1654
+#: includes/admin/class-settings.php:1655
 msgid "Number of related products to display"
 msgstr ""
 
-#: includes/admin/class-settings.php:1655
+#: includes/admin/class-settings.php:1656
 msgid "Maximum number of products to display in the related products section."
 msgstr ""
 
-#: includes/admin/class-settings.php:1664
+#: includes/admin/class-settings.php:1665
 msgid "Related products heading"
 msgstr ""
 
-#: includes/admin/class-settings.php:1665
+#: includes/admin/class-settings.php:1666
 msgid "Heading text displayed above the related products list. Leave empty to hide the heading."
 msgstr ""
 
-#: includes/admin/class-settings.php:1667
+#: includes/admin/class-settings.php:1668
 msgid "Related products"
 msgstr ""
 
-#: includes/admin/class-settings.php:1673
+#: includes/admin/class-settings.php:1674
 msgid "Output Customization"
 msgstr ""
 
-#: includes/admin/class-settings.php:1674
+#: includes/admin/class-settings.php:1675
 msgid "Control what is displayed in the related products list."
 msgstr ""
 
-#: includes/admin/class-settings.php:1679
+#: includes/admin/class-settings.php:1680
 msgid "Show product thumbnail"
 msgstr ""
 
-#: includes/admin/class-settings.php:1680
+#: includes/admin/class-settings.php:1681
 msgid "Display product thumbnail in the related products list."
 msgstr ""
 
-#: includes/admin/class-settings.php:1687
+#: includes/admin/class-settings.php:1688
 msgid "Show sale badge"
 msgstr ""
 
-#: includes/admin/class-settings.php:1688
+#: includes/admin/class-settings.php:1689
 msgid "Display the WooCommerce sale badge (e.g. “Sale!”) in the related products list."
 msgstr ""
 
-#: includes/admin/class-settings.php:1695
+#: includes/admin/class-settings.php:1696
 msgid "Show product price"
 msgstr ""
 
-#: includes/admin/class-settings.php:1696
+#: includes/admin/class-settings.php:1697
 msgid "Display product price in related posts list for WooCommerce products."
 msgstr ""
 
-#: includes/admin/class-settings.php:1703
+#: includes/admin/class-settings.php:1704
 msgid "Show product rating"
 msgstr ""
 
-#: includes/admin/class-settings.php:1704
+#: includes/admin/class-settings.php:1705
 msgid "Display product rating in related posts list for WooCommerce products."
 msgstr ""
 
-#: includes/admin/class-settings.php:1711
+#: includes/admin/class-settings.php:1712
 msgid "Show add to cart button"
 msgstr ""
 
-#: includes/admin/class-settings.php:1712
+#: includes/admin/class-settings.php:1713
 msgid "Display the add to cart button in the related products list."
 msgstr ""
 
-#: includes/admin/class-settings.php:1719
+#: includes/admin/class-settings.php:1720
 msgid "Product Filtering"
 msgstr ""
 
-#: includes/admin/class-settings.php:1720
+#: includes/admin/class-settings.php:1721
 msgid "Control which products appear in related products"
 msgstr ""
 
-#: includes/admin/class-settings.php:1725
+#: includes/admin/class-settings.php:1726
 msgid "Exclude hidden products"
 msgstr ""
 
-#: includes/admin/class-settings.php:1726
+#: includes/admin/class-settings.php:1727
 msgid "Do not show products excluded from catalog or search (product visibility)."
 msgstr ""
 
-#: includes/admin/class-settings.php:1733
-#: includes/admin/class-settings.php:1858
+#: includes/admin/class-settings.php:1734
+#: includes/admin/class-settings.php:1859
 msgid "Exclude out of stock products"
 msgstr ""
 
-#: includes/admin/class-settings.php:1734
+#: includes/admin/class-settings.php:1735
 msgid "Do not show out of stock products in related products."
 msgstr ""
 
-#: includes/admin/class-settings.php:1741
+#: includes/admin/class-settings.php:1742
 msgid "Limit to same product category"
 msgstr ""
 
-#: includes/admin/class-settings.php:1742
+#: includes/admin/class-settings.php:1743
 msgid "Only show products that share at least one product category with the current product."
 msgstr ""
 
-#: includes/admin/class-settings.php:1749
+#: includes/admin/class-settings.php:1750
 msgid "Limit to same product tag"
 msgstr ""
 
-#: includes/admin/class-settings.php:1750
+#: includes/admin/class-settings.php:1751
 msgid "Only show products that share at least one product tag with the current product."
 msgstr ""
 
-#: includes/admin/class-settings.php:1757
-#: includes/admin/class-settings.php:1866
+#: includes/admin/class-settings.php:1758
+#: includes/admin/class-settings.php:1867
 msgid "Cart Related Products"
 msgstr ""
 
-#: includes/admin/class-settings.php:1758
+#: includes/admin/class-settings.php:1759
 msgid "Show related products on the cart page when the cart total is below the free shipping threshold, nudging customers to add one more item for free shipping."
 msgstr ""
 
-#: includes/admin/class-settings.php:1763
-#: includes/admin/class-settings.php:1872
+#: includes/admin/class-settings.php:1764
+#: includes/admin/class-settings.php:1873
 msgid "Enable cart related products"
 msgstr ""
 
-#: includes/admin/class-settings.php:1764
+#: includes/admin/class-settings.php:1765
 msgid "Display related products on the cart page when the cart subtotal is below the free shipping minimum."
 msgstr ""
 
-#: includes/admin/class-settings.php:1771
-#: includes/admin/class-settings.php:1880
+#: includes/admin/class-settings.php:1772
+#: includes/admin/class-settings.php:1881
 msgid "Number of cart related products"
 msgstr ""
 
-#: includes/admin/class-settings.php:1772
+#: includes/admin/class-settings.php:1773
 msgid "Maximum number of products to show in the cart related products section."
 msgstr ""
 
-#: includes/admin/class-settings.php:1781
-#: includes/admin/class-settings.php:1903
+#: includes/admin/class-settings.php:1782
+#: includes/admin/class-settings.php:1904
 msgid "Price upper bound (%)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1782
+#: includes/admin/class-settings.php:1783
 msgid "Products are limited to prices between the gap-to-free-shipping and gap × (1 + this %). Example: gap = $20, 20% → shows products priced $20–$24."
 msgstr ""
 
-#: includes/admin/class-settings.php:1792
-#: includes/admin/class-settings.php:1914
+#: includes/admin/class-settings.php:1793
+#: includes/admin/class-settings.php:1915
 msgid "Cart section heading"
 msgstr ""
 
-#: includes/admin/class-settings.php:1793
+#: includes/admin/class-settings.php:1794
 msgid "Heading above the cart related products. Leave empty to use the automatic \"Add $X more for free shipping\" message."
 msgstr ""
 
-#: includes/admin/class-settings.php:1801
+#: includes/admin/class-settings.php:1802
 msgid "Cart display position"
 msgstr ""
 
-#: includes/admin/class-settings.php:1802
+#: includes/admin/class-settings.php:1803
 msgid "WooCommerce action hook where the section is injected on the classic cart page."
 msgstr ""
 
-#: includes/admin/class-settings.php:1806
+#: includes/admin/class-settings.php:1807
 msgid "After cart table"
 msgstr ""
 
-#: includes/admin/class-settings.php:1807
+#: includes/admin/class-settings.php:1808
 msgid "Before cart collaterals"
 msgstr ""
 
-#: includes/admin/class-settings.php:1808
+#: includes/admin/class-settings.php:1809
 msgid "Cart collaterals (sidebar)"
 msgstr ""
 
-#: includes/admin/class-settings.php:1809
+#: includes/admin/class-settings.php:1810
 msgid "After cart section"
 msgstr ""
 
-#: includes/admin/class-settings.php:1836
+#: includes/admin/class-settings.php:1837
 msgid "FluentCart Integration"
 msgstr ""
 
-#: includes/admin/class-settings.php:1837
+#: includes/admin/class-settings.php:1838
 msgid "CRP ranks the products in FluentCart's related products section: on the product page, the Related Products block, the shortcode and the product modal. FluentCart still controls whether the section shows, how many products it lists and how they look."
 msgstr ""
 
-#: includes/admin/class-settings.php:1842
+#: includes/admin/class-settings.php:1843
 msgid "Use CRP for related products"
 msgstr ""
 
-#: includes/admin/class-settings.php:1843
+#: includes/admin/class-settings.php:1844
 msgid "Replace FluentCart's category and brand match with CRP's relevance-ranked results."
 msgstr ""
 
-#: includes/admin/class-settings.php:1850
+#: includes/admin/class-settings.php:1851
 msgid "Same category or brand only"
 msgstr ""
 
-#: includes/admin/class-settings.php:1851
+#: includes/admin/class-settings.php:1852
 msgid "Only show products that share a category or brand with the current product. The Related Products block's own category and brand toggles still apply."
 msgstr ""
 
-#: includes/admin/class-settings.php:1859
+#: includes/admin/class-settings.php:1860
 msgid "Hide products that FluentCart marks as out of stock."
 msgstr ""
 
-#: includes/admin/class-settings.php:1867
+#: includes/admin/class-settings.php:1868
 msgid "Recommend available products based on the most expensive cart item. Products already in the cart are excluded. Works with the FluentCart cart and checkout blocks and shortcodes, with or without ECSI."
 msgstr ""
 
-#: includes/admin/class-settings.php:1873
+#: includes/admin/class-settings.php:1874
 msgid "Show recommendations after the FluentCart cart and checkout, and refresh them when the cart changes."
 msgstr ""
 
-#: includes/admin/class-settings.php:1890
+#: includes/admin/class-settings.php:1891
 msgid "Cart target amount"
 msgstr ""
 
-#: includes/admin/class-settings.php:1891
+#: includes/admin/class-settings.php:1892
 msgid "Optional target in your store currency, such as your free shipping minimum. When set, recommend physical products priced near the remaining amount or half that amount, and hide the section once the discounted item subtotal reaches the target. Zero shows ordinary recommendations. This does not change shipping charges or create a free shipping rule."
 msgstr ""
 
-#: includes/admin/class-settings.php:1904
+#: includes/admin/class-settings.php:1905
 msgid "Allow products up to this percentage above each price band. For a remaining amount of $20 and 20%, the bands are $20–$24 and $10–$12."
 msgstr ""
 
-#: includes/admin/class-settings.php:1915
+#: includes/admin/class-settings.php:1916
 msgid "Leave empty for Recommended products or the automatic remaining-target message."
 msgstr ""
 
 #. translators: 1: Opening a tag, 2: Closing a tag
-#: includes/admin/class-settings.php:1954
+#: includes/admin/class-settings.php:1955
 #, php-format
 msgid "Efficient Content Storage and Indexing (ECSI) creates a dedicated database table optimized for related content queries. This enhances performance, particularly on sites with a large number of posts or high traffic. To create the ECSI tables, visit the %1$sTools tab%2$s."
 msgstr ""
 
-#: includes/admin/class-settings.php:1970
+#: includes/admin/class-settings.php:1971
 msgid "ECSI"
 msgstr ""
 
-#: includes/admin/class-settings.php:1976
+#: includes/admin/class-settings.php:1977
 msgid "Use Custom Tables"
 msgstr ""
 
-#: includes/admin/class-settings.php:1977
+#: includes/admin/class-settings.php:1978
 msgid "Use dedicated custom tables for related posts queries. This can significantly improve performance on large sites with many posts."
 msgstr ""
 
-#: includes/admin/class-settings.php:1984
+#: includes/admin/class-settings.php:1985
 msgid "Meta keys to index"
 msgstr ""
 
-#: includes/admin/class-settings.php:1985
+#: includes/admin/class-settings.php:1986
 msgid "Comma-separated list of post meta keys to include in searchable content column of the custom table."
 msgstr ""
 
-#: includes/admin/class-settings.php:2000
+#: includes/admin/class-settings.php:2001
 msgid "Optimization"
 msgstr ""
 
-#: includes/admin/class-settings.php:2001
+#: includes/admin/class-settings.php:2002
 msgid "Settings for optimizing performance"
 msgstr ""
 
-#: includes/admin/class-settings.php:2006
+#: includes/admin/class-settings.php:2007
 msgid "Lazy load related posts"
 msgstr ""
 
-#: includes/admin/class-settings.php:2007
+#: includes/admin/class-settings.php:2008
 msgid "Load the related posts using JavaScript only when they are about to enter the viewport. This speeds up the initial page load and plays better with page caching plugins. Note: search engines may not index the related posts links when this is enabled. Applies to all display methods: content, shortcode, widget and the Related Posts block. The Query Loop block variation is rendered by WordPress core and is not lazy loaded. Use lazy_load=\"0\" in the shortcode to disable it per instance. Not applied on feeds and AMP pages."
 msgstr ""
 
-#: includes/admin/class-settings.php:2014
+#: includes/admin/class-settings.php:2015
 msgid "Cache posts only"
 msgstr ""
 
-#: includes/admin/class-settings.php:2015
+#: includes/admin/class-settings.php:2016
 msgid "Enabling this will only cache the related posts but not the entire HTML output. This gives you more flexibility at marginally lower performance. Use this if you only have the related posts called with the same set of parameters."
 msgstr ""
 
-#: includes/admin/class-settings.php:2021
+#: includes/admin/class-settings.php:2022
 msgid "Cache HTML output"
 msgstr ""
 
-#: includes/admin/class-settings.php:2022
+#: includes/admin/class-settings.php:2023
 msgid "Enabling this will cache the entire HTML generated when the post is visited the first time. The cache is cleaned when you save this page. Highly recommended particularly on busy sites. Default is true."
 msgstr ""
 
-#: includes/admin/class-settings.php:2028
+#: includes/admin/class-settings.php:2029
 msgid "Clear cache when a post is trashed or restored"
 msgstr ""
 
-#: includes/admin/class-settings.php:2029
+#: includes/admin/class-settings.php:2030
 msgid "When enabled, the entire CRP cache will be cleared whenever a post is moved to Trash or restored from Trash."
 msgstr ""
 
-#: includes/admin/class-settings.php:2035
+#: includes/admin/class-settings.php:2036
 msgid "Cache Time"
 msgstr ""
 
-#: includes/admin/class-settings.php:2036
+#: includes/admin/class-settings.php:2037
 msgid "How long should the related posts be cached for. Default is 30 days."
 msgstr ""
 
-#: includes/admin/class-settings.php:2040
+#: includes/admin/class-settings.php:2041
 msgid "No expiry"
 msgstr ""
 
-#: includes/admin/class-settings.php:2041
+#: includes/admin/class-settings.php:2042
 msgid "1 Hour"
 msgstr ""
 
-#: includes/admin/class-settings.php:2042
+#: includes/admin/class-settings.php:2043
 msgid "6 Hours"
 msgstr ""
 
-#: includes/admin/class-settings.php:2043
+#: includes/admin/class-settings.php:2044
 msgid "12 Hours"
 msgstr ""
 
-#: includes/admin/class-settings.php:2044
+#: includes/admin/class-settings.php:2045
 msgid "1 Day"
 msgstr ""
 
-#: includes/admin/class-settings.php:2045
+#: includes/admin/class-settings.php:2046
 msgid "3 Days"
 msgstr ""
 
-#: includes/admin/class-settings.php:2046
+#: includes/admin/class-settings.php:2047
 msgid "1 Week"
 msgstr ""
 
-#: includes/admin/class-settings.php:2047
+#: includes/admin/class-settings.php:2048
 msgid "2 Weeks"
 msgstr ""
 
-#: includes/admin/class-settings.php:2048
+#: includes/admin/class-settings.php:2049
 msgid "30 Days"
 msgstr ""
 
-#: includes/admin/class-settings.php:2049
+#: includes/admin/class-settings.php:2050
 msgid "60 Days"
 msgstr ""
 
-#: includes/admin/class-settings.php:2050
+#: includes/admin/class-settings.php:2051
 msgid "90 Days"
 msgstr ""
 
-#: includes/admin/class-settings.php:2051
+#: includes/admin/class-settings.php:2052
 msgid "1 Year"
 msgstr ""
 
-#: includes/admin/class-settings.php:2057
+#: includes/admin/class-settings.php:2058
 msgid "Max Execution Time"
 msgstr ""
 
-#: includes/admin/class-settings.php:2058
+#: includes/admin/class-settings.php:2059
 msgid "Maximum execution time for MySQL queries in milliseconds. Set to 0 to disable. Default is 3000 (3 seconds)."
 msgstr ""
 
-#: includes/admin/class-settings.php:2067
+#: includes/admin/class-settings.php:2068
 msgid "Server Load Threshold"
 msgstr ""
 
-#: includes/admin/class-settings.php:2068
+#: includes/admin/class-settings.php:2069
 msgid "Skip CRP query execution when MySQL has too many active threads to prevent server overload. Set to 0 to disable this check. Useful for high-traffic sites where database performance is critical."
 msgstr ""
 
-#: includes/admin/class-settings.php:2098
+#: includes/admin/class-settings.php:2099
 msgid "No styles"
 msgstr ""
 
-#: includes/admin/class-settings.php:2099
+#: includes/admin/class-settings.php:2100
 msgid "Select this option if you plan to add your own styles"
 msgstr ""
 
-#: includes/admin/class-settings.php:2103
+#: includes/admin/class-settings.php:2104
 msgid "Text only"
 msgstr ""
 
-#: includes/admin/class-settings.php:2104
+#: includes/admin/class-settings.php:2105
 msgid "Disable thumbnails and no longer include the default style sheet"
 msgstr ""
 
-#: includes/admin/class-settings.php:2108
+#: includes/admin/class-settings.php:2109
 msgid "Rounded thumbnails"
 msgstr ""
 
-#: includes/admin/class-settings.php:2109
+#: includes/admin/class-settings.php:2110
 msgid "Enabling this option will turn on the thumbnails. It will also turn off the display of the author, excerpt and date if already enabled. Disabling this option will not revert any settings."
 msgstr ""
 
-#: includes/admin/class-settings.php:2113
+#: includes/admin/class-settings.php:2114
 msgid "Masonry"
 msgstr ""
 
-#: includes/admin/class-settings.php:2114
+#: includes/admin/class-settings.php:2115
 msgid "Enables a masonry style layout similar to one made famous by Pinterest."
 msgstr ""
 
-#: includes/admin/class-settings.php:2118
+#: includes/admin/class-settings.php:2119
 msgid "Grid"
 msgstr ""
 
-#: includes/admin/class-settings.php:2119
+#: includes/admin/class-settings.php:2120
 msgid "Uses CSS Grid for display. Might not work on older browsers."
 msgstr ""
 
-#: includes/admin/class-settings.php:2123
+#: includes/admin/class-settings.php:2124
 msgid "Rounded thumbnails with CSS grid"
 msgstr ""
 
-#: includes/admin/class-settings.php:2124
+#: includes/admin/class-settings.php:2125
 msgid "Uses CSS grid. It will also turn off the display of the author, excerpt and date if already enabled. Disabling this option will not revert any settings."
 msgstr ""
 
-#: includes/admin/class-settings.php:2147
+#: includes/admin/class-settings.php:2148
 #: includes/frontend/blocks/build/related-posts/index.js:1
 #: includes/frontend/blocks/src/related-posts/components/ordering-controls.js:23
 msgid "By relevance"
 msgstr ""
 
-#: includes/admin/class-settings.php:2148
+#: includes/admin/class-settings.php:2149
 #: includes/frontend/blocks/build/related-posts/index.js:1
 #: includes/frontend/blocks/src/related-posts/components/ordering-controls.js:27
 msgid "Randomly"
 msgstr ""
 
-#: includes/admin/class-settings.php:2149
+#: includes/admin/class-settings.php:2150
 #: includes/frontend/blocks/build/related-posts/index.js:1
 #: includes/frontend/blocks/src/related-posts/components/ordering-controls.js:31
 msgid "By date"
 msgstr ""
 
-#: includes/admin/class-settings.php:2193
+#: includes/admin/class-settings.php:2194
 #: includes/admin/sidebar.php:30
 #: includes/admin/sidebar.php:34
 msgid "Support"
 msgstr ""
 
-#: includes/admin/class-settings.php:2194
+#: includes/admin/class-settings.php:2195
 msgid "Donate"
 msgstr ""
 
-#: includes/admin/class-settings.php:2195
+#: includes/admin/class-settings.php:2196
 msgid "Contribute"
 msgstr ""
 
 #. translators: 1: Plugin support site link.
-#: includes/admin/class-settings.php:2211
+#: includes/admin/class-settings.php:2212
 #, php-format
 msgid "For more information or how to get support visit the <a href=\"%s\" target=\"_blank\">support site</a>."
 msgstr ""
 
 #. translators: 1: Github issues link, 2: Github plugin page link.
-#: includes/admin/class-settings.php:2214
+#: includes/admin/class-settings.php:2215
 #, php-format
 msgid "<a href=\"%1$s\" target=\"_blank\">Post an issue</a> on <a href=\"%2$s\" target=\"_blank\">GitHub</a> (bug reports only)."
 msgstr ""
 
-#: includes/admin/class-settings.php:2240
+#: includes/admin/class-settings.php:2241
 msgid "This screen provides the various settings for configuring Contextual Related Posts."
 msgstr ""
 
 #. translators: 1: Link to Knowledge Base article.
-#: includes/admin/class-settings.php:2243
+#: includes/admin/class-settings.php:2244
 #, php-format
 msgid "You can find detailed information on each of the settings in these <a href=\"%1$s\" target=\"_blank\">knowledgebase articles</a>."
 msgstr ""
 
-#: includes/admin/class-settings.php:2251
+#: includes/admin/class-settings.php:2252
 msgid "This screen provides some tools that help maintain certain features of Contextual Related Posts."
 msgstr ""
 
-#: includes/admin/class-settings.php:2252
+#: includes/admin/class-settings.php:2253
 msgid "Clear the cache, recreate the fulltext indices (including code to manually run this in phpMyAdmin), export/import settings and delete the older settings."
 msgstr ""
 
 #. translators: 1: Link to Knowledge Base article.
-#: includes/admin/class-settings.php:2255
+#: includes/admin/class-settings.php:2256
 #, php-format
 msgid "You can find more information on each of these tools in this <a href=\"%1$s\" target=\"_blank\">knowledgebase article</a>."
 msgstr ""
 
 #. translators: 1: Opening achor tag with Plugin page link, 2: Closing anchor tag, 3: Opening anchor tag with review link.
-#: includes/admin/class-settings.php:2279
+#: includes/admin/class-settings.php:2280
 #, php-format
 msgid "Thank you for using %1$sContextual Related Posts by WebberZone%2$s! Please %3$srate us%2$s on %3$sWordPress.org%2$s"
 msgstr ""
 
 #. translators: %d is the number of cache entries cleared.
-#: includes/admin/class-settings.php:2347
-#: includes/admin/class-settings.php:2380
+#: includes/admin/class-settings.php:2348
+#: includes/admin/class-settings.php:2381
 #, php-format
 msgid "Cache cleared. %d entries removed."
 msgstr ""
 
-#: includes/admin/class-settings.php:2496
+#: includes/admin/class-settings.php:2497
 msgid "Reset"
 msgstr ""
 
-#: includes/admin/class-settings.php:2537
-#: includes/admin/class-tools-page.php:732
+#: includes/admin/class-settings.php:2538
+#: includes/admin/class-tools-page.php:821
 #: includes/admin/network/class-admin.php:172
 #: includes/admin/network/class-tools-page.php:144
 msgid "Clearing cache"
 msgstr ""
 
-#: includes/admin/class-settings.php:2538
-#: includes/admin/class-tools-page.php:733
+#: includes/admin/class-settings.php:2539
+#: includes/admin/class-tools-page.php:822
 msgid "Clear the site-wide cache?"
 msgstr ""
 
-#: includes/admin/class-settings.php:2539
+#: includes/admin/class-settings.php:2540
 msgid "This removes cached related-post results for the entire site and can take a while on large sites. Results will be rebuilt as posts are viewed."
 msgstr ""
 
-#: includes/admin/class-settings.php:2542
-#: includes/admin/class-tools-page.php:737
+#: includes/admin/class-settings.php:2543
+#: includes/admin/class-tools-page.php:826
 msgid "Close"
 msgstr ""
 
-#: includes/admin/class-settings.php:2543
-#: includes/admin/class-tools-page.php:738
+#: includes/admin/class-settings.php:2544
+#: includes/admin/class-tools-page.php:827
 msgid "Cache clear complete"
 msgstr ""
 
-#: includes/admin/class-settings.php:2544
-#: includes/admin/class-tools-page.php:739
+#: includes/admin/class-settings.php:2545
+#: includes/admin/class-tools-page.php:828
 msgid "Could not clear the cache"
 msgstr ""
 
-#: includes/admin/class-settings.php:2545
-#: includes/admin/class-tools-page.php:740
+#: includes/admin/class-settings.php:2546
+#: includes/admin/class-tools-page.php:829
 msgid "The cache could not be cleared. Please try again."
 msgstr ""
 
-#: includes/admin/class-settings.php:2546
-#: includes/admin/class-tools-page.php:741
+#: includes/admin/class-settings.php:2547
+#: includes/admin/class-tools-page.php:830
 msgid "The dialog could not be loaded. Refresh the page and try again."
 msgstr ""
 
-#: includes/admin/class-settings.php:2547
+#: includes/admin/class-settings.php:2548
 msgid "Note: This setting cannot be changed as the Thumbnail style is set to Rounded Thumbnails or Rounded Thumbnails with Grid. You can change the style in the Styles tab."
 msgstr ""
 
-#: includes/admin/class-settings.php:2548
+#: includes/admin/class-settings.php:2549
 msgid "Note: This setting cannot be changed as the Thumbnail style is set to Text Only. You can change the style in the Styles tab."
 msgstr ""
 
-#: includes/admin/class-settings.php:2589
-#: includes/admin/class-settings.php:2666
+#: includes/admin/class-settings.php:2590
+#: includes/admin/class-settings.php:2667
 msgctxt "tag delimiter"
 msgid ","
 msgstr ""
 
-#: includes/admin/class-settings.php:2791
-#: includes/admin/class-settings.php:2808
+#: includes/admin/class-settings.php:2792
+#: includes/admin/class-settings.php:2809
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: includes/admin/class-settings.php:2818
+#: includes/admin/class-settings.php:2819
 msgid "Note: WooCommerce related products require Efficient Content Storage and Indexing (ECSI). Enable Custom Tables under the Performance tab and create tables via Tools."
 msgstr ""
 
-#: includes/admin/class-settings.php:2837
-#: includes/admin/class-settings.php:2839
+#: includes/admin/class-settings.php:2838
 #: includes/admin/class-settings.php:2840
+#: includes/admin/class-settings.php:2841
 msgid "Start Settings Wizard"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:59
-#: includes/admin/class-tools-page.php:97
+#: includes/admin/class-tools-page.php:68
+#: includes/admin/class-tools-page.php:106
 msgid "Contextual Related Posts Tools"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:60
+#: includes/admin/class-tools-page.php:69
 msgid "Related Posts Tools"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:80
+#: includes/admin/class-tools-page.php:89
 msgid "Indices have been recreated"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:85
+#: includes/admin/class-tools-page.php:94
 msgid "Settings have been imported successfully"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:114
+#: includes/admin/class-tools-page.php:123
 #: includes/admin/network/class-tools-page.php:86
 msgid "Status"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:131
+#: includes/admin/class-tools-page.php:140
 msgid "Clear the Contextual Related Posts cache. This might take a while if you have a lot of posts."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:137
+#: includes/admin/class-tools-page.php:146
 msgid "Recreate FULLTEXT index"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:144
+#: includes/admin/class-tools-page.php:153
 msgid "Are you sure you want to recreate the index?"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:145
+#: includes/admin/class-tools-page.php:154
 msgid "Recreate Index"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:146
+#: includes/admin/class-tools-page.php:155
 msgid "Recreate the FULLTEXT index?"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:152
+#: includes/admin/class-tools-page.php:161
 msgid "Recreate the FULLTEXT index that Contextual Related Posts uses to get the relevant related posts. This might take a lot of time to regenerate if you have a lot of posts."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:154
+#: includes/admin/class-tools-page.php:163
 msgid "If the Recreate Index button fails, please run the following queries in phpMyAdmin or Adminer. Remember to backup your database first!"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:165
+#: includes/admin/class-tools-page.php:174
 msgid "Export/Import settings"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:169
+#: includes/admin/class-tools-page.php:178
 msgid "Export the plugin settings for this site as a .json file. This allows you to easily import the configuration into another site."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:173
+#: includes/admin/class-tools-page.php:182
 msgid "Export Settings"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:180
+#: includes/admin/class-tools-page.php:189
 msgid "Import the plugin settings from a .json file. This file can be obtained by exporting the settings on another site using the form above."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:186
+#: includes/admin/class-tools-page.php:195
 msgid "Import Settings"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:196
+#: includes/admin/class-tools-page.php:205
 msgid "Migrate Post Meta"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:199
+#: includes/admin/class-tools-page.php:208
 msgid "This tool migrates the old crp_post_meta array storage to individual meta keys for better performance and cleaner data structure."
 msgstr ""
 
 #. translators: %s: number of posts
-#: includes/admin/class-tools-page.php:205
+#: includes/admin/class-tools-page.php:214
 #, php-format
 msgid "%s posts need migration."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:211
+#: includes/admin/class-tools-page.php:220
 msgid "Start Migration"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:215
+#: includes/admin/class-tools-page.php:224
 msgid "Migration in progress..."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:226
+#: includes/admin/class-tools-page.php:235
 msgid "Migration Status"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:229
+#: includes/admin/class-tools-page.php:238
 msgid "Migration completed. You can undo if needed."
 msgstr ""
 
 #. translators: %s: number of posts
-#: includes/admin/class-tools-page.php:235
+#: includes/admin/class-tools-page.php:244
 #, php-format
 msgid "%s posts can be undone."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:241
+#: includes/admin/class-tools-page.php:250
 msgid "Undo Migration"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:245
+#: includes/admin/class-tools-page.php:254
 msgid "Undo in progress..."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:298
+#: includes/admin/class-tools-page.php:307
 msgid "Plugin version"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:303
+#: includes/admin/class-tools-page.php:312
 msgid "Database server"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:312
+#: includes/admin/class-tools-page.php:317
+msgid "Persistent object cache"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:320
+msgid "Active"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:321
+msgid "Not active"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:331
 msgid "Database version"
 msgstr ""
 
 #. translators: 1: Installed database version, 2: Current database version.
-#: includes/admin/class-tools-page.php:315
+#: includes/admin/class-tools-page.php:334
 #, php-format
 msgid "Installed version %1$s / Current version %2$s"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:322
+#: includes/admin/class-tools-page.php:341
 msgid "FULLTEXT indexes"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:327
+#: includes/admin/class-tools-page.php:346
 msgid "Posts table"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:334
+#: includes/admin/class-tools-page.php:353
 msgid "Enabled"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:335
+#: includes/admin/class-tools-page.php:354
 msgid "Disabled"
 msgstr ""
 
 #. translators: 1: Number of cached entries, 2: Cache expiry time.
-#: includes/admin/class-tools-page.php:341
+#: includes/admin/class-tools-page.php:360
 #, php-format
 msgid "Cached entries: %1$s | Expiry: %2$s"
 msgstr ""
 
 #. translators: %s: Human-readable time difference.
-#: includes/admin/class-tools-page.php:351
+#: includes/admin/class-tools-page.php:370
 #, php-format
 msgid "A full cache flush after a bulk update is scheduled in %s."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:357
+#: includes/admin/class-tools-page.php:376
 msgid "Cache"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:362
+#: includes/admin/class-tools-page.php:381
 msgid "Complete"
 msgstr ""
 
 #. translators: %s: Number of posts.
-#: includes/admin/class-tools-page.php:370
+#: includes/admin/class-tools-page.php:389
 #, php-format
 msgid "%s post needs migration"
 msgid_plural "%s posts need migration"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-tools-page.php:373
+#: includes/admin/class-tools-page.php:392
 msgid "Migrate post meta"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:374
+#: includes/admin/class-tools-page.php:393
 msgid "Nothing to migrate"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:378
+#: includes/admin/class-tools-page.php:397
 msgid "Post meta migration"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:508
+#: includes/admin/class-tools-page.php:439
+#: includes/admin/class-tools-page.php:440
+msgid "Copyable support report"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:553
 msgid "Table statistics are not available."
 msgstr ""
 
 #. translators: 1: Storage engine, 2: Estimated number of rows, 3: Estimated table size.
-#: includes/admin/class-tools-page.php:513
+#: includes/admin/class-tools-page.php:558
 #, php-format
 msgid "Engine: %1$s | Estimated entries: %2$s | Estimated size: %3$s"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:529
+#: includes/admin/class-tools-page.php:574
 msgid "FULLTEXT indexes are not used on SQLite."
 msgstr ""
 
+#: includes/admin/class-tools-page.php:592
+msgid "Installed via legacy alias"
+msgstr ""
+
 #. translators: 1: Installed index schema version, 2: Current index schema version.
-#: includes/admin/class-tools-page.php:551
+#: includes/admin/class-tools-page.php:603
 #, php-format
 msgid "Index schema: installed %1$s / current %2$s"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:557
+#: includes/admin/class-tools-page.php:610
+msgid "Legacy index aliases: none found."
+msgstr ""
+
+#. translators: %s: Comma-separated legacy index names.
+#: includes/admin/class-tools-page.php:613
+#, php-format
+msgid "Legacy index aliases still present: %s"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:618
 msgid "Recreate the FULLTEXT indexes"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:669
-#: includes/admin/class-tools-page.php:681
+#: includes/admin/class-tools-page.php:758
+#: includes/admin/class-tools-page.php:770
 msgid "Please upload a valid .json file"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:675
+#: includes/admin/class-tools-page.php:764
 msgid "Please upload a file to import"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:686
+#: includes/admin/class-tools-page.php:775
 msgid "Settings can only be imported from the Tools page."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:734
+#: includes/admin/class-tools-page.php:823
 msgid "This permanently removes cached related-post results across the site and can take a while on large sites. Results rebuild as posts are viewed."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:759
+#: includes/admin/class-tools-page.php:848
 msgid "Migration Complete"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:760
+#: includes/admin/class-tools-page.php:849
 msgid "Migration failed. Please try again."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:761
+#: includes/admin/class-tools-page.php:850
 msgid "Undo Complete"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:762
+#: includes/admin/class-tools-page.php:851
 msgid "Undo failed. Please try again."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:763
+#: includes/admin/class-tools-page.php:852
 msgid "Undo the post meta migration?"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:764
+#: includes/admin/class-tools-page.php:853
 msgid "This will move migrated post metadata back to the old array storage format."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:765
+#: includes/admin/class-tools-page.php:854
 msgid "Undo migration"
 msgstr ""
 
-#: includes/admin/class-tools-page.php:809
-#: includes/admin/class-tools-page.php:843
-#: includes/admin/class-tools-page.php:927
+#: includes/admin/class-tools-page.php:898
+#: includes/admin/class-tools-page.php:932
+#: includes/admin/class-tools-page.php:1016
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:823
+#: includes/admin/class-tools-page.php:912
 msgid "Migration completed successfully!"
 msgstr ""
 
 #. translators: %d: Number of posts migrated.
-#: includes/admin/class-tools-page.php:826
+#: includes/admin/class-tools-page.php:915
 #, php-format
 msgid "Migrated %d posts. Continuing..."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:898
+#: includes/admin/class-tools-page.php:987
 msgid "Undo completed successfully!"
 msgstr ""
 
 #. translators: %d: Number of posts undone.
-#: includes/admin/class-tools-page.php:909
+#: includes/admin/class-tools-page.php:998
 #, php-format
 msgid "Undone %d posts. Continuing..."
 msgstr ""
 
-#: includes/admin/class-tools-page.php:941
+#: includes/admin/class-tools-page.php:1030
 msgid "Rollback completed successfully!"
 msgstr ""
 
 #. translators: %d: Number of posts rolled back.
-#: includes/admin/class-tools-page.php:944
+#: includes/admin/class-tools-page.php:1033
 #, php-format
 msgid "Rolled back %d posts. Continuing..."
 msgstr ""
@@ -2738,30 +2773,30 @@ msgid "No related posts were found or the block rendered empty. Please modify yo
 msgstr ""
 
 #. translators: Link to plugin home page
-#: includes/frontend/class-display.php:320
+#: includes/frontend/class-display.php:327
 #, php-format
 msgid "Powered by <a href=\"%s\" rel=\"nofollow\" style=\"float:none\">Contextual Related Posts</a>"
 msgstr ""
 
 #. translators: %s: Post title.
-#: includes/frontend/class-display.php:546
+#: includes/frontend/class-display.php:603
 #, php-format
 msgid "Continue reading %s"
 msgstr ""
 
-#: includes/frontend/class-display.php:554
+#: includes/frontend/class-display.php:611
 msgid "(more&hellip;)"
 msgstr ""
 
-#: includes/frontend/class-display.php:589
+#: includes/frontend/class-display.php:646
 msgid "There is no excerpt because this is a protected post."
 msgstr ""
 
-#: includes/frontend/class-display.php:829
+#: includes/frontend/class-display.php:897
 msgid " by "
 msgstr ""
 
-#: includes/frontend/class-display.php:890
+#: includes/frontend/class-display.php:958
 msgid "Untitled post"
 msgstr ""
 
