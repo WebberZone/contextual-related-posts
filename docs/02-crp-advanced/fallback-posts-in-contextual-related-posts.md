@@ -31,6 +31,8 @@ Fallback posts are not added when the list uses an offset or is shown on an arch
 
 In Contextual Related Posts Pro the option is labeled **Show fallback posts**. The Pro settings below are added at the end of the **Output** tab. All of them except **Fill a short related posts list** stay hidden until the option is selected.
 
+![Fallback settings in Contextual Related Posts Pro with Most recent selected, a limit of 0, blank post IDs and heading, and Post fallback source set to Use the default source.](https://webberzone.com/wp-content/uploads/2026/12/crp-pro-fallback-settings.webp)
+
 ### Fallback source *(Pro only)*
 
 Chooses which posts to show. The default is **Most recent**.
