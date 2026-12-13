@@ -2,7 +2,7 @@
 Tags: related posts, related, contextual related posts, similar posts, seo
 Contributors: webberzone, ajay
 Donate link: https://webberzone.com/go/donate-crp
-Stable tag: 4.6.1
+Stable tag: 4.7.0
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -219,6 +219,9 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 == Changelog ==
 
 = 4.7.0 =
+
+Release date: 13 December 2026
+Release post: https://webberzone.com/announcements/contextual-related-posts-v4-7/
 
 **Added**
 
