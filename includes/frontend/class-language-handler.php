@@ -24,7 +24,7 @@ class Language_Handler {
 	/**
 	 * WPML language code active before a lazy-load REST render.
 	 *
-	 * @since 4.6.2
+	 * @since 4.7.0
 	 *
 	 * @var string|null
 	 */
@@ -33,7 +33,7 @@ class Language_Handler {
 	/**
 	 * Whether this request temporarily switched the WPML language.
 	 *
-	 * @since 4.6.2
+	 * @since 4.7.0
 	 *
 	 * @var bool
 	 */
@@ -253,7 +253,7 @@ class Language_Handler {
 	 * enter_lazy_load_rest_language(). Caching is allowed only when `lang` matches the active
 	 * request language so invalid codes cannot populate another language's slot.
 	 *
-	 * @since 4.6.2
+	 * @since 4.7.0
 	 *
 	 * @param \WP_REST_Request $request REST request.
 	 * @return bool
@@ -289,7 +289,7 @@ class Language_Handler {
 	/**
 	 * Validate a WPML language code from the lazy-load HTML REST route.
 	 *
-	 * @since 4.6.2
+	 * @since 4.7.0
 	 *
 	 * @param \WP_REST_Request $request REST request.
 	 * @return string Active language code, or an empty string when invalid.
@@ -319,7 +319,7 @@ class Language_Handler {
 	 *
 	 * Polylang handles REST language switching itself; this is a no-op when Polylang is active.
 	 *
-	 * @since 4.6.2
+	 * @since 4.7.0
 	 *
 	 * @param \WP_REST_Request $request REST request.
 	 * @return void
@@ -345,7 +345,7 @@ class Language_Handler {
 	/**
 	 * Restore the WPML language active before enter_lazy_load_rest_language().
 	 *
-	 * @since 4.6.2
+	 * @since 4.7.0
 	 *
 	 * @return void
 	 */

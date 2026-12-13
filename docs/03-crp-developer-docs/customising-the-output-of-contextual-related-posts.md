@@ -33,6 +33,7 @@ The main CSS classes are:
 
 - **crp_related**: Class of the main wrapper `div`
 - **crp-style-name**: An additional class for the main `div` when a custom style is selected in the [Styles tab](https://webberzone.com/support/knowledgebase/contextual-related-posts-styles-settings/)
+- **crp_fallback**: Additional class of the main wrapper `div` when the list shows [fallback posts](https://webberzone.com/support/knowledgebase/fallback-posts-in-contextual-related-posts/) because no related posts were found
 - **crp_title**: Class of the `span` tag for title of the post
 - **crp_thumb**: Class of the post thumbnail `img` tag
 - **crp_excerpt**: Class of the `span` tag for excerpt (if enabled)

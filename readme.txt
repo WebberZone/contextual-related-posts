@@ -2,7 +2,7 @@
 Tags: related posts, related, contextual related posts, similar posts, seo
 Contributors: webberzone, ajay
 Donate link: https://webberzone.com/go/donate-crp
-Stable tag: 4.6.1
+Stable tag: 4.7.0
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -210,45 +210,39 @@ If you enable thumbnails, the plugin will try to find the correct thumbnail in t
 
 The plugin also handles SSL, resizing, and fallback mechanisms automatically for each step.
 
+= Where do fallback posts appear? =
+
+In the Output tab, choose what to show when no posts match. This setting also applies to shortcodes, blocks, `get_crp_posts()`, REST requests and Query Loops that use the related posts query. Archive recommendations and queries with an offset skip fallback and random fill. In Pro, random fill requires a minimum relevance of zero.
+
+When the post cache is enabled, CRP caches genuine matches. If there are no matches and fallback is enabled, CRP checks again within an hour by default. You can change this interval with `crp_fallback_cache_time`. Pro’s `wp crp cache warm` command follows the same rules. CRP chooses supplemental posts when it renders the list.
+
 == Changelog ==
 
-= 4.6.2 =
+= 4.7.0 =
 
-= 4.6.1 =
-
-Release date: 2 December 2026
-
-**Fixed**
-
-* Destructive admin buttons, such as resetting settings or recreating tables, ran without asking for confirmation when the dialog script failed to load. They now fall back to the browser's confirmation prompt, and stay disabled when JavaScript is off.
-* Pages where another plugin sets a placeholder post, such as The Events Calendar's event archives, crashed with a fatal error since 4.6.0.
-
-= 4.6.0 =
-
-Release date: 30 November 2026
-Release post: https://webberzone.com/announcements/contextual-related-posts-v4-6/
+Release date: 13 December 2026
+Release post: https://webberzone.com/announcements/contextual-related-posts-v4-7/
 
 **Added**
 
-* Optional frequency-ranked keywords for matching related posts.
-* Automatic related posts on post type archives.
-* An archive setting for the Related Posts widget that matches the current archive.
-* Command palette shortcuts for output settings and for clearing the site-wide or current post's cache.
-* [Pro] Keyword count, stopword and phrase controls, plus a keyword preview in the post editor.
-* [Pro] Related posts after taxonomy archive listings, ranked by the current term.
-* [Pro] Relevance-ranked FluentCart related products, enabled by default.
-* [Pro] Optional FluentCart cart and checkout recommendations, with a target amount such as a free shipping minimum.
-* [Pro] Indexing failure notices, per-post diagnostics and the last reindex result in Tools.
+* Option in Output to show recent posts of the same type when no related posts match.
+* Copyable support report in Tools with legacy index names and persistent object cache status.
+* [Pro] Choice of fallback posts by post type, including random, manually selected and cornerstone posts.
+* [Pro] Option to show fallback posts that share categories, tags or other taxonomy terms.
+* [Pro] Separate heading and post count for fallback lists.
+* [Pro] Option to fill short lists with random posts after the related posts.
+* Filters `crp_fallback_heading`, `crp_fallback_query_args` and `crp_fill_partial_results` for customizing recommendations.
+* Filter `crp_fallback_cache_time` to control how soon CRP checks for new matches.
+* CSS class `.crp_fallback` for styling fallback lists.
 
 **Changed**
 
-* Split automatic insertion settings for custom taxonomy, author and date archives while preserving existing selections.
-* Stopped automatic related posts on WooCommerce and FluentCart cart, checkout and account pages.
-* Replaced browser confirmations with keyboard-accessible dialogs and kept cache results visible until dismissed.
+* Updated `crp_fill_random_posts` to respect exclusions and skip password-protected posts.
+* Disabled random fill on archives and in queries with an offset.
 
 **Fixed**
 
-* Site-wide cache clearing could miscount deleted keys or report success after a database error.
+* Switching settings tabs could leave the top of the new tab out of view.
 
 = Earlier versions =
 
@@ -256,5 +250,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.6.2 =
-Version aligns with the in-progress 4.6.2 release line. See Contextual Related Posts Pro for Pro-only changes in this release.
+= 4.7.0 =
+Show recent posts when no related posts match by selecting the new option in Output. Your existing settings stay the same. You can also copy a support report from Tools.

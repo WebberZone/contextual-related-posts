@@ -291,6 +291,21 @@ function crpAddCopyButton(elementId) {
 jQuery(document).ready(function ($) {
     crpHandleThumbnailStyleChange();
 
+    const fallback = document.getElementById('crp_settings-blank_output-fallback');
+    const fields = document.querySelectorAll('[id^="crp_settings-fallback_"]');
+    if (fallback && fields.length) {
+        const updateFallback = () => {
+            fields.forEach((field) => {
+                const row = field.closest('tr');
+                if (row) row.hidden = !fallback.checked;
+            });
+        };
+        document.getElementsByName(fallback.name).forEach((radio) => {
+            radio.addEventListener('change', updateFallback);
+        });
+        updateFallback();
+    }
+
     // Auto-initialize copy buttons for all code blocks.
     document.querySelectorAll('.crp-code-wrapper pre[id]').forEach(function (pre) {
         crpAddCopyButton(pre.id);

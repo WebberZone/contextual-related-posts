@@ -152,14 +152,14 @@ class Display {
 		list( $args['thumb_width'], $args['thumb_height'] ) = Media_Handler::get_thumb_size( $args['thumb_size'] );
 
 		// Retrieve the list of posts.
-		$results = self::get_posts(
-			array_merge(
-				array(
-					'post_id' => isset( $args['post_id'] ) ? $args['post_id'] : $post->ID,
-				),
-				$args
-			)
-		);
+		$query_args              = $args;
+		$query_args['post_id']   = $args['post_id'] ?? $post->ID;
+		$results                 = self::resolve_posts( $query_args );
+		$args['crp_is_fallback'] = ! empty( $query_args['crp_is_fallback'] );
+		$cache_output            = empty( $query_args['crp_skip_output_cache'] ) && self::should_cache( $args );
+		if ( $args['crp_is_fallback'] ) {
+			$args['limit'] = count( (array) $results );
+		}
 
 		// Drop anything a logged-out visitor could not read; the output is cached and shared.
 		$results = array_values(
@@ -182,18 +182,25 @@ class Display {
 		 * @param   array   $args      Array of settings
 		 */
 		$custom_template = apply_filters( 'crp_custom_template', null, $results, $args );
-		if ( ! empty( $custom_template ) ) {
-			if ( self::should_cache( $args ) ) {
-				Cache::set_cache( $post->ID, $meta_key, $custom_template, 0, 'html', $args );
+		$output          = ! empty( $custom_template ) ? $custom_template : self::render_results( $results, $args, $post );
+
+		if ( $args['is_widget'] && isset( $args['widget_title'] ) && '' !== wp_strip_all_tags( $output ) ) {
+			$title = $args['widget_title'];
+			if ( $args['crp_is_fallback'] ) {
+				/** This filter is documented in includes/frontend/class-display.php */
+				$title = apply_filters( 'crp_fallback_heading', $title, $args );
+				$title = str_replace( '%postname%', esc_html( $post->post_title ), $title );
 			}
-			return $custom_template;
+			$output = ( $args['widget_before_title'] ?? '' ) . wp_kses_post( $title ) . ( $args['widget_after_title'] ?? '' ) . $output;
 		}
 
-		$output = self::render_results( $results, $args, $post );
-
 		// Support caching to speed up retrieval.
-		if ( self::should_cache( $args ) ) {
+		if ( $cache_output ) {
 			Cache::set_cache( $post->ID, $meta_key, $output, 0, 'html', $args );
+		}
+
+		if ( ! empty( $custom_template ) ) {
+			return $output;
 		}
 
 		/**
@@ -226,7 +233,7 @@ class Display {
 		$style_array = Styles_Handler::get_style( $args['crp_styles'] );
 
 		$post_classes = array(
-			'main'        => 'crp_related',
+			'main'        => ! empty( $args['crp_is_fallback'] ) ? 'crp_related crp_fallback' : 'crp_related',
 			'widget'      => $args['is_widget'] ? 'crp_related_widget' : '',
 			'shortcode'   => $args['is_shortcode'] ? 'crp_related_shortcode ' : '',
 			'block'       => $args['is_block'] ? 'crp_related_block ' : '',
@@ -309,7 +316,7 @@ class Display {
 			$output .= apply_filters( 'crp_clearfix', $clearfix, $args );
 
 		} else {
-			$output .= ( 'blank' === $args['blank_output'] ) ? ' ' : '<p>' . $args['blank_output_text'] . '</p>';
+			$output .= in_array( $args['blank_output'], array( 'blank', 'fallback' ), true ) ? ' ' : '<p>' . $args['blank_output_text'] . '</p>';
 		}// End if.
 
 		if ( $args['show_credit'] ) {
@@ -326,7 +333,7 @@ class Display {
 		// Check if the opening list tag is missing in the output, it means all of our results were eliminated cause of the category filter.
 		if ( ! empty( $args['before_list_item'] ) && false === strpos( $output, $args['before_list_item'] ) ) {
 			$output  = '<div id="crp_related">';
-			$output .= ( 'blank' === $args['blank_output'] ) ? ' ' : '<p>' . $args['blank_output_text'] . '</p>';
+			$output .= in_array( $args['blank_output'], array( 'blank', 'fallback' ), true ) ? ' ' : '<p>' . $args['blank_output_text'] . '</p>';
 		}
 
 		$output .= '</div>'; // Closing div of 'crp_related'.
@@ -370,7 +377,23 @@ class Display {
 	 * @return \WP_Post[]|int[] Array of post objects or post IDs.
 	 */
 	public static function get_posts( $args = array() ) {
+		return self::resolve_posts( $args );
+	}
+
+	/**
+	 * Pass the query's fallback state to templates without changing the public return type.
+	 *
+	 * @since 4.7.0
+	 *
+	 * @param array|string $args Query arguments.
+	 * @return array Related posts or IDs.
+	 */
+	private static function resolve_posts( &$args ) {
 		$get_crp_posts = new \CRP_Query( $args );
+		if ( is_array( $args ) && $get_crp_posts->get( 'crp_skip_output_cache' ) ) {
+			$args['crp_is_fallback']       = (bool) $get_crp_posts->get( 'crp_is_fallback' );
+			$args['crp_skip_output_cache'] = true;
+		}
 
 		/**
 		 * Filter array of post IDs or objects.
@@ -467,7 +490,7 @@ class Display {
 	 * Set only for the signed lazy-load HTML route, and only for an anonymous
 	 * request. Every other REST caller keeps the uncached path.
 	 *
-	 * @since 4.6.2
+	 * @since 4.7.0
 	 *
 	 * @var bool
 	 */
@@ -476,7 +499,7 @@ class Display {
 	/**
 	 * Allow or revoke public-cache use for the current REST request.
 	 *
-	 * @since 4.6.2
+	 * @since 4.7.0
 	 *
 	 * @param bool $allowed Whether this request may read and write the public cache.
 	 */
@@ -487,7 +510,7 @@ class Display {
 	/**
 	 * Whether the current request is a REST request that must not touch the cache.
 	 *
-	 * @since 4.6.2
+	 * @since 4.7.0
 	 *
 	 * @return bool
 	 */
@@ -693,6 +716,17 @@ class Display {
 			$postname = ( $crp_post instanceof \WP_Post ) ? $crp_post->post_title : '';
 
 			$title = empty( $args['title'] ) ? \crp_get_option( 'title', '' ) : $args['title'];
+			if ( ! empty( $args['crp_is_fallback'] ) ) {
+				/**
+				 * Filter the heading for a fallback list.
+				 *
+				 * @since 4.7.0
+				 *
+				 * @param string $title Heading.
+				 * @param array  $args  Display arguments.
+				 */
+				$title = apply_filters( 'crp_fallback_heading', $title, $args );
+			}
 			$title = str_replace( '%postname%', esc_html( $postname ), $title );    // Replace %postname% with the title of the current post.
 		}
 

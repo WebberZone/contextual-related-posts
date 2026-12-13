@@ -263,21 +263,31 @@ class Db {
 	 *
 	 * @since 4.1.0
 	 *
+	 * @param array|null $installed_names Optional. Names already retrieved from the posts-table indexes.
 	 * @return array Array of index statuses with 'installed' boolean flag and 'status' text.
 	 */
-	public static function check_fulltext_indexes() {
+	public static function check_fulltext_indexes( $installed_names = null ) {
 		// Get the list of fulltext indexes.
 		$indexes  = self::get_fulltext_indexes();
 		$statuses = array();
+		$aliases  = is_array( $installed_names ) ? self::get_legacy_index_aliases() : array();
 
 		// Check if each index is installed and add to the report.
 		foreach ( $indexes as $index => $columns ) {
-			$is_installed = self::is_index_installed( $index );
+			$via_legacy = false;
+			if ( is_array( $installed_names ) ) {
+				$current      = in_array( $index, $installed_names, true );
+				$via_legacy   = ! $current && in_array( $aliases[ $index ] ?? '', $installed_names, true );
+				$is_installed = Helpers::is_sqlite() || $current || $via_legacy;
+			} else {
+				$is_installed = self::is_index_installed( $index );
+			}
 
 			$statuses[ $index ] = array(
-				'columns'   => $columns,
-				'installed' => $is_installed,
-				'status'    => $is_installed
+				'columns'    => $columns,
+				'installed'  => $is_installed,
+				'via_legacy' => $via_legacy,
+				'status'     => $is_installed
 					? '<span style="color: #006400;">' . __( 'Installed', 'contextual-related-posts' ) . '</span>'
 					: '<span style="color: #8B0000;">' . __( 'Not Installed', 'contextual-related-posts' ) . '</span>',
 			);

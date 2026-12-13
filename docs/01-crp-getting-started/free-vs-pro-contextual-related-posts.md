@@ -53,6 +53,10 @@ Contextual Related Posts is free to use and packed with features right out of th
 | [Advanced per-post metabox settings](https://webberzone.com/support/knowledgebase/contextual-related-posts-metabox/) | ❌ | ✅ |
 | [Per-post-type metabox control](https://webberzone.com/support/knowledgebase/contextual-related-posts-metabox/) | ❌ | ✅ |
 | [Cornerstone posts](https://webberzone.com/support/knowledgebase/cornerstone-posts-in-contextual-related-posts/) | ❌ | ✅ |
+| [Show recent posts of the same post type when no related posts are found](https://webberzone.com/support/knowledgebase/fallback-posts-in-contextual-related-posts/) | ✅ | ✅ |
+| [Choose fallback posts: most recent, random, same taxonomy terms, manual IDs or cornerstone, per post type](https://webberzone.com/support/knowledgebase/fallback-posts-in-contextual-related-posts/) | ❌ | ✅ |
+| [Fallback heading and limit](https://webberzone.com/support/knowledgebase/fallback-posts-in-contextual-related-posts/) | ❌ | ✅ |
+| [Fill a short related posts list with random posts](https://webberzone.com/support/knowledgebase/fallback-posts-in-contextual-related-posts/) | ❌ | ✅ |
 | **Analytics & Strategy** |  |  |
 | UTM / Google Analytics tracking | ❌ | ✅ |
 | **WooCommerce** |  |  |
@@ -64,6 +68,7 @@ Contextual Related Posts is free to use and packed with features right out of th
 | **Developer Tools** |  |  |
 | [Abilities API: retrieve related posts](https://webberzone.com/support/knowledgebase/contextual-related-posts-abilities-api/) | ✅ | ✅ |
 | Abilities API: clear cache and set post exclusions | ❌ | ✅ |
+| Copyable support report in Tools | ✅ | ✅ |
 | [REST API rendered-HTML endpoint](https://webberzone.com/support/knowledgebase/wp-rest-api-integration/#html-endpoint-pro) | ❌ | ✅ |
 | [WP-CLI commands (cache, DB, content)](https://webberzone.com/support/knowledgebase/contextual-related-posts-wp-cli/) | ❌ | ✅ |
 | Multisite support | ✅ | ✅ |

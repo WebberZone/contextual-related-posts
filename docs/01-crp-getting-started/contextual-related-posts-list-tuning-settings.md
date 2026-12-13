@@ -146,6 +146,8 @@ Comma-separated list of post or page IDs to exclude from the list. e.g. 188,320,
 
 The field above has an autocomplete. Start typing in the starting letters, and it will prompt you with options. This field requires a specific format as displayed by the autocomplete.
 
+In Pro this setting is labeled **Exclude Terms** and accepts terms from any public taxonomy, not just categories.
+
 ## Advanced Options
 
 ### Disable contextual matching
