@@ -218,6 +218,12 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 == Changelog ==
 
+= 4.7.1 =
+
+**Fixed**
+
+* The related posts ability listed fallback and fill posts as matches. Each result now has a `source` to tell them apart.
+
 = 4.7.0 =
 
 Release date: 13 December 2026
