@@ -222,7 +222,8 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 **Fixed**
 
-* The related posts ability listed fallback and fill posts as matches. Each result now has a `source` of `related`, `manual`, `fallback` or `fill`.
+* The related posts ability listed fallback and fill posts as matches. Each result gained a `source` of `related`, `manual`, `fallback` or `fill`.
+* Removed manual related posts kept showing from the cache when changed outside the post editor, such as with WP-CLI.
 
 = 4.7.0 =
 
