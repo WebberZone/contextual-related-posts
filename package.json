@@ -18,7 +18,7 @@
 		"format:free": "wp-scripts format ./includes/frontend/blocks/src/",
 		"format:pro": "wp-scripts format ./includes/pro/blocks/src/",
 		"lint:css": "wp-scripts lint-style ./includes/pro/blocks/src/ ./includes/frontend/blocks/src/",
-		"lint:js": "wp-scripts lint-js ./includes/pro/blocks/src/ ./includes/frontend/blocks/src/",
+		"lint:js": "wp-scripts lint-js ./includes/frontend/blocks/src/ && if [ -d ./includes/pro/blocks/src/ ]; then wp-scripts lint-js ./includes/pro/blocks/src/; fi",
 		"packages-update": "wp-scripts packages-update",
 		"start": "wp-scripts start --webpack-src-dir=includes/frontend/blocks/src/ --output-path=includes/frontend/blocks/build/",
 		"start:featured-image": "wp-scripts start --webpack-src-dir=includes/pro/blocks/src/featured-image/ --output-path=includes/pro/blocks/build/featured-image/",

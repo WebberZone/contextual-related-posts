@@ -4,8 +4,8 @@ module.exports = [
 	...config,
 	{
 		files: [
-			'includes/pro/blocks/src/advanced/**/*.js',
-			'includes/pro/blocks/src/featured-image/**/*.js',
+			'includes/pro/blocks/src/**/*.js',
+			'includes/frontend/blocks/src/**/*.js',
 		],
 		rules: {
 			'import/no-unresolved': 'off',

@@ -2,9 +2,9 @@ import { __ } from '@wordpress/i18n';
 import { PanelRow, ToggleControl } from '@wordpress/components';
 
 export const PostDisplayControls = ( {
-	show_excerpt,
-	show_author,
-	show_date,
+	show_excerpt: showExcerpt,
+	show_author: showAuthor,
+	show_date: showDate,
 	toggleShowExcerpt,
 	toggleShowAuthor,
 	toggleShowDate,
@@ -14,11 +14,11 @@ export const PostDisplayControls = ( {
 			<ToggleControl
 				label={ __( 'Show excerpt', 'contextual-related-posts' ) }
 				help={
-					show_excerpt
+					showExcerpt
 						? __( 'Excerpt displayed', 'contextual-related-posts' )
 						: __( 'No excerpt', 'contextual-related-posts' )
 				}
-				checked={ show_excerpt }
+				checked={ showExcerpt }
 				onChange={ toggleShowExcerpt }
 			/>
 		</PanelRow>
@@ -26,17 +26,17 @@ export const PostDisplayControls = ( {
 			<ToggleControl
 				label={ __( 'Show author', 'contextual-related-posts' ) }
 				help={
-					show_author
+					showAuthor
 						? __(
 								'"by Author Name" displayed',
 								'contextual-related-posts'
-						  )
+							)
 						: __(
 								'No author displayed',
 								'contextual-related-posts'
-						  )
+							)
 				}
-				checked={ show_author }
+				checked={ showAuthor }
 				onChange={ toggleShowAuthor }
 			/>
 		</PanelRow>
@@ -44,17 +44,17 @@ export const PostDisplayControls = ( {
 			<ToggleControl
 				label={ __( 'Show date', 'contextual-related-posts' ) }
 				help={
-					show_date
+					showDate
 						? __(
 								'Date of post displayed',
 								'contextual-related-posts'
-						  )
+							)
 						: __(
 								'Date of post not displayed',
 								'contextual-related-posts'
-						  )
+							)
 				}
-				checked={ show_date }
+				checked={ showDate }
 				onChange={ toggleShowDate }
 			/>
 		</PanelRow>
