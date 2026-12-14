@@ -222,7 +222,7 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 **Fixed**
 
-* The related posts ability listed fallback and fill posts as matches. Each result now has a `source` to tell them apart.
+* The related posts ability listed fallback and fill posts as matches. Each result now has a `source` of `related`, `manual`, `fallback` or `fill`.
 
 = 4.7.0 =
 

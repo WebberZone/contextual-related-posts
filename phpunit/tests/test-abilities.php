@@ -133,8 +133,29 @@ class AbilitiesTest extends WP_UnitTestCase {
 		);
 
 		$this->assertNotWPError( $results );
-		$this->assertSame( array( 'related', 'fill', 'fill' ), wp_list_pluck( $results, 'source' ) );
+		$this->assertSame( array( 'manual', 'fill', 'fill' ), wp_list_pluck( $results, 'source' ) );
 		$this->assertSame( $manual_id, $results[0]['id'] );
+
+		$match_id = self::factory()->post->create( array( 'post_title' => 'Zqxjv wvkpl tutorial' ) );
+		$this->add_test_filter( 'crp_fill_partial_results', '__return_false', 99 );
+		$this->add_test_filter(
+			'get_crp_posts',
+			static function () use ( $manual_id, $match_id ) {
+				return array( $match_id, $manual_id );
+			},
+			99
+		);
+
+		$results = $ability->execute( array( 'post_id' => $source_id ) );
+
+		$this->assertNotWPError( $results );
+		$this->assertSame(
+			array(
+				$match_id  => 'related',
+				$manual_id => 'manual',
+			),
+			array_column( $results, 'source', 'id' )
+		);
 	}
 
 	public function test_related_ability_denies_an_unreadable_source_post() {

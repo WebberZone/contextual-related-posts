@@ -65,7 +65,7 @@ class Abilities {
 			'contextual-related-posts/get-related',
 			array(
 				'label'               => __( 'Get Related Posts', 'contextual-related-posts' ),
-				'description'         => __( 'Returns posts related to a source post. Use this to find related content, with optional post type and taxonomy filters. Results include each post ID, title, URL, excerpt and source, which says whether the post is a genuine match, a fallback or a fill.', 'contextual-related-posts' ),
+				'description'         => __( 'Returns posts related to a source post. Use this to find related content, with optional post type and taxonomy filters. Results include each post ID, title, URL, excerpt and source, which says whether the post is a genuine match, a manual pick, a fallback or a fill.', 'contextual-related-posts' ),
 				'category'            => 'webberzone',
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -123,8 +123,8 @@ class Abilities {
 							'excerpt' => array( 'type' => 'string' ),
 							'source'  => array(
 								'type'        => 'string',
-								'enum'        => array( 'related', 'fallback', 'fill' ),
-								'description' => __( 'related is a genuine match; fallback is a substitute shown because nothing matched; fill tops up a short list of matches.', 'contextual-related-posts' ),
+								'enum'        => array( 'related', 'manual', 'fallback', 'fill' ),
+								'description' => __( 'related is a genuine match; manual is a pick set in the source post\'s Manual related posts; fallback is a substitute shown because nothing matched; fill tops up a short list of matches.', 'contextual-related-posts' ),
 							),
 						),
 					),
@@ -171,7 +171,7 @@ class Abilities {
 	 * Get related posts for a readable source post.
 	 *
 	 * @since 4.5.0
-	 * @since 4.7.1 Each result carries a `source` of related, fallback or fill.
+	 * @since 4.7.1 Each result carries a `source` of related, manual, fallback or fill.
 	 *
 	 * @param mixed $input Ability input.
 	 * @return array|\WP_Error Related posts or an error.
@@ -225,6 +225,7 @@ class Abilities {
 		$related_posts  = apply_filters( 'get_crp_posts', $query->posts, $args );
 		$supplement_ids = array_map( 'intval', (array) $query->get( 'crp_supplement_ids', array() ) );
 		$supplement     = $query->get( 'crp_is_fallback' ) ? 'fallback' : 'fill';
+		$manual_ids     = wp_parse_id_list( crp_get_meta( $post->ID, 'manual_related' ) );
 		$results        = array();
 		$rest_api       = new REST_API();
 
@@ -237,12 +238,19 @@ class Abilities {
 				continue;
 			}
 
+			$source = 'related';
+			if ( in_array( (int) $related_post->ID, $manual_ids, true ) ) {
+				$source = 'manual';
+			} elseif ( in_array( (int) $related_post->ID, $supplement_ids, true ) ) {
+				$source = $supplement;
+			}
+
 			$results[] = array(
 				'id'      => (int) $related_post->ID,
 				'title'   => $this->to_plain_text( get_the_title( $related_post ) ),
 				'url'     => (string) get_permalink( $related_post ),
 				'excerpt' => $this->to_plain_text( get_the_excerpt( $related_post ) ),
-				'source'  => in_array( (int) $related_post->ID, $supplement_ids, true ) ? $supplement : 'related',
+				'source'  => $source,
 			);
 		}
 
