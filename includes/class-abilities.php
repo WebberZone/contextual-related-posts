@@ -65,7 +65,7 @@ class Abilities {
 			'contextual-related-posts/get-related',
 			array(
 				'label'               => __( 'Get Related Posts', 'contextual-related-posts' ),
-				'description'         => __( 'Returns posts related to a source post. Use this to find related content, with optional post type and taxonomy filters. Results include each post ID, title, URL, and excerpt.', 'contextual-related-posts' ),
+				'description'         => __( 'Returns posts related to a source post. Use this to find related content, with optional post type and taxonomy filters. Results include each post ID, title, URL, excerpt and source, which says whether the post is a genuine match, a fallback or a fill.', 'contextual-related-posts' ),
 				'category'            => 'webberzone',
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -111,7 +111,7 @@ class Abilities {
 					'type'  => 'array',
 					'items' => array(
 						'type'                 => 'object',
-						'required'             => array( 'id', 'title', 'url', 'excerpt' ),
+						'required'             => array( 'id', 'title', 'url', 'excerpt', 'source' ),
 						'additionalProperties' => false,
 						'properties'           => array(
 							'id'      => array( 'type' => 'integer' ),
@@ -121,6 +121,11 @@ class Abilities {
 								'format' => 'uri',
 							),
 							'excerpt' => array( 'type' => 'string' ),
+							'source'  => array(
+								'type'        => 'string',
+								'enum'        => array( 'related', 'fallback', 'fill' ),
+								'description' => __( 'related is a genuine match; fallback is a substitute shown because nothing matched; fill tops up a short list of matches.', 'contextual-related-posts' ),
+							),
 						),
 					),
 				),
@@ -166,6 +171,7 @@ class Abilities {
 	 * Get related posts for a readable source post.
 	 *
 	 * @since 4.5.0
+	 * @since 4.7.1 Each result carries a `source` of related, fallback or fill.
 	 *
 	 * @param mixed $input Ability input.
 	 * @return array|\WP_Error Related posts or an error.
@@ -209,9 +215,18 @@ class Abilities {
 			$args['exclude_categories'] = $input['exclude_terms'];
 		}
 
-		$related_posts = \get_crp_posts( $args );
-		$results       = array();
-		$rest_api      = new REST_API();
+		$query = new \CRP_Query( $args );
+		if ( $query->get( 'crp_skip_output_cache' ) ) {
+			$args['crp_is_fallback']       = (bool) $query->get( 'crp_is_fallback' );
+			$args['crp_skip_output_cache'] = true;
+		}
+
+		/** This filter is documented in includes/frontend/class-display.php */
+		$related_posts  = apply_filters( 'get_crp_posts', $query->posts, $args );
+		$supplement_ids = array_map( 'intval', (array) $query->get( 'crp_supplement_ids', array() ) );
+		$supplement     = $query->get( 'crp_is_fallback' ) ? 'fallback' : 'fill';
+		$results        = array();
+		$rest_api       = new REST_API();
 
 		foreach ( (array) $related_posts as $related_post ) {
 			if ( ! $related_post instanceof \WP_Post ) {
@@ -227,6 +242,7 @@ class Abilities {
 				'title'   => $this->to_plain_text( get_the_title( $related_post ) ),
 				'url'     => (string) get_permalink( $related_post ),
 				'excerpt' => $this->to_plain_text( get_the_excerpt( $related_post ) ),
+				'source'  => in_array( (int) $related_post->ID, $supplement_ids, true ) ? $supplement : 'related',
 			);
 		}
 

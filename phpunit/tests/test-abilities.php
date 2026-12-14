@@ -90,6 +90,7 @@ class AbilitiesTest extends WP_UnitTestCase {
 				'title'   => get_the_title( $visible_id ),
 				'url'     => get_permalink( $visible_id ),
 				'excerpt' => get_the_excerpt( $visible_id ),
+				'source'  => 'related',
 			),
 			$results[0]
 		);
@@ -98,6 +99,42 @@ class AbilitiesTest extends WP_UnitTestCase {
 		$this->assertSame( array( 2 ), $received['exclude_categories'] );
 		$this->assertSame( 3, $received['limit'] );
 		$this->assertSame( $source_id, $received['post_id']->ID );
+	}
+
+	public function test_related_ability_labels_fallback_and_fill_posts() {
+		$source_id = self::factory()->post->create( array( 'post_title' => 'Zqxjv wvkpl' ) );
+		$manual_id = self::factory()->post->create( array( 'post_title' => 'Mnbrt hdfsq' ) );
+		self::factory()->post->create( array( 'post_title' => 'Plkjh gfdsa' ) );
+		self::factory()->post->create( array( 'post_title' => 'Poiuy trewq' ) );
+
+		$ability = wp_get_ability( 'contextual-related-posts/get-related' );
+		crp_update_option( 'blank_output', 'fallback' );
+
+		$results = $ability->execute(
+			array(
+				'post_id' => $source_id,
+				'limit'   => 2,
+			)
+		);
+
+		$this->assertNotWPError( $results );
+		$this->assertCount( 2, $results );
+		$this->assertSame( array( 'fallback' ), array_values( array_unique( wp_list_pluck( $results, 'source' ) ) ) );
+		$this->assertNotContains( $source_id, wp_list_pluck( $results, 'id' ) );
+
+		update_post_meta( $source_id, '_crp_manual_related', (string) $manual_id );
+		$this->add_test_filter( 'crp_fill_partial_results', '__return_true' );
+
+		$results = $ability->execute(
+			array(
+				'post_id' => $source_id,
+				'limit'   => 3,
+			)
+		);
+
+		$this->assertNotWPError( $results );
+		$this->assertSame( array( 'related', 'fill', 'fill' ), wp_list_pluck( $results, 'source' ) );
+		$this->assertSame( $manual_id, $results[0]['id'] );
 	}
 
 	public function test_related_ability_denies_an_unreadable_source_post() {
