@@ -63,10 +63,11 @@ class Test_CRP_Contributor_XSS extends WP_UnitTestCase {
 	}
 
 	public static function payloads() {
+		$enc = rawurlencode( '<script>alert(1)</script><li onclick=alert(2)>' );
 		$js = '<img src=x onerror=alert(1)>';
 		return array(
 			'shortcode before_list'      => array( '[crp before_list="<ul><script>alert(1)</script>"]' ),
-			'block other_attributes'     => array( '<!-- wp:contextual-related-posts/related-posts {"other_attributes":"before_list=<script>alert(1)</script>&before_list_item=<li onclick=alert(1)>"} /-->' ),
+			'block other_attributes'     => array( '<!-- wp:contextual-related-posts/related-posts {"other_attributes":"before_list=' . $enc . '&before_list_item=' . $enc . '&after_list_item=' . $enc . '"} /-->' ),
 		);
 	}
 }
