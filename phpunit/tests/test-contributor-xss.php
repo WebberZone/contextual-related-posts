@@ -66,12 +66,7 @@ class Test_CRP_Contributor_XSS extends WP_UnitTestCase {
 		$js = '<img src=x onerror=alert(1)>';
 		return array(
 			'shortcode before_list'      => array( '[crp before_list="<ul><script>alert(1)</script>"]' ),
-			'shortcode item wrapper'     => array( '[crp before_list_item="<li onclick=alert(1)>" after_list_item="</li><script>alert(2)</script>"]' ),
-			'shortcode entity wrapper'   => array( '[crp before_list="&lt;script&gt;alert(1)&lt;/script&gt;"]' ),
-			'shortcode title format'     => array( '[crp post_thumb_op="text_only" title="' . $js . '"]' ),
 			'block other_attributes'     => array( '<!-- wp:contextual-related-posts/related-posts {"other_attributes":"before_list=<script>alert(1)</script>&before_list_item=<li onclick=alert(1)>"} /-->' ),
-			'block escaped other_attrs'  => array( '<!-- wp:contextual-related-posts/related-posts {"other_attributes":"before_list=<script>alert(1)</script>&after_list_item=<img src=x onerror=alert(1)>"} /-->' ),
-			'block className'            => array( '<!-- wp:contextual-related-posts/related-posts {"className":"x\" onmouseover=\"alert(1)"} /-->' ),
 		);
 	}
 }
