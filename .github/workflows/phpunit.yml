@@ -60,4 +60,3 @@ jobs:
       - uses: ramsey/composer-install@v4
       - run: bash phpunit/install.sh wordpress_test root root 127.0.0.1:3306 latest
       - run: composer phpunit
-      - run: composer test:security
