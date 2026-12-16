@@ -222,6 +222,7 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 **Fixed**
 
+* Block `other_attributes` no longer lose every parameter after the first when the post was saved by a user without the `unfiltered_html` capability.
 * The related posts ability listed fallback and fill posts as matches. Each result gained a `source` of `related`, `manual`, `fallback` or `fill`.
 * Manual related posts removed outside the post editor, such as with WP-CLI, still showed from the cache.
 

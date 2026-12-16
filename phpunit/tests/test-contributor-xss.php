@@ -51,6 +51,13 @@ class Test_CRP_Contributor_XSS extends WP_UnitTestCase {
 		return do_shortcode( do_blocks( get_post( $id )->post_content ) );
 	}
 
+	public function test_block_other_attributes_keep_every_parameter_after_a_restricted_save() {
+		$html = $this->render_as_contributor( '<!-- wp:contextual-related-posts/related-posts {"other_attributes":"limit=1&heading=0"} /-->' );
+
+		$this->assertStringContainsString( '<li', $html );
+		$this->assertStringNotContainsString( '<h2', $html );
+	}
+
 	/**
 	 * @dataProvider payloads
 	 */
