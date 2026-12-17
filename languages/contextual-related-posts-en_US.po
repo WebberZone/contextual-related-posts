@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: WebberZone\n"
 "Last-Translator: Ajay D'Souza\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-13T15:44:42+00:00\n"
+"PO-Revision-Date: 2026-12-17T11:58:09+00:00\n"
 "POT-Creation-Date: 2026-03-24T14:19:01+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Contextual Related Posts\n"
@@ -2739,7 +2739,7 @@ msgid "Get Related Posts"
 msgstr ""
 
 #: includes/class-abilities.php:68
-msgid "Returns posts related to a source post. Use this to find related content, with optional post type and taxonomy filters. Results include each post ID, title, URL, and excerpt."
+msgid "Returns posts related to a source post. Use this to find related content, with optional post type and taxonomy filters. Results include each post ID, title, URL, excerpt and source, which says whether the post is a genuine match, a manual pick, a fallback or a fill."
 msgstr ""
 
 #: includes/class-abilities.php:78
@@ -2762,19 +2762,23 @@ msgstr ""
 msgid "Term taxonomy IDs to exclude from related posts."
 msgstr ""
 
-#: includes/class-abilities.php:182
+#: includes/class-abilities.php:127
+msgid "related is a genuine match; manual is a pick set in the source post's Manual related posts; fallback is a substitute shown because nothing matched; fill tops up a short list of matches."
+msgstr ""
+
+#: includes/class-abilities.php:188
 msgid "A valid post ID is required."
 msgstr ""
 
-#: includes/class-abilities.php:191
+#: includes/class-abilities.php:197
 msgid "You do not have permission to read the source post."
 msgstr ""
 
-#: includes/frontend/blocks/class-blocks.php:188
+#: includes/frontend/blocks/class-blocks.php:189
 msgid "Contextual Related Posts Block"
 msgstr ""
 
-#: includes/frontend/blocks/class-blocks.php:191
+#: includes/frontend/blocks/class-blocks.php:192
 msgid "No related posts were found or the block rendered empty. Please modify your block settings."
 msgstr ""
 
