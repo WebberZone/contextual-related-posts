@@ -2,7 +2,7 @@
 Tags: related posts, related, contextual related posts, similar posts, seo
 Contributors: webberzone, ajay
 Donate link: https://webberzone.com/go/donate-crp
-Stable tag: 4.7.0
+Stable tag: 4.7.1
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -217,6 +217,22 @@ In the Output tab, choose what to show when no posts match. This setting also ap
 When the post cache is enabled, CRP caches genuine matches. If there are no matches and fallback is enabled, CRP checks again within an hour by default. You can change this interval with `crp_fallback_cache_time`. Pro’s `wp crp cache warm` command follows the same rules. CRP chooses supplemental posts when it renders the list.
 
 == Changelog ==
+
+= 4.7.2 =
+
+**Fixed**
+
+* The `get-related` Ability now identifies genuine matches, manual picks, fallbacks and fill posts in each result.
+* Changing a post's manual related posts clears its cached related posts output.
+* Block `other_attributes` keep every parameter after a Contributor-level save.
+
+= 4.7.1 =
+
+**Fixed**
+
+* Block `other_attributes` no longer lose every parameter after the first when the post was saved by a user without the `unfiltered_html` capability.
+* The related posts ability listed fallback and fill posts as matches. Each result gained a `source` of `related`, `manual`, `fallback` or `fill`.
+* Manual related posts removed outside the post editor, such as with WP-CLI, still showed from the cache.
 
 = 4.7.0 =
 
