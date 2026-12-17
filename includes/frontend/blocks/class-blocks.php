@@ -100,7 +100,8 @@ class Blocks {
 	 * @return array Allowed arguments.
 	 */
 	public static function parse_other_attributes( string $other_attributes ): array {
-		$parsed = wp_parse_args( $other_attributes );
+		// Saving without unfiltered_html turns each & into &amp;, which would hide every parameter after the first.
+		$parsed = wp_parse_args( str_replace( '&amp;', '&', $other_attributes ) );
 
 		$allowed = array_merge(
 			\crp_settings_defaults(),

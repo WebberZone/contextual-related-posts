@@ -909,6 +909,21 @@ class Cache {
 	}
 
 	/**
+	 * Clear a post's cached related posts when its manual related posts change.
+	 *
+	 * @since 4.7.1
+	 *
+	 * @param mixed  $meta_id  Meta ID or IDs.
+	 * @param int    $post_id  Post ID.
+	 * @param string $meta_key Meta key.
+	 */
+	public static function clear_cache_on_manual_related_meta( $meta_id, $post_id, $meta_key ): void {
+		if ( '_crp_manual_related' === $meta_key ) {
+			self::delete_by_post_id( $post_id );
+		}
+	}
+
+	/**
 	 * Delete cache by post ID.
 	 *
 	 * @since 3.4.0
