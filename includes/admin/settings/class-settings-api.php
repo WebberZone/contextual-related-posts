@@ -251,6 +251,9 @@ class Settings_API {
 	 *     @type string $save_changes         Save changes button label.
 	 *     @type string $reset_settings       Reset settings button label.
 	 *     @type string $reset_button_confirm Reset button confirmation message.
+	 *     @type string $reset_button_title   Reset dialog title.
+	 *     @type string $reset_confirm_label  Reset dialog confirmation button label.
+	 *     @type string $cancel_label         Dialog cancel button label.
 	 * }
 	 *
 	 * @return void
@@ -913,7 +916,10 @@ class Settings_API {
 		$locked         = $this->get_locked_settings();
 
 		// Get the tab. This is also our settings' section.
-		$tab = $referrer['tab'] ?? $this->default_tab;
+		$tab = isset( $referrer['tab'] ) && is_string( $referrer['tab'] ) ? sanitize_key( $referrer['tab'] ) : $this->default_tab;
+		if ( ! isset( $this->settings_sections[ $tab ] ) ) {
+			$tab = $this->default_tab;
+		}
 
 		$input = is_array( $input ) ? $input : array();
 
@@ -1124,9 +1130,16 @@ class Settings_API {
 	 * This public function displays every sections in a different form
 	 */
 	public function show_form() {
+		/**
+		 * Filter the URL the settings form posts to.
+		 *
+		 * @param string $form_action  URL the settings form posts to.
+		 * @param string $settings_key Settings key.
+		 */
+		$form_action = apply_filters( $this->prefix . '_settings_form_action', 'options.php', $this->settings_key ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
 		?>
 
-			<form method="post" action="options.php" id="<?php echo esc_attr( "{$this->prefix}-settings-form" ); ?>">
+			<form method="post" action="<?php echo esc_url( $form_action ); ?>" id="<?php echo esc_attr( "{$this->prefix}-settings-form" ); ?>">
 
 			<?php settings_fields( $this->settings_key ); ?>
 
@@ -1163,7 +1176,6 @@ class Settings_API {
 							'data-wz-confirm-label'       => $this->translation_strings['reset_confirm_label'],
 							'data-wz-cancel-label'        => $this->translation_strings['cancel_label'],
 							'data-wz-confirm-destructive' => 'true',
-							'onclick'                     => "return !!window.wzDialogV1 || window.confirm( this.getAttribute( 'data-wz-confirm' ) );",
 							'disabled'                    => 'disabled',
 							'data-wz-enable-with-js'      => '1',
 						)
