@@ -172,6 +172,27 @@ class Db {
 	}
 
 	/**
+	 * Check for Better Search across the installation, including inactive copies.
+	 *
+	 * @since 4.7.2
+	 *
+	 * @param bool $pro_only Check only for the Pro edition that shares wz_posts.
+	 */
+	public static function has_index_partner( bool $pro_only = false ): bool {
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		foreach ( get_plugins() as $file => $plugin ) {
+			if ( 'better-search-pro/better-search.php' === $file || 'Better Search Pro' === $plugin['Name'] || ( ! $pro_only && 'Better Search' === $plugin['Name'] ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
 	 * Delete the FULLTEXT index.
 	 *
 	 * @since 3.5.0

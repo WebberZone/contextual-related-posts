@@ -171,7 +171,7 @@ class Activator {
 
 		$settings = get_option( 'crp_settings' );
 
-		if ( ! empty( $settings['uninstall_indices_deactivate'] ) ) {
+		if ( ! empty( $settings['uninstall_indices_deactivate'] ) && ! Db::has_index_partner() ) {
 			Db::delete_fulltext_indexes();
 			delete_option( 'crp_db_version' );
 		}

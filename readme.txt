@@ -218,6 +218,12 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 == Changelog ==
 
+= 4.7.2 =
+
+**Fixed**
+
+* Deactivating or uninstalling the plugin keeps the FULLTEXT indexes used by Better Search.
+
 = 4.7.1 =
 
 **Fixed**
