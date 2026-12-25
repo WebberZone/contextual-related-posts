@@ -220,6 +220,10 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 = 4.7.2 =
 
+**Added**
+
+* [Pro] Shared ECSI indexing configuration and warnings when both Pro plugins use the index.
+
 **Fixed**
 
 * Deactivating or uninstalling the plugin keeps the FULLTEXT indexes used by Better Search.
