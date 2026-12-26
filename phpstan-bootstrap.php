@@ -360,7 +360,8 @@ namespace WebberZone\Contextual_Related_Posts\Pro\Custom_Tables {
 			public function get_indexing_percentage( int $blog_id = 0 ) { return 0; }
 			public function get_content_count( int $blog_id = 0 ): int { return 0; }
 			public function get_post_count( int $blog_id = 0 ): int { return 0; }
-			public function drop_tables(): void {}
+			/** @return true|\WP_Error */
+			public function drop_tables() { return true; }
 			/** @return string */
 			public function create_content_table_sql() { return ''; }
 			public function maybe_create_table( string $table_name, string $sql ): void {}

@@ -17,7 +17,7 @@ export const HeadingControls = ( {
 						: __(
 								'No Heading displayed',
 								'contextual-related-posts'
-						  )
+							)
 				}
 				checked={ heading }
 				onChange={ toggleHeading }
