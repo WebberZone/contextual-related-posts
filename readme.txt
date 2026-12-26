@@ -2,7 +2,7 @@
 Tags: related posts, related, contextual related posts, similar posts, seo
 Contributors: webberzone, ajay
 Donate link: https://webberzone.com/go/donate-crp
-Stable tag: 4.7.1
+Stable tag: 4.7.2
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -218,6 +218,17 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 == Changelog ==
 
+= 4.7.2 =
+
+**Added**
+
+* [Pro] Shared ECSI indexing configuration and warnings when both Pro plugins use the index.
+
+**Fixed**
+
+* Removing posts clears affected cached related-post lists.
+* Deactivating or uninstalling the plugin keeps the FULLTEXT indexes used by Better Search.
+
 = 4.7.1 =
 
 **Fixed**
@@ -258,5 +269,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.7.0 =
-Show recent posts when no related posts match by selecting the new option in Output. Your existing settings stay the same. You can also copy a support report from Tools.
+= 4.7.2 =
+Improves cache handling and shared indexing. Pro users running Better Search can choose a shared indexing configuration in Tools.

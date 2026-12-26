@@ -61,7 +61,9 @@ function crp_delete_data() {
 		delete_option( 'crp_show_wizard' );
 
 		// Delete custom tables options.
-		delete_option( 'wz_posts_custom_tables_ready' );
+		if ( ! Db::has_index_partner( true ) ) {
+			delete_option( 'wz_posts_custom_tables_ready' );
+		}
 		delete_option( 'crp_last_reindex_result' );
 
 		// Delete block settings.
@@ -84,15 +86,16 @@ function crp_delete_data() {
 		crp_delete_transients();
 	}
 
-	if ( ! empty( $settings['uninstall_indices'] ) ) {
+	if ( ! empty( $settings['uninstall_indices'] ) && ! Db::has_index_partner() ) {
 		Db::delete_fulltext_indexes();
 		delete_option( 'crp_db_version' );
 	}
 
 	if ( ! empty( $settings['uninstall_tables'] ) && class_exists( 'WebberZone\\Contextual_Related_Posts\\Pro\\Custom_Tables\\Table_Manager' ) ) {
 		$table_manager = new \WebberZone\Contextual_Related_Posts\Pro\Custom_Tables\Table_Manager();
-		$table_manager->drop_tables();
-		delete_option( \WebberZone\Contextual_Related_Posts\Pro\Custom_Tables\Table_Manager::$db_version_option );
+		if ( true === $table_manager->drop_tables() ) {
+			delete_option( \WebberZone\Contextual_Related_Posts\Pro\Custom_Tables\Table_Manager::$db_version_option );
+		}
 	}
 
 	/**

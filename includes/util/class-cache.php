@@ -44,6 +44,15 @@ class Cache {
 	private static $flush_needed = array();
 
 	/**
+	 * Posts that left view this request, keyed by blog ID then post ID.
+	 *
+	 * @since 4.7.2
+	 *
+	 * @var array
+	 */
+	private static $removed = array();
+
+	/**
 	 * Constructor class.
 	 *
 	 * @since 3.5.0
@@ -115,6 +124,10 @@ class Cache {
 			return;
 		}
 
+		if ( self::has_left_view( $post, $post_before ) ) {
+			self::$removed[ $blog_id ][ $post_id ] = true;
+		}
+
 		// Merge rather than replace: a post saved twice in one request has already had its own
 		// cache deleted by the first save, so the second save reads an empty stale set.
 		self::$queue[ $blog_id ][ $post_id ] = array_merge(
@@ -123,6 +136,104 @@ class Cache {
 		);
 
 		self::maybe_escalate( $blog_id );
+	}
+
+	/**
+	 * Queue a permanently deleted post so the lists showing it are cleared on shutdown.
+	 *
+	 * @since 4.7.2
+	 *
+	 * @param  int           $post_id Post ID.
+	 * @param  \WP_Post|null $post    Deleted post object.
+	 * @return void
+	 */
+	public static function clear_cache_on_delete( $post_id, $post = null ) {
+		$post_id = absint( $post_id );
+
+		// Passing the post as its own previous state clears only if it was visible when deleted.
+		if ( ! $post instanceof \WP_Post || ! self::is_cacheable_save( $post_id, $post ) || ! self::should_clear_related( $post, $post ) ) {
+			return;
+		}
+
+		$blog_id = get_current_blog_id();
+
+		if ( ! empty( self::$flush_needed[ $blog_id ] ) ) {
+			return;
+		}
+
+		if ( self::is_importing() ) {
+			self::$flush_needed[ $blog_id ] = true;
+			return;
+		}
+
+		self::$removed[ $blog_id ][ $post_id ] = true;
+
+		self::maybe_escalate( $blog_id );
+	}
+
+	/**
+	 * Whether a save took a post out of the lists it could appear in.
+	 *
+	 * @since 4.7.2
+	 *
+	 * @param  \WP_Post      $post        Post object.
+	 * @param  \WP_Post|null $post_before Post object before the save.
+	 * @return bool
+	 */
+	private static function has_left_view( \WP_Post $post, $post_before = null ): bool {
+		if ( ! $post_before instanceof \WP_Post ) {
+			return false;
+		}
+
+		$visible = array( 'publish', 'inherit' );
+
+		if ( ! in_array( $post_before->post_status, $visible, true ) ) {
+			return false;
+		}
+
+		if ( ! in_array( $post->post_status, $visible, true ) ) {
+			return true;
+		}
+
+		$post_types = Helpers::parse_post_types( \crp_get_option( 'post_types' ) );
+
+		/** This filter is documented in includes/util/class-cache.php */
+		$post_types = (array) apply_filters( 'crp_related_cache_clear_post_types', $post_types, $post );
+
+		return ! in_array( $post->post_type, $post_types, true );
+	}
+
+	/**
+	 * Get the posts whose cached related posts include any of the given posts.
+	 *
+	 * @since 4.7.2
+	 *
+	 * @param  array $post_ids Related post IDs to search for.
+	 * @return array Array of post IDs.
+	 */
+	private static function get_post_ids_listing( array $post_ids ): array {
+		global $wpdb;
+
+		if ( empty( $post_ids ) ) {
+			return array();
+		}
+
+		$args = array( $wpdb->esc_like( '_crp_cache_p_' ) . '%' );
+
+		// Cached lists are serialised integer arrays. A very low ID can also match an array index, which only clears extra.
+		foreach ( $post_ids as $post_id ) {
+			$args[] = '%' . $wpdb->esc_like( ';i:' . absint( $post_id ) . ';' ) . '%';
+		}
+
+		$matches = implode( ' OR ', array_fill( 0, count( $post_ids ), 'meta_value LIKE %s' ) );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return (array) $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT DISTINCT post_id FROM {$wpdb->postmeta} WHERE meta_key LIKE %s AND ($matches)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Fixed fragments and prepared placeholders.
+				$args
+			)
+		);
 	}
 
 	/**
@@ -139,11 +250,13 @@ class Cache {
 	private static function maybe_escalate( int $blog_id ) {
 		$batch_limit = self::get_batch_limit();
 
-		if ( $batch_limit < 1 || count( self::$queue[ $blog_id ] ) <= $batch_limit ) {
+		$count = max( count( self::$queue[ $blog_id ] ?? array() ), count( self::$removed[ $blog_id ] ?? array() ) );
+
+		if ( $batch_limit < 1 || $count <= $batch_limit ) {
 			return;
 		}
 
-		unset( self::$queue[ $blog_id ] );
+		unset( self::$queue[ $blog_id ], self::$removed[ $blog_id ] );
 		self::$flush_needed[ $blog_id ] = true;
 	}
 
@@ -370,13 +483,15 @@ class Cache {
 	 * @return void
 	 */
 	public static function process_queue() {
-		if ( empty( self::$queue ) && empty( self::$flush_needed ) ) {
+		if ( empty( self::$queue ) && empty( self::$removed ) && empty( self::$flush_needed ) ) {
 			return;
 		}
 
 		$queue              = self::$queue;
+		$removed            = self::$removed;
 		$flush_blogs        = self::$flush_needed;
 		self::$queue        = array();
+		self::$removed      = array();
 		self::$flush_needed = array();
 
 		// Kept as a safety net: clear_cache_on_save() normally escalates before the queue gets here.
@@ -399,6 +514,24 @@ class Cache {
 			foreach ( $posts as $post_id => $stale_ids ) {
 				self::clear_related_cache( (int) $post_id, (array) $stale_ids );
 			}
+
+			if ( $switched ) {
+				restore_current_blog();
+			}
+		}
+
+		foreach ( $removed as $blog_id => $post_ids ) {
+			if ( ! empty( $flush_blogs[ $blog_id ] ) ) {
+				continue;
+			}
+
+			$switched = false;
+			if ( is_multisite() && (int) $blog_id !== $current_blog ) {
+				switch_to_blog( (int) $blog_id );
+				$switched = true;
+			}
+
+			self::delete_by_post_ids( self::get_post_ids_listing( array_keys( $post_ids ) ) );
 
 			if ( $switched ) {
 				restore_current_blog();
@@ -458,6 +591,8 @@ class Cache {
 					'cache'             => false,
 					'cache_posts'       => false,
 					'backlog_threshold' => 0,
+					// Unfiltered matches: a post's exclusions do not stop other posts listing it.
+					'crp_raw_ids'       => true,
 				)
 			);
 

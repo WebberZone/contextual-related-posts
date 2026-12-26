@@ -8,9 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-17T11:58:07+00:00\n"
-"Project-Id-Version: Contextual Related Posts 4.7.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/contextual-related-posts\n"
+"POT-Creation-Date: 2026-12-26T19:27:27+00:00\n"
+"Project-Id-Version: Contextual Related Posts 4.7.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ecsi-release-crp-free\n"
 "X-Domain: contextual-related-posts\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -245,12 +245,12 @@ msgstr ""
 msgid "Include"
 msgstr ""
 
-#: includes/admin/class-db.php:291
+#: includes/admin/class-db.php:312
 #: includes/admin/class-tools-page.php:592
 msgid "Installed"
 msgstr ""
 
-#: includes/admin/class-db.php:292
+#: includes/admin/class-db.php:313
 #: includes/admin/class-tools-page.php:593
 msgid "Not Installed"
 msgstr ""
@@ -2916,16 +2916,16 @@ msgstr ""
 msgid "You might also like"
 msgstr ""
 
-#: includes/util/class-cache.php:563
+#: includes/util/class-cache.php:698
 msgid "The cache could not be completely cleared. Please try again."
 msgstr ""
 
-#: includes/util/class-cache.php:571
+#: includes/util/class-cache.php:706
 msgid "0 cache keys cleared."
 msgstr ""
 
 #. translators: %d is the number of cache keys cleared.
-#: includes/util/class-cache.php:574
+#: includes/util/class-cache.php:709
 #, php-format
 msgid "%d cache key cleared."
 msgid_plural "%d cache keys cleared."
