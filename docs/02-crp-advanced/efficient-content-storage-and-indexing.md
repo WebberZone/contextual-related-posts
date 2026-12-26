@@ -45,7 +45,7 @@ ECSI moves processed post content into dedicated, optimized tables, rather than 
 
 ## How ECSI works behind the scenes
 
-When you enable ECSI, the plugin creates a custom table `wp_wz_posts` to store the pre-processed content, which includes:
+When you enable ECSI, the plugin creates a custom table to store processed content. Its name uses your WordPress database prefix, for example `wp_wz_posts`. The table includes:
 
 - **Multisite Support:** Optimized for sites with multiple networks.
 - **FULLTEXT Indices:** Speed up title, content, and excerpt searches.
@@ -90,21 +90,32 @@ This approach eliminates processing time during content retrieval, resulting in 
 3. Toggle **Use Custom Tables** to ON
 4. Save changes
 5. Go to **Tools → Related Posts Tools** or **Better Search → Tools**
-6. Click **Reindex Custom Tables**
-7. Optionally, check **Force reindex** to delete existing posts and resync.
+6. If the other Pro plugin is not installed, you can optionally select **Force complete reindex** to clear indexed rows before rebuilding. This does not delete WordPress posts. If the other Pro plugin is installed, use a normal reindex; clearing the shared table is blocked.
+7. Click **Reindex Custom Tables**
 8. Wait for the process to complete
 
 ### Enable on a multisite network
 
 1. In Network Admin, go to **Contextual Related Posts → Settings** or **Better Search → Settings**
-2. Under the Performance settings section, select **Enable Enhanced Content Search Index on all sites**.
-3. Save settings
-4. Go to **Network Admin → Contextual Related Posts **→** Tools** or **Network Admin → Better Search **→** Tools**
-5. Select specific sites or leave all unchecked to process the entire network
-6. Click **Reindex Custom Tables**
+2. In the **Efficient Content Storage and Indexing (ECSI)** box, click **Enable on All Sites**. The change applies immediately.
+3. Go to **Network Admin → Contextual Related Posts → Tools** or **Network Admin → Better Search → Tools**
+4. Select specific sites or leave all unchecked to process the entire network
+5. Click **Reindex Custom Tables**
 
 > [!NOTE]
 > ⓘ The reindexing process runs in batches of 25 posts. For large sites, this may take several minutes.
+
+## Sharing the index between both Pro plugins
+
+From Better Search Pro 4.7.1 and Contextual Related Posts Pro 4.7.2, when both plugins enable ECSI on the same site, their Tools pages show the same **Shared ECSI indexing configuration**. Open **Better Search → Tools → Reindex Custom Tables** or **Tools → Related Posts Tools → Custom Tables** to choose which plugin supplies the indexed content.
+
+The panel shows each plugin's configured meta keys and warns if its saved fields, product attribute settings, or taxonomy weights differ. Integrations can also change fields for individual posts. Indexed custom-field text can affect matches in either plugin, so review the fields before choosing. The plugins do not automatically combine their configured fields.
+
+Stop any reindex in progress, select a plugin, and click **Save shared indexing configuration**. Then run a normal reindex for that site. Saving the choice does not start a reindex; existing rows keep their previous indexed text until rewritten. If custom code limits indexed post types, align those limits before rebuilding. The selected plugin supplies indexed content, excerpts, and stored taxonomy scores. Each plugin keeps its own query and ranking settings.
+
+Until a choice is saved, automatic indexing uses Contextual Related Posts when both indexers are enabled. A manual rebuild from either plugin can replace indexed content with that plugin's configuration. If one plugin stops indexing, the other uses its own configuration. The saved choice applies again when both are enabled.
+
+On multisite, choose a configuration separately on each site's Tools page. The Network Admin Tools page provides guidance, and a network reindex uses each site's choice. When upgrading the plugins at different times, update both before relying on the shared selector. Older Contextual Related Posts versions can perform duplicate indexing writes until updated.
 
 ## Content Synchronization
 
@@ -123,7 +134,7 @@ ECSI keeps the custom tables consistent with your content through:
 
 Changes made outside the post editor are picked up as well. Quick Edit, bulk term changes, REST API updates, and the primary-term keys written by Yoast SEO, Rank Math, and SEOPress all queue a resync of the affected post.
 
-Meta changes queue a resync only when the key is one you have configured for indexing. In Contextual Related Posts Pro that is the **Meta keys to index** setting on the Performance tab, extendable with the `crp_index_meta_keys` filter. Better Search Pro has no equivalent setting on its settings page; list the keys you want indexed with the `bsearch_index_meta_keys` filter instead.
+Meta changes queue a resync when the key is configured for the active indexing profile, or is a supported keyword or primary-term key. In Contextual Related Posts Pro that is the **Meta keys to index** setting on the Performance tab, extendable with the `crp_index_meta_keys` filter. Better Search Pro has no equivalent setting on its settings page; list the keys you want indexed with the `bsearch_index_meta_keys` filter instead.
 
 ### Term renames and large terms
 
@@ -134,7 +145,7 @@ Renaming a term or changing its slug changes the stored taxonomy data for every 
 | Contextual Related Posts Pro | `crp_refresh_term_posts` |
 | Better Search Pro | `bsearch_refresh_term_posts` |
 
-This keeps the term save fast on sites where one category holds thousands of posts. The job runs through WP-Cron, so the refresh completes only as quickly as cron runs on your site. If you have disabled WP-Cron, schedule a real cron job that calls `wp-cron.php`, or run a force reindex from the Tools page.
+This keeps the term save fast on sites where one category holds thousands of posts. The job runs through WP-Cron, so the refresh completes only as quickly as cron runs on your site. If you have disabled WP-Cron, schedule a real cron job that calls `wp-cron.php`, or run a normal reindex from the Tools page.
 
 ### Batch Processing
 
@@ -183,10 +194,10 @@ No. New and updated content is automatically processed and added to the custom t
 
 | Issue | Possible Causes | Solutions |
 | --- | --- | --- |
-| Empty or missing related posts | Reindexing not completed; Custom tables are not enabled properly | Check if custom tables are enabled; Run a force reindex; Verify that the `wp_wz_posts` table exists and contains data |
-| Synchronization issues | WordPress cron is not running; Post hooks are not firing correctly | Check WordPress cron status; Review error logs; Try a force reindex |
+| Empty or missing related posts | Reindexing not completed; Custom tables are not enabled properly | Check if custom tables are enabled; Run a normal reindex; Verify that the `wp_wz_posts` table exists and contains data |
+| Synchronization issues | WordPress cron is not running; Post hooks are not firing correctly | Check WordPress cron status; Review error logs; Try a normal reindex |
 | Performance issues | Database server load; Large tables; Insufficient server resources | Monitor database server load; Optimize the database if performance drops; Consider database server upgrades if necessary |
-| Renamed term not reflected in results | The background term-refresh job has not run yet; WP-Cron is disabled | Wait for WP-Cron to process `crp_refresh_term_posts` / `bsearch_refresh_term_posts`; if WP-Cron is disabled, schedule a real cron job for `wp-cron.php` or run a force reindex |
+| Renamed term not reflected in results | The background term-refresh job has not run yet; WP-Cron is disabled | Wait for WP-Cron to process `crp_refresh_term_posts` / `bsearch_refresh_term_posts`; if WP-Cron is disabled, schedule a real cron job for `wp-cron.php` or run a normal reindex |
 | Admin notice: "Some FULLTEXT indexes are missing" | Custom tables are enabled but one or more FULLTEXT indexes were not created or were dropped | Go to **Tools → Related Posts Tools** and click **Recreate FULLTEXT Indexes**; alternatively run `wp crp tables indexes recreate` |
 | Admin notice: "Custom tables require MySQL 5.7.8+ or MariaDB 10.2.7+" | Database server version is too old to support the JSON columns ECSI requires | Upgrade your database server, or disable **Use Custom Tables** in the Performance settings and use standard FULLTEXT search instead |
 

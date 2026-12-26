@@ -72,8 +72,14 @@ Use this tool to reindex all posts in the custom tables. This is especially usef
 
 - On multisite installations, you can select specific sites to reindex.
 - The tool displays the current status, including the number of entries in the content table, the number of published posts, and the index percentage.
-- Option to **Force complete reindex** (deletes all existing data and reindexes all posts).
+- When Better Search Pro is not installed, **Force complete reindex** clears the indexed rows before rebuilding. It does not delete WordPress posts. When Better Search Pro is installed, use a normal reindex to preserve the shared table.
 - Progress is shown with a status bar and percentage.
+
+### Shared ECSI indexing configuration *(Pro only)*
+
+When Contextual Related Posts Pro and Better Search Pro both enable ECSI on a site, this panel appears here and in **Better Search → Tools**. Both panels control the same site-specific choice. Review the configured fields and any mismatch warning, stop any running reindex, and choose which plugin supplies indexed content. Click **Save shared indexing configuration**, then run a normal reindex. Saving does not reindex existing rows. Indexed custom-field text can affect matches in either plugin; the field lists are not automatically combined.
+
+On multisite, make the choice on each site’s Tools page. Network Admin provides guidance and a network reindex uses each site’s selection. For the default behavior and upgrade guidance, see [Efficient Content Storage and Indexing](https://webberzone.com/support/knowledgebase/efficient-content-storage-and-indexing/).
 
 ### Clean Up Orphaned Records *(Pro only)*
 
@@ -94,7 +100,7 @@ Manually drop and recreate the FULLTEXT indexes on the custom tables. This is us
 
 ## Recreate Custom Tables *(Pro only)*
 
-Drops and recreates the custom table structure from scratch. All indexed data is permanently lost; run the reindex tool afterwards to repopulate the table.
+When Better Search Pro is not installed, this drops and recreates the custom table structure. All indexed data is permanently lost; run the reindex tool afterwards to repopulate the table. The destructive operation is blocked while Better Search Pro is installed, including through WP-CLI.
 
 - Click **Recreate Custom Tables** and confirm the prompt to proceed.
 - If the button fails, manual SQL queries are provided for use in phpMyAdmin or Adminer.

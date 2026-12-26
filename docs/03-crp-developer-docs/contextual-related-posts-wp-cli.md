@@ -354,7 +354,7 @@ wp crp tables create --dry-run
 
 #### wp crp tables drop
 
-Drop custom tables.
+Drop custom tables. This is blocked when Better Search Pro is installed, including when `--force` is supplied.
 
 **Options:**
 
@@ -388,7 +388,7 @@ wp crp tables status --format=json
 
 #### wp crp tables recreate
 
-Drop and recreate custom tables from scratch. All indexed data will be permanently lost. Run `wp crp tables index` afterwards to repopulate the tables.
+Drop and recreate custom tables from scratch. All indexed data will be permanently lost. Run `wp crp tables index` afterwards to repopulate the tables. This operation is blocked when Better Search Pro is installed, including when `--force` is supplied.
 
 **Options:**
 
@@ -419,7 +419,7 @@ wp crp tables convert-innodb --force
 
 #### wp crp tables index
 
-Index posts into custom tables.
+Index posts into custom tables. When both Pro plugins index the same site, this uses the saved shared indexing configuration. If no configuration is selected, the command warns that the rebuild can replace content indexed by the other plugin. Choose a configuration on either Tools page first.
 
 **Options:**
 
