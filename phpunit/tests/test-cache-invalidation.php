@@ -24,7 +24,7 @@ class CacheInvalidationTest extends WP_UnitTestCase {
 
 	/** Both statics are per-request state, so they outlive a test method without this. */
 	private function reset_cache_statics() {
-		foreach ( array( 'queue', 'flush_needed' ) as $name ) {
+		foreach ( array( 'queue', 'removed', 'flush_needed' ) as $name ) {
 			$property = new ReflectionProperty( Cache::class, $name );
 
 			if ( PHP_VERSION_ID < 80100 ) {
@@ -139,6 +139,62 @@ class CacheInvalidationTest extends WP_UnitTestCase {
 		Cache::process_queue();
 
 		$this->assertSame( 0, $this->cache_rows( $target ) );
+	}
+
+	/**
+	 * A list the reverse query misses must still be cleared when a post in it leaves view.
+	 *
+	 * @dataProvider removal_actions
+	 */
+	public function test_removing_a_post_clears_every_list_showing_it( $action ) {
+		$listing = self::factory()->post->create();
+		$other   = self::factory()->post->create();
+		$removed = self::factory()->post->create();
+		Cache::process_queue();
+
+		$this->seed_cache( $listing, array( $other, $removed ) );
+		$this->seed_cache( $other, array( $listing ) );
+		$this->stub_related( array() );
+
+		if ( 'draft' === $action ) {
+			wp_update_post(
+				array(
+					'ID'          => $removed,
+					'post_status' => 'draft',
+				)
+			);
+		} elseif ( 'trash' === $action ) {
+			wp_trash_post( $removed );
+		} else {
+			wp_delete_post( $removed, true );
+		}
+		Cache::process_queue();
+
+		$this->assertSame( 0, $this->cache_rows( $listing ) );
+		$this->assertSame( 4, $this->cache_rows( $other ) );
+	}
+
+	public function removal_actions() {
+		return array( array( 'draft' ), array( 'trash' ), array( 'delete' ) );
+	}
+
+	/** Manual posts keep this independent of FULLTEXT, which cannot see uncommitted fixtures. */
+	public function test_ids_query_applies_the_limit_and_drops_the_source_post() {
+		$source  = self::factory()->post->create();
+		$related = self::factory()->post->create_many( 3 );
+
+		$ids = get_crp_posts(
+			array(
+				'post_id'        => $source,
+				'fields'         => 'ids',
+				'limit'          => 2,
+				'manual_related' => implode( ',', array_merge( array( $source ), $related ) ),
+				'cache'          => false,
+				'cache_posts'    => false,
+			)
+		);
+
+		$this->assertSame( array_slice( $related, 0, 2 ), $ids );
 	}
 
 	public function test_oversized_batch_schedules_a_flush_instead_of_clearing_each_post() {

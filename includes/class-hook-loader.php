@@ -85,6 +85,7 @@ final class Hook_Loader {
 		Hook_Registry::add_action( 'wp_trash_post', array( Cache::class, 'maybe_clear_cache_on_trash' ) );
 		Hook_Registry::add_action( 'untrashed_post', array( Cache::class, 'maybe_clear_cache_on_trash' ) );
 		Hook_Registry::add_action( 'wp_after_insert_post', array( Cache::class, 'clear_cache_on_save' ), 10, 4 );
+		Hook_Registry::add_action( 'deleted_post', array( Cache::class, 'clear_cache_on_delete' ), 10, 2 );
 		Hook_Registry::add_action( 'added_post_meta', array( Cache::class, 'clear_cache_on_manual_related_meta' ), 10, 3 );
 		Hook_Registry::add_action( 'updated_post_meta', array( Cache::class, 'clear_cache_on_manual_related_meta' ), 10, 3 );
 		Hook_Registry::add_action( 'deleted_post_meta', array( Cache::class, 'clear_cache_on_manual_related_meta' ), 10, 3 );

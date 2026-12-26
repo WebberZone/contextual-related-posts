@@ -44,7 +44,18 @@ if ( ! class_exists( 'CRP_Query' ) ) :
 			// Register query filters.
 			$this->register_query_filters( $crp );
 
+			// WordPress skips the_posts for ID queries, which is where the source post, exclusions and limit are applied.
+			$ids_only = 'ids' === ( $crp->query_args['fields'] ?? '' ) && empty( $args['crp_raw_ids'] );
+			if ( $ids_only ) {
+				$crp->query_args['fields'] = '';
+			}
+
 			parent::__construct( $crp->query_args );
+
+			if ( $ids_only ) {
+				$this->posts                = wp_list_pluck( $this->posts, 'ID' );
+				$this->query_vars['fields'] = 'ids';
+			}
 
 			// Remove filters after use.
 			$this->unregister_query_filters( $crp );
