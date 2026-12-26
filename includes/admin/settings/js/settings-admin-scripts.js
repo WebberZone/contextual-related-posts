@@ -27,7 +27,7 @@ jQuery(document).ready(function ($) {
 	});
 
 	$(function () {
-		$("#post-body-content").tabs({
+		$("#post-body-content").has("> ul.nav-tab-wrapper").tabs({
 			create: function (event, ui) {
 				$(ui.tab.find("a")).addClass("nav-tab-active");
 			},
