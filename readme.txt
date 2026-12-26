@@ -269,5 +269,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.7.0 =
-Show recent posts when no related posts match by selecting the new option in Output. Your existing settings stay the same. You can also copy a support report from Tools.
+= 4.7.2 =
+Improves cache handling and shared indexing. Pro users running Better Search can choose a shared indexing configuration in Tools.
