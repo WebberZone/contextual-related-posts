@@ -2,7 +2,7 @@
 Tags: related posts, related, contextual related posts, similar posts, seo
 Contributors: webberzone, ajay
 Donate link: https://webberzone.com/go/donate-crp
-Stable tag: 4.7.1
+Stable tag: 4.7.2
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -226,6 +226,7 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 **Fixed**
 
+* Removing posts clears affected cached related-post lists.
 * Deactivating or uninstalling the plugin keeps the FULLTEXT indexes used by Better Search.
 
 = 4.7.1 =
