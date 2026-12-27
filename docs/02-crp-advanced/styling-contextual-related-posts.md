@@ -22,6 +22,7 @@ It applies to both the free and Pro versions. See [Contextual Related Posts](htt
 - Runtime CSS variables
 - Stable selectors for overrides
 - Troubleshooting missing styles
+- Fitting posts to the screen width
 
 ## Prerequisites
 
@@ -127,17 +128,7 @@ For reliable overrides, scope rules to both the base wrapper and the active styl
 
 ## How custom CSS is enqueued
 
-CRP prints Custom CSS only when output is expected in configured contexts:
-
-- `single`
-- `page`
-- `home`
-- `category_archives`
-- `tag_archives`
-- `other_archives`
-- `widget_crp`
-
-If your rules do not load, confirm that the Add to locations match the current request type.
+CRP prints Custom CSS on every front-end page whenever the field is not empty. It does not depend on your **Add to** locations.
 
 ## Style-specific notes
 
@@ -167,6 +158,59 @@ Titles are truncated using line-clamp rules.
 
 Uses CSS Grid. Card width is constrained by `--crp-thumb-min-width`. Aspect ratio is controlled by `--crp-aspect-ratio`.
 
+## Make related posts fit the screen width
+
+CRP fills the width of the container it sits in, which is usually your theme’s content column. It does not break out to the full browser window. If the posts stop short of the right edge, add the rule for your style to **Custom CSS** under **Related Posts → Settings → Styles**.
+
+### Grid
+
+Full rows already fill the width. With fewer posts than columns, empty columns remain at the end. Using `auto-fit` stretches the posts across them.
+
+```css
+.crp_related.crp-grid ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--crp-grid-column-min), 100%), 1fr));
+}
+```
+
+### Rounded thumbnails
+
+Each tile takes its width from your thumbnail settings. This rule lets the tiles grow to fill each row.
+
+```css
+.crp_related.crp-rounded-thumbs ul li {
+    flex: 1 1 var(--crp-thumb-width);
+}
+```
+
+The height does not change, so wider tiles crop the image more. A last row with fewer posts stretches them further. To keep the tile size and center the rows instead, use this rule.
+
+```css
+.crp_related.crp-rounded-thumbs ul {
+    justify-content: center;
+}
+```
+
+### Rounded thumbnails with CSS grid
+
+Each tile stops growing at the thumbnail width. These rules remove that limit.
+
+```css
+.crp_related.crp-thumbs-grid ul {
+    justify-items: stretch;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--crp-thumb-min-width), 100%), 1fr));
+}
+
+.crp_related.crp-thumbs-grid ul li a {
+    max-width: none;
+}
+```
+
+The tiles keep their shape, so they also get taller. If images look soft, increase **Thumbnail width** and **Thumbnail height** on the **Thumbnail** tab.
+
+### Masonry
+
+Masonry already fills the width. It shows one column on screens narrower than 700px, two from 700px, three from 900px and four from 1200px.
+
 ## Practical override examples
 
 ```css
@@ -195,10 +239,9 @@ Uses CSS Grid. Card width is constrained by `--crp-thumb-min-width`. Aspect rati
 
 1. Confirm the selected style is saved
 2. Confirm CRP renders on the current request
-3. Confirm Add to includes this context
-4. Clear all caching layers
-5. Inspect the markup and verify the active style wrapper
-6. Check CSS specificity before using `!important`
+3. Clear all caching layers
+4. Inspect the markup and verify the active style wrapper
+5. Check CSS specificity before using `!important`
 
 ## Recommendation for maintainable styling
 
