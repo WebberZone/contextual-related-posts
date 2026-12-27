@@ -222,7 +222,7 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 **Added**
 
-* [Pro] Shared ECSI indexing configuration and warnings when both Pro plugins use the index.
+* [Pro] Shared ECSI indexing configuration on both Tools pages when the Pro plugins use the index.
 
 **Fixed**
 
@@ -270,4 +270,4 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 == Upgrade Notice ==
 
 = 4.7.2 =
-Improves cache handling and shared indexing. Pro users running Better Search can choose a shared indexing configuration in Tools.
+Improves cache handling and shared indexing. Pro users running Better Search can choose a shared indexing configuration from either plugin’s Tools page, then run a normal reindex.

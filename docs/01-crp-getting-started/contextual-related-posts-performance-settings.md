@@ -31,6 +31,8 @@ If your database does not support the required features, a message will be displ
 - **Description:**
 Enable this to use dedicated custom tables for related post queries. This can improve performance on large sites.
 
+When both Pro plugins enable ECSI, choose their shared indexing configuration on either plugin’s Tools page. See [Efficient Content Storage and Indexing](https://webberzone.com/support/knowledgebase/efficient-content-storage-and-indexing/) before rebuilding the shared index.
+
 ## Optimization Settings
 
 > [!TIP]
