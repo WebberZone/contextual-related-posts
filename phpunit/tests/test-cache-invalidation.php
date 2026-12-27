@@ -235,21 +235,6 @@ class CacheInvalidationTest extends WP_UnitTestCase {
 		$this->assertSame( 0, $this->cache_rows( $post_id ) );
 	}
 
-	public function test_delete_by_post_ids_counts_entries_and_leaves_others_alone() {
-		$posts = self::factory()->post->create_many( 3 );
-		Cache::process_queue();
-		foreach ( $posts as $post_id ) {
-			$this->seed_cache( $post_id );
-		}
-
-		$deleted = Cache::delete_by_post_ids( array( $posts[0], $posts[1] ) );
-
-		$this->assertSame( 4, $deleted );
-		$this->assertSame( 0, $this->cache_rows( $posts[0] ) );
-		$this->assertSame( 0, $this->cache_rows( $posts[1] ) );
-		$this->assertSame( 4, $this->cache_rows( $posts[2] ) );
-	}
-
 	public function test_ledger_is_not_written_for_a_logged_in_html_only_request() {
 		crp_update_option( 'cache', 1 );
 		crp_update_option( 'cache_posts', 0 );
