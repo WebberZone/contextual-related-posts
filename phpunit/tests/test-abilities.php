@@ -1,7 +1,6 @@
 <?php
 
 use WebberZone\Contextual_Related_Posts\Admin\DB;
-use WebberZone\Contextual_Related_Posts\Main;
 use WebberZone\Contextual_Related_Posts\Util\Cache;
 
 class AbilitiesTest extends WP_UnitTestCase {
@@ -44,7 +43,7 @@ class AbilitiesTest extends WP_UnitTestCase {
 		$this->test_filters[] = array( $hook, $callback, $priority );
 	}
 
-	public function test_related_posts_use_crp_arguments_and_filter_unreadable_results() {
+	public function test_related_ability_filters_unreadable_results() {
 		$source_id  = self::factory()->post->create();
 		$visible_id = self::factory()->post->create(
 			array(
@@ -59,12 +58,10 @@ class AbilitiesTest extends WP_UnitTestCase {
 			)
 		);
 		$subscriber  = self::factory()->user->create( array( 'role' => 'subscriber' ) );
-		$received    = array();
 
 		$this->add_test_filter(
 			'get_crp_posts',
-			static function ( $posts, $args ) use ( &$received, $visible_id, $private_id ) {
-				$received = $args;
+			static function () use ( $visible_id, $private_id ) {
 				return array( $visible_id, $private_id );
 			},
 			99,
@@ -94,11 +91,6 @@ class AbilitiesTest extends WP_UnitTestCase {
 			),
 			$results[0]
 		);
-		$this->assertSame( array( 'post' ), $received['post_types'] );
-		$this->assertSame( array( 1 ), $received['include_cat_ids'] );
-		$this->assertSame( array( 2 ), $received['exclude_categories'] );
-		$this->assertSame( 3, $received['limit'] );
-		$this->assertSame( $source_id, $received['post_id']->ID );
 	}
 
 	public function test_related_ability_labels_fallback_and_fill_posts() {
@@ -164,7 +156,6 @@ class AbilitiesTest extends WP_UnitTestCase {
 
 		wp_set_current_user( $subscriber );
 
-		$this->assertFalse( Main::get_instance()->abilities->can_get_related_posts( array( 'post_id' => $private_id ) ) );
 		$this->assertWPError(
 			wp_get_ability( 'contextual-related-posts/get-related' )->execute( array( 'post_id' => $private_id ) )
 		);

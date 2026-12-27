@@ -71,7 +71,6 @@ class Test_CRP_Contributor_XSS extends WP_UnitTestCase {
 
 	public static function payloads() {
 		$enc = rawurlencode( '<script>alert(1)</script><li onclick=alert(2)>' );
-		$js = '<img src=x onerror=alert(1)>';
 		return array(
 			'block other_attributes'     => array( '<!-- wp:contextual-related-posts/related-posts {"other_attributes":"before_list=' . $enc . '"} /-->' ),
 		);
