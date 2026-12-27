@@ -3,7 +3,7 @@ import { PanelRow, RadioControl, ToggleControl } from '@wordpress/components';
 
 export const OrderingControls = ( {
 	ordering,
-	random_order,
+	random_order: randomOrder,
 	onChangeOrdering,
 	toggleRandomOrder,
 } ) => (
@@ -37,17 +37,17 @@ export const OrderingControls = ( {
 			<ToggleControl
 				label={ __( 'Randomize posts', 'contextual-related-posts' ) }
 				help={
-					random_order
+					randomOrder
 						? __(
 								'Posts are shuffled on each load',
 								'contextual-related-posts'
-						  )
+							)
 						: __(
 								'Posts displayed based on above setting',
 								'contextual-related-posts'
-						  )
+							)
 				}
-				checked={ random_order }
+				checked={ randomOrder }
 				onChange={ toggleRandomOrder }
 			/>
 		</PanelRow>
