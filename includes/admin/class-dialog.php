@@ -23,9 +23,21 @@ class Dialog {
 
 	/**
 	 * Enqueue the shared dialog script and stylesheet.
+	 *
+	 * @param array $strings Optional overrides for dialog UI strings (cancel, close, continue, unavailable).
 	 */
-	public static function enqueue_assets(): void {
+	public static function enqueue_assets( array $strings = array() ): void {
 		$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
+
+		$localized_strings = wp_parse_args(
+			$strings,
+			array(
+				'cancel'      => __( 'Cancel' ),
+				'close'       => __( 'Close' ),
+				'continue'    => __( 'Continue' ),
+				'unavailable' => __( 'Something went wrong.' ),
+			)
+		);
 
 		if ( ! wp_script_is( self::SCRIPT_HANDLE, 'registered' ) ) {
 			wp_register_script(
@@ -38,12 +50,13 @@ class Dialog {
 			wp_localize_script(
 				self::SCRIPT_HANDLE,
 				'wzDialogV1Strings',
-				array(
-					'cancel'      => __( 'Cancel' ),
-					'close'       => __( 'Close' ),
-					'continue'    => __( 'Continue' ),
-					'unavailable' => __( 'Something went wrong.' ),
-				)
+				$localized_strings
+			);
+		} elseif ( ! empty( $strings ) ) {
+			wp_add_inline_script(
+				self::SCRIPT_HANDLE,
+				'window.wzDialogV1Strings = ' . wp_json_encode( $localized_strings ) . ';',
+				'before'
 			);
 		}
 
