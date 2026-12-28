@@ -49,6 +49,8 @@ You can manually clear the plugin cache by visiting the [Tools page](https://web
 
 The cache of a post is also cleared when it is edited. This is to ensure that the related posts are generated using the latest content.
 
+From 4.7.2, when you delete, trash or unpublish a post, CRP also clears the cached lists that show it. It finds those lists through **Cache posts only**, so a list cached only as HTML stays until it expires. See [Cache invalidation filters](https://webberzone.com/support/knowledgebase/cache-invalidation-filters/).
+
 The entire cache is cleared when you save settings that affect ranking (the relevance weights, the minimum relevance threshold, and the recency boost) or when you reset the settings to their defaults. Cached lists are keyed on the query rather than the settings, so without this the old ranking would be served until each entry expired.
 
 You can also enable the **Clear cache when a post is trashed or restored** option in the [**Performance** tab](https://webberzone.com/support/knowledgebase/contextual-related-posts-performance-settings/) to automatically clear the entire cache whenever a post is moved to Trash or restored from Trash. This option is disabled by default.

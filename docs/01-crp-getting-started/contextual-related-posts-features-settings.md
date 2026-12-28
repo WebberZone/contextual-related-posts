@@ -83,17 +83,23 @@ Loads [Efficient Content Storage and Indexing (ECSI)](https://webberzone.com/sup
 
 Loads the [related products and cart-related products](https://webberzone.com/support/knowledgebase/woocommerce-related-products/) integration when WooCommerce is active.
 
+### FluentCart integration *(Pro only)*
+
+Loads [related products and cart recommendations for FluentCart](https://webberzone.com/support/knowledgebase/fluentcart-related-products/) when FluentCart is active. Available from 4.6.0 and on by default. You configure the behavior on the **FluentCart** tab.
+
 ## Module toggles versus behavior settings
 
-Three of the Pro toggles control whether a module is *loaded*, not whether its behavior is *active*. Each one has a matching setting elsewhere that switches the behavior on:
+Five of the Pro toggles control whether a module is *loaded*, not whether its behavior is *active*. Each one has a matching setting elsewhere that switches the behavior on:
 
 | Features tab toggle | Behavior setting | Where |
 | --- | --- | --- |
 | Bot protection module | Enable bot protection | General tab |
 | Lazy load module | Lazy load related posts | Performance tab |
 | Custom tables module | Use Custom Tables | Performance tab |
+| WooCommerce integration | Enable WooCommerce integration (on by default) | WooCommerce tab |
+| FluentCart integration | Use CRP for related products (on by default), Enable cart related products | FluentCart tab |
 
-The WooCommerce toggle has no separate behavior setting: the integration runs whenever WooCommerce is active and the module is loaded.
+The WooCommerce integration also needs **Use Custom Tables** to be on.
 
 Leave the module toggle on unless you are certain you will never use the feature. Turning the module off while its behavior setting is on means the behavior stops working.
 

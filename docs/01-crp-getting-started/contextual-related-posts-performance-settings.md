@@ -57,14 +57,14 @@ Caches only the related post IDs, not the full HTML output. This offers flexibil
 - **Type:** Checkbox
 - **Default:** Enabled
 - **Description:**
-Caches the entire HTML generated for related posts when a post is first visited. The cache is cleared when you save the settings page. Highly recommended for busy sites.
+Caches the entire HTML generated for related posts when a post is first visited. The cache is cleared when you save a change to the ranking settings, click **Save & Clear Cache** (Pro), or reset the settings. Highly recommended for busy sites.
 
 ### Clear Cache on Trash or Restore
 
 - **Type:** Checkbox
 - **Default:** Disabled
 - **Description:**
-When enabled, the entire CRP cache is cleared whenever a post is moved to Trash or restored from Trash. Useful if you want related posts to update immediately after content is removed or recovered, rather than waiting for the cache to expire naturally.
+When enabled, the entire CRP cache is cleared whenever a post is moved to Trash or restored from Trash. From 4.7.2, CRP clears the lists that show a removed post even with this setting off, as long as **Cache posts only** recorded them. Enable it to also clear lists cached only as HTML, or to refresh every list when a post is restored.
 
 ### Cache Time
 

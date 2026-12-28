@@ -112,7 +112,7 @@ If a featured image is not explicitly set for a post, the plugin will automatic
 4. **Default Image:** The default image can be specified if no image is found using the above methods.
 5. **Site Icon**: Use the site icon configured in Settings > General.
 
-This feature ensures that your popular posts always have visually appealing featured images, even if a featured image hasn’t been set.
+This feature ensures that your posts always have visually appealing featured images, even if a featured image hasn’t been set.
 
 The featured-image editor preview requires permission to edit posts and access to the requested post. Revisions require permission to edit that revision. For users without `manage_options`, a custom image meta key must be registered, exposed through REST, unprotected, and editable by that user on the requested post. Keys that fail those checks are ignored in the preview.
 

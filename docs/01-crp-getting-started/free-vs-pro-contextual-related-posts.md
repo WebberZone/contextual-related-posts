@@ -18,6 +18,9 @@ Contextual Related Posts is free to use and packed with features right out of th
 | Automatic insertion after content | ✅ | ✅ |
 | [Shortcode `[[crp]]`](https://webberzone.com/support/knowledgebase/contextual-related-posts-shortcode/) | ✅ | ✅ |
 | Widget support | ✅ | ✅ |
+| Automatic related posts on post type archives | ✅ | ✅ |
+| Related posts after taxonomy archive listings | ❌ | ✅ |
+| Command palette shortcuts | ✅ | ✅ |
 | [Basic Gutenberg block](https://webberzone.com/support/knowledgebase/contextual-related-posts-blocks/) | ✅ | ✅ |
 | [Inbuilt styles / layout options](https://webberzone.com/support/knowledgebase/contextual-related-posts-styles-settings/) | ✅ | ✅ |
 | [Thumbnail support with fallback logic](https://webberzone.com/support/knowledgebase/contextual-related-posts-thumbnail-settings/) | ✅ | ✅ |
@@ -39,6 +42,8 @@ Contextual Related Posts is free to use and packed with features right out of th
 | FULLTEXT algorithm (title + content) | ✅ | ✅ |
 | [Minimum relevance threshold (% of best match)](https://webberzone.com/support/knowledgebase/contextual-related-posts-list-tuning-settings/) | ✅ | ✅ |
 | Tag, category & custom field matching | ✅ | ✅ |
+| Frequency-ranked keywords | ✅ | ✅ |
+| Keyword count, stopword and phrase controls, and keyword preview | ❌ | ✅ |
 | [Advanced matching algorithm](https://webberzone.com/support/knowledgebase/contextual-related-posts-algorithm/) | ❌ | ✅ |
 | [Weighted matching (title, content, excerpt)](https://webberzone.com/support/knowledgebase/contextual-related-posts-algorithm/) | ❌ | ✅ |
 | [Taxonomy weight system](https://webberzone.com/support/knowledgebase/contextual-related-posts-algorithm/) | ❌ | ✅ |
@@ -65,6 +70,9 @@ Contextual Related Posts is free to use and packed with features right out of th
 | [Stock status filtering](https://webberzone.com/support/knowledgebase/woocommerce-related-products/) | ❌ | ✅ |
 | [Toggle prices & ratings display](https://webberzone.com/support/knowledgebase/woocommerce-related-products/) | ❌ | ✅ |
 | [Cart Related Products (free shipping upsell)](https://webberzone.com/support/knowledgebase/woocommerce-related-products/#cart-related-products) | ❌ | ✅ |
+| **FluentCart** |  |  |
+| [Relevance-ranked related products](https://webberzone.com/support/knowledgebase/fluentcart-related-products/) | ❌ | ✅ |
+| [Cart and checkout recommendations](https://webberzone.com/support/knowledgebase/fluentcart-related-products/) | ❌ | ✅ |
 | **Developer Tools** |  |  |
 | [Abilities API: retrieve related posts](https://webberzone.com/support/knowledgebase/contextual-related-posts-abilities-api/) | ✅ | ✅ |
 | Abilities API: clear cache and set post exclusions | ❌ | ✅ |

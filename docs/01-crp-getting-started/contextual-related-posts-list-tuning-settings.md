@@ -12,7 +12,7 @@ featured_image: "https://webberzone.com/wp-content/uploads/2019/04/Contextual-Re
 
 [toc]
 
-The **List Tuning** is the second tab in the [Contextual Related Posts](https://webberzone.com/plugins/contextual-related-posts/) settings screen and provides you with options that allow you to fine-tune the items in the related posts list.
+The **List tuning** tab in the [Contextual Related Posts](https://webberzone.com/plugins/contextual-related-posts/) settings screen provides you with options that allow you to fine-tune the items in the related posts list.
 
 ## General List Settings
 

@@ -44,6 +44,14 @@ From 4.6.0, confirm **Clear cache** in the dialog before the tool runs. The resu
 
 From 4.6.0, **Related Posts Tools** shows up to 25 recorded indexing failures, including writes by Contextual Related Posts to an index shared with Better Search. Fix the underlying problem, then run a standard reindex or save an affected post to retry. Reload Tools to check which failures remain. The Tools page also displays the last recorded WP-Cron or WP-CLI reindex result.
 
+## Command palette
+
+From 4.6.0, on WordPress 6.9 or later, you can run these tasks from the WordPress command palette:
+
+- **Output settings**: opens the **Output** tab of the settings page. Available to administrators.
+- **Clear site-wide related posts cache**: clears the cache after you confirm. Available to administrators.
+- **Clear related posts cache for this post**: appears on a post's edit screen for users who can edit that post.
+
 ## Recreate FULLTEXT index
 
 Recreate the FULLTEXT index that Contextual Related Posts uses to find relevant related posts. This is useful if you suspect the index is corrupted or not performing optimally, or after a significant content update.
