@@ -220,6 +220,8 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 = 4.7.2 =
 
+Release date: 28 December 2026
+
 **Added**
 
 * [Pro] Shared ECSI indexing configuration on both Tools pages when the Pro plugins use the index.
