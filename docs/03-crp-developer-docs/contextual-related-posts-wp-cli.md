@@ -38,7 +38,7 @@ wp crp
 ├── db
 │   ├── status           # Show database migration and index status
 │   ├── migrate-meta     # Migrate from crp_post_meta to _crp_* keys
-│   ├── rollback-meta    # Rollback migration - will be deprecated in the next version
+│   ├── rollback-meta    # Rollback migration - deprecated
 │   └── indexes
 │       ├── create    # Create FULLTEXT indexes on core WordPress tables
 │       ├── delete    # Delete FULLTEXT indexes from core WordPress tables
@@ -83,6 +83,8 @@ Clear all cached related posts data.
 
 **Options:**
 
+- `--post-id=<id>`: Clear the cache for these post IDs only (comma-separated). Skips the confirmation prompt.
+- `--force`: Clear all cache without the confirmation prompt
 - `--network`: Clear cache for all sites in a multisite network
 - `--site-url=<url>`: Clear cache for specific site URL (multisite only)
 - `--blog-id=<id>`: Clear cache for specific blog ID (multisite only)
@@ -92,6 +94,8 @@ Clear all cached related posts data.
 
 ```bash
 wp crp cache clear
+wp crp cache clear --post-id=123
+wp crp cache clear --force
 wp crp cache clear --network
 wp crp cache clear --verbose
 ```
@@ -138,17 +142,20 @@ wp crp cache disable --network
 
 Warm up the cache by pre-generating related posts data.
 
+Choose the posts with `--post-ids`, `--recent`, `--popular` or `--all`.
+
 **Options:**
 
 - `--post-ids=<ids>`: Comma-separated list of post IDs to warm cache for
 - `--post-type=<type>`: Specific post type to process (default: post)
-- `--limit=<number>`: Number of posts to process (default: 100)
+- `--limit=<number>`: Number of posts to process with `--popular` (default: 100)
 - `--recent=<count>`: Warm cache for the most recent N posts
 - `--all`: Warm cache for all posts
 - `--popular`: Warm cache for popular posts (by comment count)
 - `--html`: Warm HTML cache instead of posts cache
-- `--batch-size=<size>`: Batch size for processing (default: 50)
+- `--batch-size=<size>`: Batch size for processing (default: 100)
 - `--network`: Warm cache for all sites in the network
+- `--site-url=<url>`: Specific site URL (multisite only)
 - `--blog-id=<id>`: Specific blog ID to warm cache for (multisite only)
 - `--force`: Force override existing lock file
 - `--dry-run`: Show what would be processed without making changes
@@ -159,29 +166,27 @@ Warm up the cache by pre-generating related posts data.
 ```bash
 wp crp cache warm --all
 wp crp cache warm --post-ids=1,2,3
-wp crp cache warm --post-type=page --limit=50
+wp crp cache warm --post-type=page --popular --limit=50
 wp crp cache warm --recent=10
-wp crp cache warm --network
+wp crp cache warm --all --network
 ```
 
 #### wp crp cache keys
 
-Show cache keys for posts.
+Show cache keys for posts. Pass `--post-id`; without it, the command only prints a message asking for it.
 
 **Options:**
 
 - `--post-id=<ids>`: Comma-separated list of post IDs to show keys for
 - `--site-url=<url>`: Specific site URL (multisite only)
 - `--blog-id=<id>`: Specific blog ID (multisite only)
-- `--verbose`: Show detailed output including cache values (posts only)
+- `--verbose`: Accepted, but currently adds no extra output
 
 **Examples:**
 
 ```bash
-wp crp cache keys
 wp crp cache keys --post-id=123
 wp crp cache keys --post-id=1,2,3
-wp crp cache keys --verbose
 ```
 
 #### wp crp cache cleanup
@@ -191,6 +196,7 @@ Clean up expired cache entries.
 **Options:**
 
 - `--network`: Clean up for all sites in the network
+- `--site-url=<url>`: Specific site URL to clean up for (multisite only)
 - `--blog-id=<id>`: Specific blog ID to clean up for (multisite only)
 - `--dry-run`: Show what would be cleaned without making changes
 - `--verbose`: Show detailed output
@@ -214,9 +220,11 @@ Migrate meta data from `crp_post_meta` array to individual `_crp_*` keys.
 **Options:**
 
 - `--dry-run`: Show what would be migrated without making changes
+- `--force`: Run the migration again after it has completed
 - `--verbose`: Show detailed error messages
 - `--batch-size=<number>`: Number of posts to process in each batch (default: 100)
 - `--network`: Migrate meta on all sites in the network
+- `--site-url=<url>`: Specific site URL to migrate meta for (multisite only)
 - `--blog-id=<id>`: Specific blog ID to migrate meta for (multisite only)
 
 **Examples:**
@@ -232,7 +240,7 @@ wp crp db migrate-meta --network
 
 Rollback meta migration from individual keys back to array format.
 
-This command will be removed in version v4.3.0 and is not recommended for production sites.
+This command is deprecated and not recommended for production sites. Its warning names 4.3.0 as the removal version, but the command is still available.
 
 **Options:**
 
@@ -259,7 +267,7 @@ Show database status and migration information.
 
 - `--network`: Show status for all sites in the network
 - `--blog-id=<id>`: Specific blog ID to show status for (multisite only)
-- `--format=<format>`: Output format (table, json, csv, yaml) (default: table)
+- `--format=<format>`: Output format, `table` or `json` (default: table)
 
 **Examples:**
 
@@ -280,7 +288,6 @@ Create FULLTEXT indexes for related posts functionality.
 **Options:**
 
 - `--dry-run`: Show what would be created without making changes
-- `--verbose`: Show detailed output
 
 **Examples:**
 
@@ -312,7 +319,6 @@ Recreate FULLTEXT indexes (delete then create).
 **Options:**
 
 - `--dry-run`: Show what would be recreated without making changes
-- `--verbose`: Show detailed output
 
 **Examples:**
 
@@ -343,7 +349,7 @@ Create custom tables for CRP Pro.
 **Options:**
 
 - `--dry-run`: Show what would be created without making changes
-- `--verbose`: Show detailed output
+- `--force`: Run table creation even if the tables already exist
 
 **Examples:**
 
@@ -375,15 +381,13 @@ Show the custom tables’ status.
 **Options:**
 
 - `--network`: Show status for all sites in the network
-- `--blog-id=<id>`: Specific blog ID to show status for (multisite only)
-- `--format=<format>`: Output format (table, json, csv, yaml) (default: table)
+- `--format=<format>`: Accepted, but the output is currently always a table
 
 **Examples:**
 
 ```bash
 wp crp tables status
 wp crp tables status --network
-wp crp tables status --format=json
 ```
 
 #### wp crp tables recreate
@@ -419,14 +423,14 @@ wp crp tables convert-innodb --force
 
 #### wp crp tables index
 
-Index posts into custom tables. When both Pro plugins index the same site, this uses the saved shared indexing configuration. If no configuration is selected, the command warns that the rebuild can replace content indexed by the other plugin. Choose a configuration on either Tools page first.
+Index posts into custom tables. When both Pro plugins index the same site, this uses the saved shared indexing configuration. If no configuration is selected, the command indexes with the Contextual Related Posts settings and can replace content indexed by Better Search, without a warning. Choose a configuration on either Tools page first.
 
 **Options:**
 
-- `--batch-size=<size>`: Batch size for processing (default: 50)
+- `--batch-size=<size>`: Batch size for processing (default: 100)
 - `--network`: Index posts for all sites in the network
 - `--blog-id=<id>`: Specific blog ID to index posts for (multisite only)
-- `--force`: Force indexing even if a lock file exists
+- `--force`: Force indexing even if a lock file exists, and skip the confirmation prompt
 - `--dry-run`: Show what would be indexed without making changes
 - `--verbose`: Show detailed output
 
@@ -504,7 +508,7 @@ Show FULLTEXT index status for custom tables.
 **Options:**
 
 - `--network`: Show status for all sites in the network
-- `--blog-id=<id>`: Specific blog ID to show status for (multisite only)
+- `--verbose`: Show detailed output
 - `--format=<format>`: Output format (table, json, csv, yaml) (default: table)
 
 **Examples:**
@@ -583,17 +587,17 @@ wp crp settings export
 wp crp settings export --file=my-settings.json
 ```
 
-The `--file` option sets the output filename. The default is `settings.json`.
+The `--file` option sets the output filename. The default is `crp-settings-<timestamp>.json`.
 
 #### wp crp settings import
 
 ```bash
 wp crp settings import settings.json
 wp crp settings import settings.json --merge
-wp crp settings import settings.json --force
+wp crp settings import settings.json --dry-run
 ```
 
-Use `--merge` to retain settings absent from the file. Without it, the imported settings replace the current array. Use `--force` to skip confirmation.
+Use `--merge` to retain settings absent from the file. Without it, the imported settings replace the current array, with no confirmation prompt. Use `--dry-run` to count the settings in the file without importing them.
 
 #### wp crp settings get
 
@@ -612,7 +616,7 @@ wp crp settings set limit 10 --type=int
 wp crp settings set post_types "post,page"
 ```
 
-The `--type` option accepts string, integer, boolean, or array values. Use `--force` to skip confirmation.
+The `--type` option accepts `string`, `int`, `float`, `bool`, or `array` (a JSON string). Any other value is saved as a string. Without `--type`, the command detects the type from the value.
 
 ### Status Command (wp crp status)
 

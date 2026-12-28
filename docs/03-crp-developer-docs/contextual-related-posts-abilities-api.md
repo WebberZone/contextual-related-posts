@@ -35,7 +35,7 @@ The ability requires a numeric post ID. It does not find a post from its title. 
 
 ## Related-post lookup
 
-Both the free and Pro plugins register `contextual-related-posts/get-related`. It finds related posts for a source post and returns each readable result's ID, title, URL, and excerpt.
+Both the free and Pro plugins register `contextual-related-posts/get-related`. It finds related posts for a source post and returns each readable result's ID, title, URL, excerpt, and source.
 
 The input accepts these properties:
 
@@ -59,7 +59,16 @@ For example, a client can pass an input object like this:
 }
 ```
 
-The output is an array of objects with `id`, `title`, `url`, and `excerpt` properties. Results the current user cannot read are omitted.
+The output is an array of objects with `id`, `title`, `url`, `excerpt`, and `source` properties. Results the current user cannot read are omitted.
+
+From 4.7.1, `source` says why each post is in the list:
+
+| Value | Meaning |
+| --- | --- |
+| `related` | A match found by the algorithm. |
+| `manual` | A post set in the source post's **Manual related posts**. |
+| `fallback` | A substitute shown because nothing matched. |
+| `fill` | A post added to top up a short list of matches. |
 
 The ability uses Contextual Related Posts' normal query and saved settings. It does not change the matching rules.
 
@@ -85,7 +94,8 @@ Replace `example.com` and `123` with your site's URL and the source post ID. The
     "id": 456,
     "title": "Example related post",
     "url": "https://example.com/example-related-post/",
-    "excerpt": "An excerpt from the related post."
+    "excerpt": "An excerpt from the related post.",
+    "source": "related"
   }
 ]
 ```

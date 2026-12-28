@@ -18,7 +18,7 @@ This allows you to select one of the built-in styles. Besides the first two, i.e
 - No styles: Select this option if you don’t want the plugin to add any styles, but respect the display of the thumbnails. You will need to add your own styles in this case
 - Text only: This forces the display of the posts to be text only. i.e. no thumbnails
 
-You can check out the latest version of the [stylesheets on GitHub](https://github.com/WebberZone/contextual-related-posts/tree/master/css).
+You can check out the latest version of the [stylesheets on GitHub](https://github.com/WebberZone/contextual-related-posts/tree/master/includes/frontend/css).
 
 ## Custom CSS
 

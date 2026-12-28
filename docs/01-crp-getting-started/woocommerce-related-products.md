@@ -145,7 +145,7 @@ You can also override the output using [`crp_wc_related_products_html`](https://
 /**
  * Filters the final related products HTML output.
  *
- * Note: This output is still passed through wp_kses_post() before echo.
+ * CRP echoes the filtered HTML without further escaping, so escape anything you add.
  *
  * @param string  $output              HTML output.
  * @param int     $source_product_id   Source product ID.
@@ -363,7 +363,7 @@ add_filter( 'crp_wc_related_products_query_args', function( $query_args, $source
 ### Custom output HTML
 
 ```php
-add_filter( 'crp_wc_related_products_html', function( $output, $product_ids, $source_product_id ) {
+add_filter( 'crp_wc_related_products_html', function( $output, $source_product_id, $product_ids ) {
     return '<div class="custom-related-wrapper">' . $output . '</div>';
 }, 10, 3 );
 ```

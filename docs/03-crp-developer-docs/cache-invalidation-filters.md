@@ -32,6 +32,16 @@ Step 2 finds the posts to clear by running the related posts query once for the 
 
 Neither case affects the common one: a post becoming newly related still appears straight away.
 
+## What happens when a post is removed
+
+From 4.7.2, removing a post from view also clears the cached lists that show it. This covers trashing or permanently deleting a post, unpublishing it (for example, changing it to draft or private), and moving it to a post type that related posts do not include. It does not depend on the **Clear cache when a post is trashed or restored** setting.
+
+CRP finds these lists in the cache of post IDs that **Cache posts only** writes. A list that exists only in the HTML output cache is not found and stays until it expires. The `crp_clear_related_cache_on_save` filter also applies to removals. The `crp_related_cache_clear_ids` filter does not.
+
+## Manual related posts changed outside the editor
+
+From 4.7.1, adding, changing or deleting a post's manual related posts clears that post's cache, including changes made with WP-CLI or your own code.
+
 ## Filters
 
 ### `crp_clear_related_cache_on_save`
@@ -156,7 +166,7 @@ add_filter(
 
 ## Bulk saves and imports
 
-Clearing one post's related posts at a time is fine for editorial work, but not for a bulk operation. Above a threshold the plugin stops doing step 2 post by post and schedules a single flush of the whole cache instead, a few minutes after the request ends. Step 1 continues either way, so every saved post's own cache is cleared immediately. After a large import the entire cache is stale anyway, because every existing post's list was computed without the imported posts, so one flush is both cheaper and more accurate.
+Clearing one post's related posts at a time is fine for editorial work, but not for a bulk operation. Above a threshold the plugin stops clearing related lists post by post (step 2 and removals) and schedules a single flush of the whole cache instead, a few minutes after the request ends. Step 1 continues either way, so every saved post's own cache is cleared immediately. After a large import the entire cache is stale anyway, because every existing post's list was computed without the imported posts, so one flush is both cheaper and more accurate.
 
 ### `crp_related_cache_clear_batch_limit`
 
