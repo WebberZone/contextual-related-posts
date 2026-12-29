@@ -14,6 +14,7 @@ namespace WebberZone\Contextual_Related_Posts\Admin;
 use WebberZone\Contextual_Related_Posts\Feature_Manager;
 use WebberZone\Contextual_Related_Posts\Util\Hook_Registry;
 use WebberZone\Contextual_Related_Posts\Admin\Settings\Settings_Wizard_API;
+use WebberZone\Contextual_Related_Posts\Admin\Settings\Settings_Sanitize;
 use WebberZone\Contextual_Related_Posts\Admin\Settings;
 use function WebberZone\Contextual_Related_Posts\wz_crp;
 
@@ -80,78 +81,41 @@ class Settings_Wizard extends Settings_Wizard_API {
 			$all_settings = array_merge( $all_settings, $section_settings );
 		}
 
-		$basic_settings_keys = array(
-			'add_to',
-			'limit',
-			'post_types',
-			'daily_range',
-		);
-
-		$display_settings_keys = array(
-			'title',
-			'crp_styles',
-			'show_excerpt',
-			'show_author',
-			'show_date',
-			'post_thumb_op',
-			'thumb_size',
-		);
-
-		$content_tuning_keys = array(
-			'match_content',
-			'same_post_type',
-			'exclude_post_ids',
-			'exclude_cat_slugs',
-		);
-
-		$pro_features_keys = array(
-			'use_custom_tables',
-			'weight_title',
-			'weight_content',
-			'weight_excerpt',
-			'weight_taxonomy_category',
-			'weight_taxonomy_post_tag',
-			'weight_taxonomy_default',
-			'weight_recency',
-			'recency_halflife',
-			'cornerstone_post_ids',
-		);
+		$placement = $this->build_step_settings( array( 'add_to', 'exclude_on_post_types', 'exclude_on_cat_slugs' ), $all_settings );
+		if ( isset( $placement['add_to'] ) ) {
+			$placement['add_to']['desc'] = __( 'Leave all locations unchecked to place related posts yourself using the Related Posts block, the <code>[crp]</code> shortcode, or the widget.', 'contextual-related-posts' );
+		}
 
 		$steps = array(
-			'welcome'         => array(
-				'title'       => __( 'Welcome to Contextual Related Posts', 'contextual-related-posts' ),
-				'description' => __( 'Thank you for installing Contextual Related Posts! This wizard will help you configure the essential settings to get your related posts working perfectly.', 'contextual-related-posts' ),
-				'settings'    => array(),
-			),
 			'basic_settings'  => array(
-				'title'       => __( 'Basic Settings', 'contextual-related-posts' ),
-				'description' => __( 'Configure the fundamental behavior of your related posts display.', 'contextual-related-posts' ),
-				'settings'    => $this->build_step_settings( $basic_settings_keys, $all_settings ),
-			),
-			'display_options' => array(
-				'title'       => __( 'Display Options', 'contextual-related-posts' ),
-				'description' => __( 'Customize how your related posts will look and what information to display.', 'contextual-related-posts' ),
-				'settings'    => $this->build_step_settings( $display_settings_keys, $all_settings ),
+				'title'       => __( 'Choose Where Related Posts Appear', 'contextual-related-posts' ),
+				'description' => __( 'Choose the locations where the plugin automatically displays related posts, and select any post types or terms on which the list should not appear. These exclusions control where the list is shown, not which content can appear inside it.', 'contextual-related-posts' ),
+				'settings'    => $placement,
 			),
 			'content_tuning'  => array(
-				'title'       => __( 'Content Tuning', 'contextual-related-posts' ),
-				'description' => __( 'Fine-tune which content is included and how related posts are matched.', 'contextual-related-posts' ),
-				'settings'    => $this->build_step_settings( $content_tuning_keys, $all_settings ),
+				'title'       => __( 'Choose Eligible Related Content', 'contextual-related-posts' ),
+				'description' => __( 'Choose which types of content may appear as related items, even if a list is not displayed on those types. Select at least one type; if you select none, your previous selection is kept. You can also exclude terms or restrict results to the same post type.', 'contextual-related-posts' ),
+				'settings'    => $this->build_step_settings( array( 'post_types', 'same_post_type', 'exclude_cat_slugs' ), $all_settings ),
 			),
-			'pro_settings'    => array(
-				'title'       => __( 'Pro Settings', 'contextual-related-posts' ),
-				'description' => __( 'Upgrade to Contextual Related Posts Pro to unlock advanced features such as custom tables, advanced weighting, and more. <strong>Take your related posts to the next level!</strong>', 'contextual-related-posts' ) . '<br /><br /><a href="https://webberzone.com/plugins/contextual-related-posts/pro/" target="_blank" class="button button-primary">' . __( 'Learn more about Pro', 'contextual-related-posts' ) . '</a>',
-				'settings'    => $this->build_step_settings( $pro_features_keys, $all_settings ),
+			'display_options' => array(
+				'title'       => __( 'Choose the Related Posts Style', 'contextual-related-posts' ),
+				'description' => __( 'Choose a style and how many related items to display. The available excerpt, author, date and thumbnail options depend on the selected style.', 'contextual-related-posts' ),
+				'settings'    => $this->build_step_settings( array( 'crp_styles', 'title', 'limit', 'show_excerpt', 'show_author', 'show_date', 'post_thumb_op' ), $all_settings ),
 			),
 		);
 
-		// Included whenever the pro indexer exists so the step count cannot change while the wizard is in progress.
-		if ( Feature_Manager::is_enabled( 'custom_tables' ) && class_exists( '\WebberZone\Contextual_Related_Posts\Pro\Custom_Tables\Custom_Tables_Admin' ) ) {
+		// Keep the optional index steps stable across ECSI feature changes.
+		if ( class_exists( '\WebberZone\Contextual_Related_Posts\Pro\Custom_Tables\Custom_Tables_Admin' ) && isset( $all_settings['use_custom_tables'] ) && empty( $all_settings['use_custom_tables']['pro'] ) ) {
+			$steps['pro_settings']        = array(
+				'title'       => __( 'Optional Related Content Index', 'contextual-related-posts' ),
+				'description' => __( 'Contextual Related Posts Pro can use Efficient Content Storage and Indexing (ECSI), particularly for larger sites. Keep custom tables off to use the standard matching engine, or enable them and choose whether to index content on the next step.', 'contextual-related-posts' ),
+				'settings'    => $this->build_step_settings( array( 'use_custom_tables' ), $all_settings ),
+			);
 			$steps['custom_tables_index'] = array(
-				'title'       => __( 'Index Custom Tables', 'contextual-related-posts' ),
-				'description' => __( 'Custom index tables store your content in a dedicated table for faster searches. If you are using them, index your content here.', 'contextual-related-posts' ),
+				'title'       => __( 'Index Your Content', 'contextual-related-posts' ),
+				'description' => __( 'If you chose to use ECSI, start indexing here or continue and use the Tools page later. Completing the wizard does not start a new index build.', 'contextual-related-posts' ),
 				'settings'    => array(),
-				'custom_step' => true, // Flag to indicate this needs custom rendering.
+				'custom_step' => true,
 			);
 		}
 
@@ -185,6 +149,33 @@ class Settings_Wizard extends Settings_Wizard_API {
 	}
 
 	/**
+	 * Normalize wizard fields using the same rules as the settings screen.
+	 *
+	 * @since 4.8.0
+	 * @param array $settings Sanitized settings for the current step.
+	 */
+	protected function save_step_settings( $settings ) {
+		// An empty value would include every public post type, so keep the previous selection.
+		if ( isset( $settings['post_types'] ) && '' === $settings['post_types'] ) {
+			unset( $settings['post_types'] );
+		}
+
+		Settings_Sanitize::sanitize_tax_slugs( $settings, 'exclude_cat_slugs', 'exclude_categories' );
+		Settings_Sanitize::sanitize_tax_slugs( $settings, 'exclude_on_cat_slugs', 'exclude_on_categories' );
+
+		if ( isset( $settings['crp_styles'] ) ) {
+			// A style can disable its thumbnail control, leaving no submitted value.
+			$settings += array( 'post_thumb_op' => crp_get_option( 'post_thumb_op' ) );
+		}
+		if ( isset( $settings['crp_styles'] ) || isset( $settings['limit'] ) ) {
+			$settings += array( 'limit' => crp_get_option( 'limit' ) );
+			$settings  = Settings::normalize_display_settings( $settings );
+		}
+
+		parent::save_step_settings( $settings );
+	}
+
+	/**
 	 * Get translation strings for the wizard.
 	 *
 	 * @since 4.1.0
@@ -205,7 +196,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 			/* translators: %1$d: Current step number, %2$d: Total number of steps */
 			'step_of'               => __( 'Step %1$d of %2$d', 'contextual-related-posts' ),
 			'wizard_complete'       => __( 'Setup Complete!', 'contextual-related-posts' ),
-			'setup_complete'        => __( 'Your Contextual Related Posts plugin has been configured successfully. You can now start seeing related posts on your site!', 'contextual-related-posts' ),
+			'setup_complete'        => __( 'Contextual Related Posts has been configured successfully.', 'contextual-related-posts' ),
 			'go_to_settings'        => __( 'Go to Settings', 'contextual-related-posts' ),
 		);
 	}
@@ -375,8 +366,12 @@ class Settings_Wizard extends Settings_Wizard_API {
 			return __( 'Custom tables functionality is not available.', 'contextual-related-posts' );
 		}
 
+		if ( ! Feature_Manager::is_enabled( 'custom_tables' ) ) {
+			return __( 'Custom index tables are turned off on the Features tab. Enable the feature in Settings before indexing from the Tools page.', 'contextual-related-posts' );
+		}
+
 		if ( ! crp_get_option( 'use_custom_tables', false ) ) {
-			return __( 'Custom index tables are not in use. Turn on "Use Custom Tables" on the Performance tab of the settings page, then index your content from the Tools page.', 'contextual-related-posts' );
+			return __( 'Custom index tables are not in use. Continue with standard matching, or go back to enable them. You can also enable and index them later from Settings and Tools.', 'contextual-related-posts' );
 		}
 
 		if ( ! ( wz_crp()->pro->custom_tables ?? null ) ) {
@@ -454,10 +449,6 @@ class Settings_Wizard extends Settings_Wizard_API {
 				<button type="button" id="crp-start-reindex" class="button button-primary">
 					<?php esc_html_e( 'Start Indexing', 'contextual-related-posts' ); ?>
 				</button>
-				<label for="crp_force_reindex" style="margin-left: 15px;">
-					<input type="checkbox" id="crp_force_reindex" name="crp_force_reindex" value="1" />
-					<?php esc_html_e( 'Force reindex (clear existing data)', 'contextual-related-posts' ); ?>
-				</label>
 			</div>
 
 			<!-- Progress container with exact IDs expected by reindex.js -->
@@ -545,6 +536,8 @@ class Settings_Wizard extends Settings_Wizard_API {
 	 * @since 4.1.0
 	 */
 	protected function render_completion_page() {
+		$locations           = wp_parse_list( crp_get_option( 'add_to' ) );
+		$automatic_placement = ! empty( $locations );
 		?>
 		<div class="wrap wizard-wrap wizard-complete">
 			<div class="wizard-completion-header">
@@ -558,9 +551,20 @@ class Settings_Wizard extends Settings_Wizard_API {
 				<div class="wizard-completion-features">
 					<h3><?php esc_html_e( "What's Next?", 'contextual-related-posts' ); ?></h3>
 					<ul>
-						<li><?php esc_html_e( 'Visit your site to see related posts in action', 'contextual-related-posts' ); ?></li>
+						<?php if ( array_intersect( array( 'single', 'page' ), $locations ) ) : ?>
+							<li><?php esc_html_e( 'Open an eligible post or page where you enabled automatic display to see related posts.', 'contextual-related-posts' ); ?></li>
+						<?php elseif ( $automatic_placement ) : ?>
+							<li><?php esc_html_e( 'View one of the locations you chose for automatic display to see related posts.', 'contextual-related-posts' ); ?></li>
+						<?php else : ?>
+							<li><?php esc_html_e( 'Automatic placement is off. Open a post or page, insert the Related Posts block or add a Shortcode block with [crp], then preview your changes.', 'contextual-related-posts' ); ?></li>
+						<?php endif; ?>
 						<li><?php esc_html_e( 'Customize the display using the settings page', 'contextual-related-posts' ); ?></li>
-						<li><?php esc_html_e( 'Check the Tools page for maintenance options', 'contextual-related-posts' ); ?></li>
+						<?php if ( ! empty( wz_crp()->pro ) && crp_is_woocommerce_active() ) : ?>
+							<li><a href="<?php echo esc_url( admin_url( 'options-general.php?page=crp_options_page&tab=woocommerce' ) ); ?>"><?php esc_html_e( 'Set up WooCommerce related products', 'contextual-related-posts' ); ?></a></li>
+						<?php endif; ?>
+						<?php if ( ! empty( wz_crp()->pro ) && crp_is_fluentcart_active() ) : ?>
+							<li><a href="<?php echo esc_url( admin_url( 'options-general.php?page=crp_options_page&tab=fluentcart' ) ); ?>"><?php esc_html_e( 'Set up FluentCart related products', 'contextual-related-posts' ); ?></a></li>
+						<?php endif; ?>
 					</ul>
 				</div>
 
@@ -571,9 +575,15 @@ class Settings_Wizard extends Settings_Wizard_API {
 					<a href="<?php echo esc_url( admin_url( 'tools.php?page=crp_tools_page' ) ); ?>" class="button button-secondary">
 						<?php esc_html_e( 'View Tools', 'contextual-related-posts' ); ?>
 					</a>
-					<a href="<?php echo esc_url( home_url() ); ?>" class="button button-secondary" target="_blank">
-						<?php esc_html_e( 'Visit Site', 'contextual-related-posts' ); ?>
-					</a>
+					<?php if ( $automatic_placement ) : ?>
+						<a href="<?php echo esc_url( home_url() ); ?>" class="button button-secondary" target="_blank">
+							<?php esc_html_e( 'Visit Site', 'contextual-related-posts' ); ?>
+						</a>
+					<?php else : ?>
+						<a href="<?php echo esc_url( admin_url( 'edit.php' ) ); ?>" class="button button-secondary">
+							<?php esc_html_e( 'Open Posts', 'contextual-related-posts' ); ?>
+						</a>
+					<?php endif; ?>
 				</div>
 			</div>
 		</div>
