@@ -121,22 +121,36 @@ class Settings {
 	 */
 	public function get_translation_strings() {
 		$strings = array(
-			'page_header'          => esc_html__( 'Contextual Related Posts Settings', 'contextual-related-posts' ),
-			'reset_message'        => esc_html__( 'Settings have been reset to their default values. Reload this page to view the updated settings.', 'contextual-related-posts' ),
-			'success_message'      => esc_html__( 'Settings updated.', 'contextual-related-posts' ),
-			'save_changes'         => esc_html__( 'Save Changes', 'contextual-related-posts' ),
-			'reset_settings'       => esc_html__( 'Reset all settings', 'contextual-related-posts' ),
-			'reset_button_confirm' => esc_html__( 'Do you really want to reset all these settings to their default values?', 'contextual-related-posts' ),
-			'reset_button_title'   => esc_html__( 'Reset all settings?', 'contextual-related-posts' ),
-			'reset_confirm_label'  => esc_html__( 'Reset settings', 'contextual-related-posts' ),
-			'cancel_label'         => esc_html__( 'Cancel', 'contextual-related-posts' ),
-			'modified_field'       => esc_html__( 'Modified from default setting', 'contextual-related-posts' ),
-			'modified_legend'      => esc_html__( 'Setting modified from its default value', 'contextual-related-posts' ),
-			'default_label'        => esc_html__( 'Default', 'contextual-related-posts' ),
-			'default_none'         => esc_html__( 'None', 'contextual-related-posts' ),
-			'repeater_move_up'     => esc_html__( 'Move item up', 'contextual-related-posts' ),
-			'repeater_move_down'   => esc_html__( 'Move item down', 'contextual-related-posts' ),
-			'repeater_remove_item' => esc_html__( 'Remove item', 'contextual-related-posts' ),
+			'page_header'           => esc_html__( 'Contextual Related Posts Settings', 'contextual-related-posts' ),
+			'reset_message'         => esc_html__( 'Settings have been reset to their default values. Reload this page to view the updated settings.', 'contextual-related-posts' ),
+			'success_message'       => esc_html__( 'Settings updated.', 'contextual-related-posts' ),
+			'save_changes'          => esc_html__( 'Save Changes', 'contextual-related-posts' ),
+			'reset_settings'        => esc_html__( 'Reset all settings', 'contextual-related-posts' ),
+			'reset_button_confirm'  => esc_html__( 'Do you really want to reset all these settings to their default values?', 'contextual-related-posts' ),
+			'reset_button_title'    => esc_html__( 'Reset all settings?', 'contextual-related-posts' ),
+			'reset_confirm_label'   => esc_html__( 'Reset settings', 'contextual-related-posts' ),
+			'cancel_label'          => esc_html__( 'Cancel', 'contextual-related-posts' ),
+			'modified_field'        => esc_html__( 'Modified from default setting', 'contextual-related-posts' ),
+			'modified_legend'       => esc_html__( 'Setting modified from its default value', 'contextual-related-posts' ),
+			'default_label'         => esc_html__( 'Default', 'contextual-related-posts' ),
+			'default_none'          => esc_html__( 'None', 'contextual-related-posts' ),
+			'repeater_move_up'      => esc_html__( 'Move item up', 'contextual-related-posts' ),
+			'repeater_move_down'    => esc_html__( 'Move item down', 'contextual-related-posts' ),
+			'repeater_remove_item'  => esc_html__( 'Remove item', 'contextual-related-posts' ),
+			'button_label'          => esc_html__( 'Choose File', 'contextual-related-posts' ),
+			'previous_saved'        => esc_html__( 'Previously saved', 'contextual-related-posts' ),
+			'repeater_new_item'     => esc_html__( 'New Item', 'contextual-related-posts' ),
+			'required_label'        => esc_html__( 'Required', 'contextual-related-posts' ),
+			/* translators: %s: Search query. */
+			'tom_select_no_results' => __( 'No results found for "%s"', 'contextual-related-posts' ),
+			'search_placeholder'    => esc_attr__( 'Search settings', 'contextual-related-posts' ),
+			'search_no_results'     => esc_html__( 'No settings found. Try a different search term.', 'contextual-related-posts' ),
+			'search_clear'          => esc_attr__( 'Clear search', 'contextual-related-posts' ),
+			/* translators: %d: Number of settings. */
+			'search_results_single' => esc_html__( '%d setting found.', 'contextual-related-posts' ),
+			/* translators: %d: Number of settings. */
+			'search_results_plural' => esc_html__( '%d settings found.', 'contextual-related-posts' ),
+			'search_matches_label'  => esc_html__( 'matching settings', 'contextual-related-posts' ),
 		);
 
 		/**
