@@ -29,7 +29,7 @@ download_and_extract_wordpress_develop() {
 
 	local archive_file
 	archive_file=$(mktemp)
-	if ! retry_run curl -sSL "$archive_url" -o "$archive_file"; then
+	if ! retry_run curl -fsSL "$archive_url" -o "$archive_file"; then
 		rm -f "$archive_file"
 		return 1
 	fi
@@ -58,26 +58,53 @@ retry_run() {
 	return 0
 }
 
-if [[ $WP_VERSION =~ ^[0-9]+\.[0-9]+$ ]]; then
-	WP_TESTS_TAG="branches/$WP_VERSION"
-elif [[ $WP_VERSION == 'trunk' ]]; then
-	WP_TESTS_TAG="trunk"
-else
-	# fetch the latest version with retries
+# Resolve released WordPress versions to their exact official tag. GitHub's
+# wordpress-develop 7.x refs are maintenance branches, not release tags.
+if [[ $WP_VERSION == 'trunk' ]]; then
+	WP_TESTS_TAG='trunk'
+	WP_RELEASE=''
+elif [[ $WP_VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+	WP_RELEASE="$WP_VERSION"
+elif [[ $WP_VERSION =~ ^[0-9]+\.[0-9]+$ ]]; then
 	TMP_VER_FILE=$(mktemp)
-	if ! retry_run curl -sSL https://api.wordpress.org/core/version-check/1.1/ -o "$TMP_VER_FILE"; then
-		echo "Latest WordPress version could not be fetched after $RETRIES attempts" >&2
+	if ! retry_run curl -fsSL https://api.wordpress.org/core/stable-check/1.0/ -o "$TMP_VER_FILE"; then
 		rm -f "$TMP_VER_FILE"
 		exit 1
 	fi
-	LATEST_VERSION=$(tail -1 "$TMP_VER_FILE")
+	WP_RELEASE=$(php -r '
+		$versions = json_decode(file_get_contents($argv[1]), true);
+		$series = $argv[2];
+		if (!is_array($versions)) exit(1);
+		$latest = "";
+		foreach (array_keys($versions) as $version) {
+			if ($version !== $series && !preg_match("/^" . preg_quote($series, "/") . "\\.[0-9]+$/", $version)) continue;
+			if ($latest === "" || version_compare($version, $latest, ">")) $latest = $version;
+		}
+		if ($latest === "") exit(1);
+		echo $latest;
+	' "$TMP_VER_FILE" "$WP_VERSION")
 	rm -f "$TMP_VER_FILE"
-	if [[ -z "$LATEST_VERSION" ]]; then
-		echo "Latest WordPress version could not be found"
+elif [[ $WP_VERSION == 'latest' ]]; then
+	TMP_VER_FILE=$(mktemp)
+	if ! retry_run curl -fsSL https://api.wordpress.org/core/version-check/1.1/ -o "$TMP_VER_FILE"; then
+		rm -f "$TMP_VER_FILE"
 		exit 1
 	fi
-	WP_TESTS_TAG="tags/$LATEST_VERSION"
+	WP_RELEASE=$(tail -1 "$TMP_VER_FILE")
+	rm -f "$TMP_VER_FILE"
+else
+	echo "Unsupported WordPress version: $WP_VERSION" >&2
+	exit 1
 fi
+
+if [[ $WP_VERSION != 'trunk' ]]; then
+	if [[ ! $WP_RELEASE =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+		echo "Failed to resolve a stable WordPress release for $WP_VERSION" >&2
+		exit 1
+	fi
+	WP_TESTS_TAG="tags/$WP_RELEASE"
+fi
+echo "WordPress requested: $WP_VERSION; resolved: ${WP_RELEASE:-trunk}"
 
 set -e
 
@@ -87,27 +114,30 @@ install_wp_and_test_suite() {
 	local wp_develop_ref=""
 
 	if [[ $WP_TESTS_TAG == trunk ]]; then
-		wp_develop_ref="trunk"
-		wp_develop_url="https://codeload.github.com/WordPress/wordpress-develop/tar.gz/${wp_develop_ref}"
-	elif [[ $WP_TESTS_TAG =~ ^branches/ ]]; then
-		wp_develop_ref=${WP_TESTS_TAG#branches/}
-		wp_develop_url="https://codeload.github.com/WordPress/wordpress-develop/tar.gz/${wp_develop_ref}"
-	elif [[ $WP_TESTS_TAG =~ ^tags/ ]]; then
-		wp_develop_ref=${WP_TESTS_TAG#tags/}
+		wp_develop_ref="refs/heads/trunk"
 		wp_develop_url="https://codeload.github.com/WordPress/wordpress-develop/tar.gz/${wp_develop_ref}"
 	fi
 
-	# setup up WordPress
+	# Use the official built core for stable releases and the matching development
+	# tag for the test library below. Only trunk uses development source.
 	if [ ! -d "$WP_CORE_DIR" ]; then
 		mkdir -p "$WP_CORE_DIR"
-		if [[ -n "$wp_develop_url" ]] && download_and_extract_wordpress_develop "$wp_develop_ref" "$wp_develop_url" "$wp_develop_dir"; then
+		if [[ -n "$WP_RELEASE" ]]; then
+			if ! download_and_extract_wordpress_develop "refs/tags/$WP_RELEASE" "https://downloads.wordpress.org/release/wordpress-$WP_RELEASE.tar.gz" "$WP_CORE_DIR"; then
+				echo "Failed to download WordPress $WP_RELEASE" >&2
+				return 1
+			fi
+		elif [[ -n "$wp_develop_url" ]] && download_and_extract_wordpress_develop "$wp_develop_ref" "$wp_develop_url" "$wp_develop_dir"; then
 			rm -rf "$WP_CORE_DIR"
 			mkdir -p "$WP_CORE_DIR"
 			cp -R "$wp_develop_dir/src/." "$WP_CORE_DIR"
 		else
-			# Fallback to SVN if GitHub is unavailable.
 			retry_run svn co --quiet https://develop.svn.wordpress.org/${WP_TESTS_TAG}/src/ "$WP_CORE_DIR"
 		fi
+	fi
+
+	if [[ -n "$WP_RELEASE" ]]; then
+		php -r 'require $argv[1] . "/wp-includes/version.php"; if ($wp_version !== $argv[2]) { fwrite(STDERR, "Unexpected installed WordPress: " . $wp_version . "\n"); exit(1); } echo "Verified WordPress release " . $wp_version . "\n";' "$WP_CORE_DIR" "$WP_RELEASE"
 	fi
 
 	# set up testing suite if it doesn't yet exist
