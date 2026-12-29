@@ -218,6 +218,12 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 == Changelog ==
 
+= 4.7.3 =
+
+**Added**
+
+* [Pro] Warnings on the settings page and in WP-CLI when both Pro plugins share the index.
+
 = 4.7.2 =
 
 Release date: 28 December 2026
