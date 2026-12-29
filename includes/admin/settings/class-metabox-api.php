@@ -263,7 +263,14 @@ class Metabox_API {
 			}
 			echo '<th scope="row">' . $name . '</th>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo '<td>';
+			$is_group = in_array( $type, array( 'multicheck', 'posttypes', 'radio', 'radiodesc', 'taxonomies', 'thumbsizes' ), true );
+			if ( $is_group ) {
+				echo '<fieldset><legend class="screen-reader-text">' . esc_html( wp_strip_all_tags( $args['name'] ) ) . '</legend>';
+			}
 			call_user_func( $callback, $args );
+			if ( $is_group ) {
+				echo '</fieldset>';
+			}
 			echo '</td>';
 			echo '</tr>';
 		}
