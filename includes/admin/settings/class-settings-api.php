@@ -1044,7 +1044,8 @@ class Settings_API {
 	 * Shows all the settings section labels as tab
 	 */
 	public function show_navigation() {
-		$active_tab = isset( $_GET['tab'] ) && array_key_exists( sanitize_key( wp_unslash( $_GET['tab'] ) ), $this->settings_sections ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : $this->default_tab; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
+		$requested_tab = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$active_tab    = isset( $this->settings_sections[ $requested_tab ] ) ? $requested_tab : $this->default_tab;
 
 		$count = count( $this->settings_sections );
 
@@ -1073,13 +1074,13 @@ class Settings_API {
 
 		foreach ( $this->settings_sections as $tab_id => $tab_name ) {
 
-			$active = $active_tab === $tab_id ? ' ' : '';
+			$active = $active_tab === $tab_id ? 'ui-tabs-active' : '';
 
 			$html .= sprintf(
-				'<li><a href="#%s" title="%s" class="nav-tab %s">%s</a></li>',
+				'<li class="%s"><a href="#%s" title="%s" class="nav-tab">%s</a></li>',
+				esc_attr( $active ),
 				esc_attr( $tab_id ),
 				esc_attr( $tab_name ),
-				sanitize_html_class( $active ),
 				esc_html( $tab_name )
 			);
 
