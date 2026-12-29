@@ -62,4 +62,17 @@ jobs:
 
       - uses: ramsey/composer-install@v4
       - run: bash phpunit/install.sh wordpress_test root root 127.0.0.1:3306 "${{ matrix.wp }}"
+      - name: Verify installed PHP and WordPress versions
+        env:
+          EXPECTED_PHP: ${{ matrix.php }}
+          EXPECTED_WP: ${{ matrix.wp }}
+        run: |
+          php -r '
+            require getenv("WP_CORE_DIR") . "/wp-includes/version.php";
+            $php = PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;
+            $wp = getenv("EXPECTED_WP");
+            printf("PHP %s; WordPress %s (requested %s)\n", PHP_VERSION, $wp_version, $wp);
+            if ($php !== getenv("EXPECTED_PHP")) exit(1);
+            if ($wp !== "latest" && $wp !== "trunk" && $wp_version !== $wp && strpos($wp_version, $wp . ".") !== 0) exit(1);
+          '
       - run: composer phpunit
