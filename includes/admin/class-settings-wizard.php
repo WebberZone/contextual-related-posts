@@ -94,7 +94,7 @@ class Settings_Wizard extends Settings_Wizard_API {
 			),
 			'content_tuning'  => array(
 				'title'       => __( 'Choose Eligible Related Content', 'contextual-related-posts' ),
-				'description' => __( 'Choose which types of content may appear as related items, even if a list is not displayed on those types. Select at least one type. You can also exclude terms or restrict results to the same post type.', 'contextual-related-posts' ),
+				'description' => __( 'Choose which types of content may appear as related items, even if a list is not displayed on those types. Select at least one type; if you select none, your previous selection is kept. You can also exclude terms or restrict results to the same post type.', 'contextual-related-posts' ),
 				'settings'    => $this->build_step_settings( array( 'post_types', 'same_post_type', 'exclude_cat_slugs' ), $all_settings ),
 			),
 			'display_options' => array(
@@ -155,6 +155,11 @@ class Settings_Wizard extends Settings_Wizard_API {
 	 * @param array $settings Sanitized settings for the current step.
 	 */
 	protected function save_step_settings( $settings ) {
+		// An empty value would include every public post type, so keep the previous selection.
+		if ( isset( $settings['post_types'] ) && '' === $settings['post_types'] ) {
+			unset( $settings['post_types'] );
+		}
+
 		Settings_Sanitize::sanitize_tax_slugs( $settings, 'exclude_cat_slugs', 'exclude_categories' );
 		Settings_Sanitize::sanitize_tax_slugs( $settings, 'exclude_on_cat_slugs', 'exclude_on_categories' );
 
@@ -531,7 +536,8 @@ class Settings_Wizard extends Settings_Wizard_API {
 	 * @since 4.1.0
 	 */
 	protected function render_completion_page() {
-		$automatic_placement = ! empty( wp_parse_list( crp_get_option( 'add_to' ) ) );
+		$locations           = wp_parse_list( crp_get_option( 'add_to' ) );
+		$automatic_placement = ! empty( $locations );
 		?>
 		<div class="wrap wizard-wrap wizard-complete">
 			<div class="wizard-completion-header">
@@ -545,8 +551,10 @@ class Settings_Wizard extends Settings_Wizard_API {
 				<div class="wizard-completion-features">
 					<h3><?php esc_html_e( "What's Next?", 'contextual-related-posts' ); ?></h3>
 					<ul>
-						<?php if ( $automatic_placement ) : ?>
+						<?php if ( array_intersect( array( 'single', 'page' ), $locations ) ) : ?>
 							<li><?php esc_html_e( 'Open an eligible post or page where you enabled automatic display to see related posts.', 'contextual-related-posts' ); ?></li>
+						<?php elseif ( $automatic_placement ) : ?>
+							<li><?php esc_html_e( 'View one of the locations you chose for automatic display to see related posts.', 'contextual-related-posts' ); ?></li>
 						<?php else : ?>
 							<li><?php esc_html_e( 'Automatic placement is off. Open a post or page, insert the Related Posts block or add a Shortcode block with [crp], then preview your changes.', 'contextual-related-posts' ); ?></li>
 						<?php endif; ?>
