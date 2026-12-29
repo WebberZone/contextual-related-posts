@@ -39,6 +39,18 @@ This plugin can also be network activated using:
 
 `wp plugin install contextual-related-posts --activate-network`
 
+## Configure Contextual Related Posts
+
+Open the Setup Wizard when prompted after activation, or click **Start Settings Wizard** on the plugin's settings page to run it again.
+
+1. In **Choose Where Related Posts Appear**, select the locations where related posts should appear automatically. Exclude the post types or terms where you do not want a list displayed. Leave all automatic locations unchecked to place related posts using a block, shortcode, or widget.
+2. In **Choose Eligible Related Content**, select the post types that may appear in the related posts list. You can include pages in the list, for example, even if you excluded pages from displaying their own related posts. Exclude particular terms or limit the results to the same post type if needed.
+3. In **Choose the Related Posts Style**, choose the layout, heading, number of items, and compatible display options. Rounded thumbnail styles hide author, date, and excerpts; Text only disables thumbnails.
+4. If using Contextual Related Posts Pro, you can choose the optional ECSI custom index, then start indexing or continue and index later from Tools. Links to the WooCommerce and FluentCart settings are available at completion when those integrations are installed.
+5. Finish setup. Visit a post where automatic display is enabled, or open a post to insert the Related Posts block or `[crp]` shortcode if using manual placement.
+
+You can skip the wizard and configure related posts later from Settings. Advanced relevance, recency, indexing, and store-specific options remain in the settings screens.
+
 ## Using Contextual Related Posts
 
 Contextual Related Posts can be used in these ways to display the related posts:

@@ -2317,6 +2317,40 @@ class Settings {
 		// Sanitize exclude_on_cat_slugs to save a new entry of exclude_on_categories.
 		Settings\Settings_Sanitize::sanitize_tax_slugs( $settings, 'exclude_on_cat_slugs', 'exclude_on_categories' );
 
+		$settings = self::normalize_display_settings( $settings );
+
+		// Force thumb_width and thumb_height if either are zero.
+		if ( empty( $settings['thumb_width'] ) || empty( $settings['thumb_height'] ) ) {
+			list( $settings['thumb_width'], $settings['thumb_height'] ) = \WebberZone\Contextual_Related_Posts\Frontend\Media_Handler::get_thumb_size( $settings['thumb_size'] );
+		}
+
+		$flush_cache = isset( $_POST['crp_save_clear_cache'] ) || self::ranking_settings_changed( $settings ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+
+		if ( $flush_cache ) {
+			$count = Cache::delete();
+			add_settings_error(
+				self::$prefix . '-notices',
+				'crp-cache-cleared',
+				sprintf(
+				/* translators: %d is the number of cache entries cleared. */
+					esc_html__( 'Cache cleared. %d entries removed.', 'contextual-related-posts' ),
+					$count
+				),
+				'updated'
+			);
+		}
+
+		return $settings;
+	}
+
+	/**
+	 * Normalize the style-dependent display controls and the list size.
+	 *
+	 * @since 4.8.0
+	 * @param array $settings Sanitized display settings.
+	 * @return array Normalized settings.
+	 */
+	public static function normalize_display_settings( array $settings ): array {
 		// Overwrite settings based on selected style; guard against missing keys on reset.
 		$style = $settings['crp_styles'] ?? '';
 
@@ -2340,30 +2374,9 @@ class Settings {
 			add_settings_error( self::$prefix . '-notices', '', 'Note: Thumbnail location set to Text Only as the Thumbnail style is set to Text Only. You can change the style in the Styles tab.', 'updated' );
 		}
 
-		// Force thumb_width and thumb_height if either are zero.
-		if ( empty( $settings['thumb_width'] ) || empty( $settings['thumb_height'] ) ) {
-			list( $settings['thumb_width'], $settings['thumb_height'] ) = \WebberZone\Contextual_Related_Posts\Frontend\Media_Handler::get_thumb_size( $settings['thumb_size'] );
-		}
-
 		// Force limit to 6 if left blank to prevent array_slice errors.
 		if ( empty( $settings['limit'] ) ) {
 			$settings['limit'] = '6';
-		}
-
-		$flush_cache = isset( $_POST['crp_save_clear_cache'] ) || self::ranking_settings_changed( $settings ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
-
-		if ( $flush_cache ) {
-			$count = Cache::delete();
-			add_settings_error(
-				self::$prefix . '-notices',
-				'crp-cache-cleared',
-				sprintf(
-				/* translators: %d is the number of cache entries cleared. */
-					esc_html__( 'Cache cleared. %d entries removed.', 'contextual-related-posts' ),
-					$count
-				),
-				'updated'
-			);
 		}
 
 		return $settings;
@@ -2524,7 +2537,7 @@ class Settings {
 	public function admin_enqueue_scripts( $hook ) {
 		$file_prefix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
 
-		if ( ! isset( $this->settings_api->settings_page ) || $this->settings_api->settings_page !== $hook ) {
+		if ( ( ! isset( $this->settings_api->settings_page ) || $this->settings_api->settings_page !== $hook ) && false === strpos( $hook, 'crp_wizard' ) ) {
 			return;
 		}
 
@@ -2559,8 +2572,8 @@ class Settings {
 					'clear_cache_error_title'        => __( 'Could not clear the cache', 'contextual-related-posts' ),
 					'clear_cache_error'              => __( 'The cache could not be cleared. Please try again.', 'contextual-related-posts' ),
 					'clear_cache_dialog_unavailable' => __( 'The dialog could not be loaded. Refresh the page and try again.', 'contextual-related-posts' ),
-					'rounded_style_message'          => __( 'Note: This setting cannot be changed as the Thumbnail style is set to Rounded Thumbnails or Rounded Thumbnails with Grid. You can change the style in the Styles tab.', 'contextual-related-posts' ),
-					'text_only_message'              => __( 'Note: This setting cannot be changed as the Thumbnail style is set to Text Only. You can change the style in the Styles tab.', 'contextual-related-posts' ),
+					'rounded_style_message'          => __( 'This setting cannot be changed with Rounded Thumbnails or Rounded Thumbnails with Grid. Choose a different style to change it.', 'contextual-related-posts' ),
+					'text_only_message'              => __( 'This setting cannot be changed with the Text Only style. Choose a different style to change it.', 'contextual-related-posts' ),
 				),
 			)
 		);
@@ -2850,7 +2863,7 @@ class Settings {
 		printf(
 			'<br /><a aria-label="%s" class="button button-secondary" href="%s" title="%s" style="margin-top: 10px;">%s</a>',
 			esc_attr__( 'Start Settings Wizard', 'contextual-related-posts' ),
-			esc_url( admin_url( 'admin.php?page=crp_wizard' ) ),
+			esc_url( admin_url( 'admin.php?page=crp_wizard&step=1' ) ),
 			esc_attr__( 'Start Settings Wizard', 'contextual-related-posts' ),
 			esc_html__( 'Start Settings Wizard', 'contextual-related-posts' )
 		);
