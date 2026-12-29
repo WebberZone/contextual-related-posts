@@ -257,7 +257,11 @@ class Metabox_API {
 			$callback      = method_exists( $settings_form, "callback_{$type}" ) ? array( $settings_form, "callback_{$type}" ) : array( $settings_form, 'callback_missing' );
 
 			echo '<tr>';
-			echo '<th scope="row">' . wp_kses_post( $args['name'] ) . '</th>';
+			$name = wp_kses_post( $args['name'] );
+			if ( in_array( $type, array( 'checkbox', 'csv', 'datetime', 'number', 'numbercsv', 'postids', 'select', 'text', 'textarea' ), true ) ) {
+				$name = sprintf( '<label for="%s">%s</label>', esc_attr( $settings_form->get_field_id( $args ) ), $name );
+			}
+			echo '<th scope="row">' . $name . '</th>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo '<td>';
 			call_user_func( $callback, $args );
 			echo '</td>';
