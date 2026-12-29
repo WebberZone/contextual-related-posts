@@ -64,7 +64,7 @@ if [[ $WP_VERSION == 'trunk' ]]; then
 	WP_TESTS_TAG='trunk'
 	WP_RELEASE=''
 elif [[ $WP_VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-	WP_RELEASE="$WP_VERSION"
+	WP_RELEASE="${WP_VERSION%.0}"
 elif [[ $WP_VERSION =~ ^[0-9]+\.[0-9]+$ ]]; then
 	TMP_VER_FILE=$(mktemp)
 	if ! retry_run curl -fsSL https://api.wordpress.org/core/stable-check/1.0/ -o "$TMP_VER_FILE"; then
@@ -115,8 +115,14 @@ install_wp_and_test_suite() {
 
 	if [[ $WP_TESTS_TAG == trunk ]]; then
 		wp_develop_ref="refs/heads/trunk"
-		wp_develop_url="https://codeload.github.com/WordPress/wordpress-develop/tar.gz/${wp_develop_ref}"
+	else
+		local release_tag="$WP_RELEASE"
+		if [[ $release_tag =~ ^[0-9]+\.[0-9]+$ ]]; then
+			release_tag="$release_tag.0"
+		fi
+		wp_develop_ref="refs/tags/$release_tag"
 	fi
+	wp_develop_url="https://codeload.github.com/WordPress/wordpress-develop/tar.gz/${wp_develop_ref}"
 
 	# Use the official built core for stable releases and the matching development
 	# tag for the test library below. Only trunk uses development source.
@@ -142,8 +148,14 @@ install_wp_and_test_suite() {
 
 	# set up testing suite if it doesn't yet exist
 	if [ ! -d "$WP_TESTS_DIR" ]; then
-		# set up testing suite
+		# The exact release tag includes the matching PHPUnit library; the GitHub
+		# runner does not currently ship Subversion.
 		mkdir -p "$WP_TESTS_DIR"
+		if [[ -n "$WP_RELEASE" ]]; then
+			if download_and_extract_wordpress_develop "$wp_develop_ref" "$wp_develop_url" "$wp_develop_dir"; then
+				php -r 'require $argv[1] . "/src/wp-includes/version.php"; if (preg_replace("/-src$/", "", $wp_version) !== $argv[2]) exit(1); echo "Verified matching WordPress test library " . $wp_version . "\n";' "$wp_develop_dir" "$WP_RELEASE"
+			fi
+		fi
 		if [[ -n "$wp_develop_url" ]] && [ -d "$wp_develop_dir/tests/phpunit" ]; then
 			cp -R "$wp_develop_dir/tests/phpunit/includes" "$WP_TESTS_DIR/includes"
 			cp -R "$wp_develop_dir/tests/phpunit/data" "$WP_TESTS_DIR/data"
