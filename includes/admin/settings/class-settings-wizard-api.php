@@ -712,6 +712,9 @@ class Settings_Wizard_API {
 	protected function render_wizard_buttons() {
 		?>
 		<div class="wizard-button-group">
+			<?php // Enter submits the first button, so it must go forward. ?>
+			<button type="submit" name="wizard_action" value="<?php echo esc_attr( $this->current_step < $this->total_steps ? 'next_step' : 'finish_setup' ); ?>" class="screen-reader-text" tabindex="-1" aria-hidden="true"></button>
+
 			<?php if ( $this->current_step > 1 ) : ?>
 				<button type="submit" name="wizard_action" value="previous_step" class="button button-secondary">
 					<?php echo esc_html( $this->translation_strings['previous_step'] ); ?>
