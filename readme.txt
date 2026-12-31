@@ -2,7 +2,7 @@
 Tags: related posts, related, contextual related posts, similar posts, seo
 Contributors: webberzone, ajay
 Donate link: https://webberzone.com/go/donate-crp
-Stable tag: 4.7.2
+Stable tag: 4.7.3
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -220,6 +220,8 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 = 4.7.3 =
 
+Release date: 31 December 2026
+
 **Added**
 
 * [Pro] Warnings on the settings page and in WP-CLI when both Pro plugins share the index.
@@ -227,6 +229,12 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 **Security**
 
 * Hardened legacy related-post metadata and admin list output.
+
+**Fixed**
+
+* Pressing Enter in the setup wizard went to the previous step.
+* Opening the settings page with a specific tab selected could display the wrong tab.
+* Settings and confirmation dialogs could contain untranslated strings.
 
 = 4.7.2 =
 
