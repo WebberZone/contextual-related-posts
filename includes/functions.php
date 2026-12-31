@@ -90,7 +90,7 @@ function crp_normalize_post_id_meta( $value ) {
 
 	$ids = array();
 	foreach ( wp_parse_list( $value ) as $id ) {
-		if ( ( is_string( $id ) || is_int( $id ) ) && ctype_digit( trim( (string) $id ) ) && (int) $id > 0 ) {
+		if ( ( is_string( $id ) || is_int( $id ) ) && ctype_digit( trim( (string) $id, " \n\r\t\v\x00" ) ) && (int) $id > 0 ) {
 			$ids[] = (int) $id;
 		}
 	}
