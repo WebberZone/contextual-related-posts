@@ -108,7 +108,7 @@ class Bulk_Edit {
 						$html .= ' <a href="' . esc_url( get_permalink( $related_post_id ) ) . '" target="_blank">' . esc_html( (string) $related_post_id ) . '</a>,';
 					}
 					$html  = rtrim( $html, ',' );
-					$html .= '<div class="crp_manual_related hidden">' . $manual_related . '</div>';
+					$html .= '<div class="crp_manual_related hidden">' . esc_html( implode( ',', $manual_related_array ) ) . '</div>';
 					$html .= '</p>';
 
 					echo wp_kses_post( $html );
