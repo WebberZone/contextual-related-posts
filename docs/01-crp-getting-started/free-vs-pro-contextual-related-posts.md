@@ -80,9 +80,10 @@ Contextual Related Posts is free to use and packed with features right out of th
 | [REST API rendered-HTML endpoint](https://webberzone.com/support/knowledgebase/wp-rest-api-integration/#html-endpoint-pro) | ❌ | ✅ |
 | [WP-CLI commands (cache, DB, content)](https://webberzone.com/support/knowledgebase/contextual-related-posts-wp-cli/) | ❌ | ✅ |
 | Multisite support | ✅ | ✅ |
+| Show recent posts when nothing matches | ✅ | ✅ |
 | **Support** |  |  |
 | Community forum | ✅ | ✅ |
-| Priority email support | ❌ | ✅ |
+| Direct email support | ❌ | ✅ |
 
 ---
 
@@ -95,6 +96,6 @@ All paid plans include the same Pro features. The difference is the number of si
 | All Pro features | ✅ | ✅ | ✅ |
 | Number of sites | 1 site | 5 to unlimited | Unlimited |
 | Use on client sites | ❌ | ❌ | ✅ |
-| Priority email support | ✅ | ✅ | ✅ |
+| Email support | Direct | Direct | Priority |
 
 [Upgrade to CRP Pro →](https://webberzone.com/plugins/contextual-related-posts/pro/)
