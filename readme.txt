@@ -224,6 +224,10 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 * [Pro] Warnings on the settings page and in WP-CLI when both Pro plugins share the index.
 
+**Security**
+
+* Hardened legacy related-post metadata and admin list output.
+
 = 4.7.2 =
 
 Release date: 28 December 2026
@@ -277,5 +281,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.7.2 =
-Improves cache handling and shared indexing. Pro users running Better Search can choose a shared indexing configuration from either plugin’s Tools page, then run a normal reindex.
+= 4.7.3 =
+Security release. Hardens related-post metadata and admin list output. Update recommended.
