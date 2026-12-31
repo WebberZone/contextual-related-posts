@@ -61,6 +61,44 @@ function get_crp_posts( $args = array() ) {
 }
 
 /**
+ * Treat the legacy CRP post metadata as protected, like the individual keys.
+ *
+ * @since 4.7.3
+ *
+ * @param bool   $is_protected Whether the metadata is protected.
+ * @param string $meta_key     Metadata key.
+ * @param string $meta_type    Metadata type.
+ * @return bool Whether the metadata is protected.
+ */
+function crp_protect_legacy_post_meta( $is_protected, $meta_key, $meta_type ) {
+	return $is_protected || ( 'post' === $meta_type && 0 === strcasecmp( $meta_key, 'crp_post_meta' ) );
+}
+add_filter( 'is_protected_meta', 'crp_protect_legacy_post_meta', 10, 3 );
+
+/**
+ * Normalize stored ID lists without changing the comma-separated string API.
+ *
+ * @since 4.7.3
+ *
+ * @param mixed $value Stored metadata value.
+ * @return string Comma-separated positive post IDs.
+ */
+function crp_normalize_post_id_meta( $value ) {
+	if ( ! is_array( $value ) && ! is_string( $value ) && ! is_int( $value ) ) {
+		return '';
+	}
+
+	$ids = array();
+	foreach ( wp_parse_list( $value ) as $id ) {
+		if ( ( is_string( $id ) || is_int( $id ) ) && ctype_digit( trim( (string) $id, " \n\r\t\v\x00" ) ) && (int) $id > 0 ) {
+			$ids[] = (int) $id;
+		}
+	}
+
+	return implode( ',', array_unique( $ids ) );
+}
+
+/**
  * Backward compatibility helper for reading CRP meta keys.
  *
  * Prioritizes new individual _crp_* meta keys, falls back to crp_post_meta array.
@@ -82,7 +120,7 @@ function crp_get_meta( $post_id, $key ) {
 	// Check new individual key first.
 	$new_value = get_post_meta( $post_id, $new_key, true );
 	if ( '' !== $new_value ) {
-		return $new_value;
+		return in_array( $key, array( 'manual_related', 'exclude_post_ids' ), true ) ? crp_normalize_post_id_meta( $new_value ) : $new_value;
 	}
 
 	// Check cached old meta.
@@ -92,7 +130,7 @@ function crp_get_meta( $post_id, $key ) {
 
 	$old_meta = $cached_old_meta[ $cache_key ];
 	if ( is_array( $old_meta ) && isset( $old_meta[ $key ] ) ) {
-		return $old_meta[ $key ];
+		return in_array( $key, array( 'manual_related', 'exclude_post_ids' ), true ) ? crp_normalize_post_id_meta( $old_meta[ $key ] ) : $old_meta[ $key ];
 	}
 
 	return '';
