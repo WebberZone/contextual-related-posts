@@ -2,7 +2,7 @@
 Tags: related posts, related, contextual related posts, similar posts, seo
 Contributors: webberzone, ajay
 Donate link: https://webberzone.com/go/donate-crp
-Stable tag: 4.7.3
+Stable tag: 4.7.4
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -218,6 +218,12 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 == Changelog ==
 
+= 4.7.4 =
+
+**Fixed**
+
+* The Related Posts block no longer fails to render when Other attributes contains a list for a setting that expects a single value.
+
 = 4.7.3 =
 
 Release date: 31 December 2026
@@ -289,5 +295,6 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.7.3 =
-Security release. Hardens related-post metadata and admin list output. Update recommended.
+= 4.7.4 =
+
+Fixes a rendering error in the Related Posts block when Other attributes contains a list for a setting that expects a single value.
