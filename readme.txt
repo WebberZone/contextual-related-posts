@@ -220,6 +220,8 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 = 4.7.4 =
 
+Release date: 1 January 2027
+
 **Fixed**
 
 * The Related Posts block no longer fails to render when Other attributes contains a list for a setting that expects a single value.
@@ -256,6 +258,8 @@ Release date: 28 December 2026
 * Deactivating or uninstalling the plugin keeps the FULLTEXT indexes used by Better Search.
 
 = 4.7.1 =
+
+Release date: 17 December 2026
 
 **Fixed**
 
