@@ -36,7 +36,8 @@ This shortcode lets you insert the contextually related posts anywhere in your p
 | ordering | String | Options for ordering related posts: relevance, random, date. |
 | same_post_type | Boolean | Limit to the same post type. 1 to include, 0 to exclude. |
 | same_author | Boolean | Limit to the same post author. 1 to include, 0 to exclude. |
-| include_cat_ids | String | Comma-separated list of term_taxonomy_id for categories and custom taxonomies. Related posts will only be selected from these taxonomies. If you have an older WordPress install, this might differ from the term_id. |
+| include_cat_ids | String | Comma-separated list of `term_taxonomy_id` values for categories, tags (`post_tag`), and custom taxonomies. Related posts must have at least one of these terms. The `term_id` shown in a term’s edit URL can differ from the `term_taxonomy_id`. To match the current post’s terms instead, use `same_taxes`. |
+| same_taxes | String | Comma-separated list of taxonomy slugs, such as `category` or `post_tag`. Related posts must share terms with the current post in these taxonomies. By default, one shared term is enough. The **Match all taxonomies** and **Number of common terms** settings make this stricter. If you also use `include_cat_ids`, posts must satisfy both. |
 | include_post_ids | String | Comma-separated list of post IDs to always include in the selection. |
 | display_only_on_tax_ids *(pro only)* | String | Comma-separated list of term_taxonomy_id for categories and custom taxonomies. Limit the display of the related posts to only these taxonomies. If you have an older WordPress install, this might differ from the term_id. |
 | lazy_load *(pro only)* | Boolean | Override the global [Lazy load related posts](https://webberzone.com/support/knowledgebase/lazy-loading-related-posts/) setting for this instance. 1 to lazy load, 0 to render inline. Omit to follow the global setting. |

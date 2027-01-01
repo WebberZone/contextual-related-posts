@@ -51,7 +51,7 @@ In addition to the [WP_Query parameters](https://developer.wordpress.org/referen
 - **‘post_id’**
 *(int)* Get related posts for a specific post ID or WP_Post object. If you are using CRP_Query or get_crp_posts() outside the loop, you will need to pass this, or you might get errors when fetching related posts.
 - **‘include_cat_ids’**
-*(array|string)* An array or comma-separated string of category IDs. This should be the term_taxonomy_id.
+*(array|string)* An array or comma-separated string of `term_taxonomy_id` values for categories, tags, and other taxonomies. Posts must have at least one of these terms.
 - **‘include_post_ids’**
 *(array|string)* An array or comma-separated string of post IDs.
 - **‘offset’**
