@@ -92,7 +92,8 @@ class Blocks {
 	 * Parse the `other_attributes` string against an allow-list of display and tuning keys.
 	 *
 	 * Mirrors the [crp] shortcode: only plugin settings keys and a few shortcode extras are
-	 * accepted. Query visibility keys such as post_status, post_type and perm are never kept.
+	 * accepted. Array values are only accepted for list settings and must be flat.
+	 * Query visibility keys such as post_status, post_type and perm are never kept.
 	 *
 	 * @since 4.5.4
 	 *
@@ -121,7 +122,19 @@ class Blocks {
 
 		$blocked = array( 'post_status', 'post_type', 'perm', 'is_block', 'is_widget', 'is_shortcode', 'is_manual', 'echo' );
 
-		return array_diff_key( array_intersect_key( $parsed, $allowed ), array_flip( $blocked ) );
+		$parsed   = array_diff_key( array_intersect_key( $parsed, $allowed ), array_flip( $blocked ) );
+		$id_lists = array( 'include_cat_ids', 'include_post_ids', 'manual_related', 'exclude_post_ids', 'cornerstone_post_ids', 'fallback_manual_post_ids' );
+
+		foreach ( $parsed as $key => $value ) {
+			if ( ! is_array( $value ) ) {
+				continue;
+			}
+			if ( ( ! is_array( $allowed[ $key ] ) && ! in_array( $key, $id_lists, true ) ) || array_filter( $value, 'is_string' ) !== $value ) {
+				unset( $parsed[ $key ] );
+			}
+		}
+
+		return $parsed;
 	}
 
 	/**
