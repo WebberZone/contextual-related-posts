@@ -395,7 +395,7 @@ class CRP_Core_Query {
 
 		// Process same taxonomies option.
 		if ( isset( $args['same_taxes'] ) && $args['same_taxes'] ) {
-			$taxonomies = explode( ',', $args['same_taxes'] );
+			$taxonomies = $this->parse_terms_list( $args['same_taxes'] );
 
 			// Get the taxonomies used by the post type.
 			if ( empty( $post_taxonomies ) ) {
@@ -409,18 +409,22 @@ class CRP_Core_Query {
 			$args['taxonomy_count'] = count( $current_taxonomies );
 
 			// Get the terms for the current post.
-			$terms = wp_get_object_terms( $this->source_post->ID, (array) $current_taxonomies );
-			if ( ! is_wp_error( $terms ) && ! empty( $terms ) ) {
-				$term_taxonomy_ids = array_unique( wp_list_pluck( $terms, 'term_taxonomy_id' ) );
+			if ( ! empty( $current_taxonomies ) ) {
+				$terms = wp_get_object_terms( $this->source_post->ID, $current_taxonomies );
+				if ( ! is_wp_error( $terms ) && ! empty( $terms ) ) {
+					$term_taxonomy_ids = array_unique( wp_list_pluck( $terms, 'term_taxonomy_id' ) );
 
-				$tax_query[] = array(
-					'field'            => 'term_taxonomy_id',
-					'terms'            => wp_parse_id_list( $term_taxonomy_ids ),
-					'operator'         => 'IN',
-					'include_children' => false,
-				);
+					$tax_query[] = array(
+						'field'            => 'term_taxonomy_id',
+						'terms'            => wp_parse_id_list( $term_taxonomy_ids ),
+						'operator'         => 'IN',
+						'include_children' => false,
+					);
+				}
 			}
 		}
+
+		$this->set_source_common_term_tt_ids( $args );
 
 		/**
 		 * Filter the tax_query passed to the query.
@@ -845,6 +849,49 @@ class CRP_Core_Query {
 	}
 
 	/**
+	 * Stores source term taxonomy IDs used to count terms shared with candidate posts.
+	 *
+	 * @since 4.7.5
+	 *
+	 * @param array $args Query arguments, passed by reference.
+	 */
+	protected function set_source_common_term_tt_ids( array &$args ): void {
+		$needs_filter = false;
+		$taxonomies   = array();
+		$same         = $this->parse_terms_list( $args['same_taxes'] ?? '' );
+
+		if ( isset( $args['no_of_common_terms'] ) && absint( $args['no_of_common_terms'] ) > 1 ) {
+			$needs_filter    = true;
+			$post_taxonomies = get_object_taxonomies( $this->source_post );
+			if ( ! empty( $same ) ) {
+				$taxonomies = array_values( array_intersect( $same, $post_taxonomies ) );
+			} else {
+				$taxonomies = $post_taxonomies;
+			}
+		} elseif ( ! empty( $args['match_all'] ) && ! empty( $args['taxonomy_count'] ) ) {
+			$needs_filter = true;
+			$taxonomies   = array_values( array_intersect( $same, get_object_taxonomies( $this->source_post ) ) );
+		}
+
+		if ( ! $needs_filter ) {
+			return;
+		}
+
+		if ( empty( $taxonomies ) ) {
+			$args['source_common_term_tt_ids'] = array();
+			return;
+		}
+
+		$terms = wp_get_object_terms( $this->source_post->ID, $taxonomies );
+		if ( is_wp_error( $terms ) || empty( $terms ) ) {
+			$args['source_common_term_tt_ids'] = array();
+			return;
+		}
+
+		$args['source_common_term_tt_ids'] = array_values( array_unique( wp_list_pluck( $terms, 'term_taxonomy_id' ) ) );
+	}
+
+	/**
 	 * Modify the posts_join clause.
 	 *
 	 * @since 3.0.0
@@ -870,7 +917,18 @@ class CRP_Core_Query {
 			}
 
 			if ( strpos( $join, 'crp_tt' ) === false ) {
-				$join .= " INNER JOIN $wpdb->term_taxonomy AS crp_tt ON (crp_tr.term_taxonomy_id = crp_tt.term_taxonomy_id) ";
+				$join .= " INNER JOIN $wpdb->term_taxonomy AS crp_tt ON (crp_tr.term_taxonomy_id = crp_tt.term_taxonomy_id)";
+
+				if ( array_key_exists( 'source_common_term_tt_ids', $this->query_args ) ) {
+					$tt_ids = wp_parse_id_list( $this->query_args['source_common_term_tt_ids'] );
+					if ( empty( $tt_ids ) ) {
+						$join .= ' AND crp_tt.term_taxonomy_id IN (0)';
+					} else {
+						$join .= ' AND crp_tt.term_taxonomy_id IN (' . implode( ',', array_map( 'absint', $tt_ids ) ) . ')';
+					}
+				}
+
+				$join .= ' ';
 			}
 		}
 
@@ -1126,7 +1184,7 @@ class CRP_Core_Query {
 		}
 
 		// HAVING on the score alias is only valid under ONLY_FULL_GROUP_BY with a GROUP BY.
-		if ( empty( $groupby ) && $this->uses_sql_threshold() ) {
+		if ( empty( $groupby ) && ( $this->uses_sql_threshold() || $this->uses_common_terms_having() ) ) {
 			global $wpdb;
 			$groupby = "{$wpdb->posts}.ID";
 		}
@@ -1231,6 +1289,18 @@ class CRP_Core_Query {
 		}
 
 		return $filtered;
+	}
+
+	/**
+	 * Whether match_all or no_of_common_terms will add a HAVING clause.
+	 *
+	 * @since 4.7.5
+	 *
+	 * @return bool True when the common-term HAVING conditions apply.
+	 */
+	protected function uses_common_terms_having(): bool {
+		return ( ! empty( $this->query_args['match_all'] ) && ! empty( $this->query_args['taxonomy_count'] ) )
+			|| ( isset( $this->query_args['no_of_common_terms'] ) && absint( $this->query_args['no_of_common_terms'] ) > 1 );
 	}
 
 	/**

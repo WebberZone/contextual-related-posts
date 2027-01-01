@@ -218,6 +218,14 @@ When the post cache is enabled, CRP caches genuine matches. If there are no matc
 
 == Changelog ==
 
+= 4.7.5 =
+
+**Fixed**
+
+* Number of common terms counted every term on a candidate post, not only terms shared with the current post.
+* Match all taxonomies counted every taxonomy on a candidate post, not only those shared with the current post.
+* Same-taxonomy matching skipped taxonomy names that had a space after the comma.
+
 = 4.7.4 =
 
 Release date: 1 January 2027
