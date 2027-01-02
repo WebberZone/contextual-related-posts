@@ -393,26 +393,29 @@ class CRP_Core_Query {
 			}
 		}
 
+		$same_taxonomies     = $this->parse_terms_list( $args['same_taxes'] ?? '' );
+		$source_terms        = null;
+		$source_lookup_taxes = null;
+
 		// Process same taxonomies option.
 		if ( isset( $args['same_taxes'] ) && $args['same_taxes'] ) {
-			$taxonomies = $this->parse_terms_list( $args['same_taxes'] );
-
 			// Get the taxonomies used by the post type.
 			if ( empty( $post_taxonomies ) ) {
 				$post_taxonomies = get_object_taxonomies( $this->source_post );
 			}
 
 			// Only limit the taxonomies to what is selected for the current post.
-			$current_taxonomies = array_values( array_intersect( $taxonomies, $post_taxonomies ) );
+			$current_taxonomies = array_values( array_intersect( $same_taxonomies, $post_taxonomies ) );
 
 			// Store the number of common taxonomies.
 			$args['taxonomy_count'] = count( $current_taxonomies );
 
 			// Get the terms for the current post.
 			if ( ! empty( $current_taxonomies ) ) {
-				$terms = wp_get_object_terms( $this->source_post->ID, $current_taxonomies );
-				if ( ! is_wp_error( $terms ) && ! empty( $terms ) ) {
-					$term_taxonomy_ids = array_unique( wp_list_pluck( $terms, 'term_taxonomy_id' ) );
+				$source_lookup_taxes = $current_taxonomies;
+				$source_terms        = wp_get_object_terms( $this->source_post->ID, $current_taxonomies );
+				if ( ! is_wp_error( $source_terms ) && ! empty( $source_terms ) ) {
+					$term_taxonomy_ids = array_unique( wp_list_pluck( $source_terms, 'term_taxonomy_id' ) );
 
 					$tax_query[] = array(
 						'field'            => 'term_taxonomy_id',
@@ -424,7 +427,7 @@ class CRP_Core_Query {
 			}
 		}
 
-		$this->set_source_common_term_tt_ids( $args );
+		$this->set_source_common_term_tt_ids( $args, $same_taxonomies, $source_terms, $source_lookup_taxes );
 
 		/**
 		 * Filter the tax_query passed to the query.
@@ -853,12 +856,14 @@ class CRP_Core_Query {
 	 *
 	 * @since 4.7.5
 	 *
-	 * @param array $args Query arguments, passed by reference.
+	 * @param array                $args                 Query arguments, passed by reference.
+	 * @param string[]             $same                 Parsed same_taxes values.
+	 * @param array|\WP_Error|null $source_terms         Terms already loaded for the source post.
+	 * @param string[]|null        $source_lookup_taxes  Taxonomies used for that lookup.
 	 */
-	protected function set_source_common_term_tt_ids( array &$args ): void {
+	protected function set_source_common_term_tt_ids( array &$args, array $same = array(), $source_terms = null, $source_lookup_taxes = null ): void {
 		$needs_filter = false;
 		$taxonomies   = array();
-		$same         = $this->parse_terms_list( $args['same_taxes'] ?? '' );
 
 		if ( isset( $args['no_of_common_terms'] ) && absint( $args['no_of_common_terms'] ) > 1 ) {
 			$needs_filter    = true;
@@ -882,7 +887,12 @@ class CRP_Core_Query {
 			return;
 		}
 
-		$terms = wp_get_object_terms( $this->source_post->ID, $taxonomies );
+		if ( null !== $source_terms && $taxonomies === $source_lookup_taxes ) {
+			$terms = $source_terms;
+		} else {
+			$terms = wp_get_object_terms( $this->source_post->ID, $taxonomies );
+		}
+
 		if ( is_wp_error( $terms ) || empty( $terms ) ) {
 			$args['source_common_term_tt_ids'] = array();
 			return;

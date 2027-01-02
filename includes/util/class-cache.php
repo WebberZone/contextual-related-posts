@@ -1081,7 +1081,8 @@ class Cache {
 	 * @return string Cache meta key
 	 */
 	public static function get_key( $attr ): string {
-		$args = (array) $attr;
+		$raw  = (array) $attr;
+		$args = $raw;
 
 		// A disabled recency boost has no effect on the query or its output. Drop its defaults so
 		// upgrading an existing site does not mint a second cache entry for the unchanged ranking.
@@ -1277,6 +1278,10 @@ class Cache {
 
 		$args = array_merge( $args, $ordered_args );
 
+		if ( self::query_results_changed_in_475( $raw ) ) {
+			$args['_crp_query_version'] = '4.7.5';
+		}
+
 		// Sort top-level arguments.
 		ksort( $args );
 
@@ -1290,6 +1295,55 @@ class Cache {
 		// Generate cache key.
 		// Version the format to retire previously shared HTML and colliding keys.
 		return md5( '4.4.2|' . Language_Handler::get_cache_language() . '|' . wp_json_encode( $args ) );
+	}
+
+	/**
+	 * Whether 4.7.5 common-term matching can change this query's cached results.
+	 *
+	 * @since 4.7.5
+	 *
+	 * @param array $args Query arguments before cache-key normalization.
+	 * @return bool True when the post and HTML cache keys should be versioned.
+	 */
+	private static function query_results_changed_in_475( array $args ): bool {
+		if ( isset( $args['no_of_common_terms'] ) && absint( $args['no_of_common_terms'] ) > 1 ) {
+			return true;
+		}
+
+		$same_taxes = $args['same_taxes'] ?? '';
+
+		if ( ! empty( $args['match_all'] ) && ! empty( $same_taxes ) ) {
+			return true;
+		}
+
+		return self::same_taxes_need_trimming( $same_taxes );
+	}
+
+	/**
+	 * Whether a same_taxes value contains taxonomy names with surrounding whitespace.
+	 *
+	 * @since 4.7.5
+	 *
+	 * @param mixed $same_taxes Raw same_taxes argument.
+	 * @return bool True when trimming would change a taxonomy name.
+	 */
+	private static function same_taxes_need_trimming( $same_taxes ): bool {
+		if ( is_string( $same_taxes ) ) {
+			$parts = explode( ',', $same_taxes );
+		} elseif ( is_array( $same_taxes ) ) {
+			$parts = $same_taxes;
+		} else {
+			return false;
+		}
+
+		foreach ( $parts as $part ) {
+			$part = (string) $part;
+			if ( '' !== $part && trim( $part, " \t\n\r\0\x0B" ) !== $part ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
